@@ -1,0 +1,9 @@
+{
+  "name": "Apna Bazar",
+  "short_name": "Apna Bazar",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f7f3",
+  "theme_color": "#176b45",
+  "description": "Local grocery and fashion shopping in Gopal Prasad, Jaleswar."
+}
