@@ -552,4 +552,44 @@ async function trackOrder(){
 
     result.innerHTML=`
       <div class="trackresult">
+      
+        <div><b>Order #${safe(order.order_number)}</b></div>
+        <div class="trackstatus">${safe(order.status||"Status unavailable")}</div>
+        <div><b>Delivery location:</b> ${safe(order.delivery_location_name||"Not available")}</div>
+        <div><b>Order date:</b> ${safe(order.created_at?new Date(order.created_at).toLocaleString():"Not available")}</div>
+        <h3>Items</h3>
+        ${itemsHtml||"<p>Item details unavailable.</p>"}
+        <div class="bill">
+          <div class="billrow"><span>Product delivery</span><b>${money(order.delivery_fee)}</b></div>
+          <div class="billrow"><span>Village delivery</span><b>${money(order.location_delivery_fee)}</b></div>
+          <div class="billrow billtotal"><span>Order total</span><b>${money(order.total)}</b></div>
+        </div>
+      </div>`;
+  }catch(err){
+    console.error(err);
+    result.innerHTML='<p style="color:#b42318">Something went wrong. Please try again.</p>';
+  }finally{
+    button.disabled=false;
+    button.textContent="Track My Order";
+  }
+}
+
+async function initialize(){
+  await Promise.all([
+    loadDeliveryLocations(),
+    loadProducts()
+  ]);
+}
+
+initialize();
+
+if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
+  window.addEventListener("load",()=> 
+    navigator.serviceWorker.register("./sw.js").catch(console.error)
+  );
+}
+</script>
+</body>
+</html>
+
  
