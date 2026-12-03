@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#176b45">
-<meta name="description" content="Apna Bazar - local grocery and fashion shopping in Gopal Prasad, Jaleswar.">
+<meta name="description" content="Apna Bazar - local grocery and fashion shopping.">
 <link rel="manifest" href="manifest.json">
 <title>Apna Bazar | Local Shopping</title>
 <style>
@@ -34,7 +34,7 @@ h2{font-size:18px;margin:20px 0 12px}
 .tools small{color:var(--muted)}
 .products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .product{background:white;border:1px solid var(--line);border-radius:15px;padding:12px;min-width:0}
-.photo{height:92px;border-radius:11px;background:#f0f4ef;display:grid;place-items:center;font-size:43px}
+.photo{height:92px;border-radius:11px;background:#f0f4ef;display:grid;place-items:center;font-size:43px;overflow:hidden}
 .pname{font-weight:700;margin:10px 0 3px;font-size:14px}
 .desc{font-size:11px;color:var(--muted);min-height:16px}
 .price{font-weight:800;color:var(--green);margin:8px 0}
@@ -49,8 +49,8 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
 .close{border:0;background:#edf2ed;padding:8px 12px;border-radius:9px}
 .cartrow{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:12px}
 .qty button{border:0;background:#e8f2eb;padding:6px 10px;border-radius:7px}
-input,textarea{font:inherit}
-.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:6px 0 10px}
+input,textarea,select{font:inherit}
+.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:6px 0 10px;background:white}
 .bill{background:#f5f8f5;border-radius:12px;padding:13px;margin:14px 0}
 .billrow{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:5px 0}
 .billtotal{border-top:1px solid #dce5dd;margin-top:8px;padding-top:10px;font-size:17px;font-weight:800}
@@ -78,8 +78,8 @@ input,textarea{font:inherit}
  <div class="banner">
   <div>
    <b>Everyday essentials, closer to home</b><br>
-   <span>Delivery to <strong id="locationLabel">Gopal Prasad</strong></span><br>
-   <span id="locationFeeLabel">Loading delivery charge...</span>
+   <span>Delivery location: <strong id="locationLabel">Choose at checkout</strong></span><br>
+   <span id="locationFeeLabel">Select your village during checkout</span>
   </div>
   <div class="emoji">🛒</div>
  </div>
@@ -98,7 +98,7 @@ input,textarea{font:inherit}
  </div>
 
  <div class="products" id="products"></div>
- <div class="note"><b>Delivery charges:</b> Each product may have a fixed delivery fee. When your cart has multiple products, only the highest product fee is charged once, plus the Gopal Prasad location fee.</div>
+ <div class="note"><b>Delivery charges:</b> The highest product delivery fee in your cart is charged once, plus the delivery charge for your selected village.</div>
 </main>
 
 <footer>Apna Bazar · Local shopping for Gopal Prasad and nearby villages</footer>
@@ -115,18 +115,24 @@ input,textarea{font:inherit}
   <div class="bill">
    <div class="billrow"><span>Product subtotal</span><strong id="subtotal">₹0.00</strong></div>
    <div class="billrow"><span>Product delivery fee (once)</span><strong id="productDelivery">₹0.00</strong></div>
-   <div class="billrow"><span id="locationFeeTitle">Gopal Prasad delivery</span><strong id="locationDelivery">₹0.00</strong></div>
+   <div class="billrow"><span id="locationFeeTitle">Village delivery</span><strong id="locationDelivery">₹0.00</strong></div>
    <div class="billrow billtotal"><span>Grand total</span><strong id="total">₹0.00</strong></div>
   </div>
 
-  <div class="note" id="deliveryExplanation">Delivery charges are calculated from your cart.</div>
+  <div class="note" id="deliveryExplanation">Choose your delivery village to calculate the final total.</div>
 
   <h2>Delivery details</h2>
+
+  <label for="deliveryLocation"><b>Select your delivery village</b></label>
+  <select class="field" id="deliveryLocation" onchange="selectDeliveryLocation()">
+   <option value="">Loading delivery locations...</option>
+  </select>
+
   <input class="field" id="custName" placeholder="Your full name">
   <input class="field" id="custPhone" placeholder="Mobile number" inputmode="numeric">
   <textarea class="field" id="custAddress" placeholder="Village, landmark and full delivery address" rows="3"></textarea>
 
-  <button class="add" id="placeOrderButton" onclick="placeOrder()">Place Order · Cash on Delivery</button>
+  <button class="add" id="placeOrderButton" onclick="placeOrder()" disabled>Place Order · Cash on Delivery</button>
   <p id="orderMessage"></p>
   <div class="note">Cash on Delivery · Order details will be sent to the shop.</div>
  </section>
@@ -142,40 +148,82 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let products=[];
 let category="All";
 let cart={};
-let locationName="Gopal Prasad";
+
+let deliveryLocations=[];
+let selectedDeliveryLocationId="";
+let selectedLocationName="";
 let locationFee=null;
-let settingsLoaded=false;
+let locationsLoaded=false;
 
 function money(value){
   return "₹"+Number(value||0).toFixed(2);
 }
 
-async function loadDeliverySettings(){
+async function loadDeliveryLocations(){
   const label=document.getElementById("locationFeeLabel");
-  label.textContent="Loading delivery charge...";
+  const select=document.getElementById("deliveryLocation");
+
+  label.textContent="Loading delivery locations...";
+  select.innerHTML='<option value="">Loading delivery locations...</option>';
 
   const {data,error}=await db
-    .from("delivery_settings")
-    .select("location_name,distance_fee")
-    .eq("id",true)
-    .maybeSingle();
+    .from("delivery_locations")
+    .select("id,location_name,distance_fee")
+    .eq("is_active",true)
+    .order("location_name",{ascending:true});
 
-  if(error||!data){
-    console.error("Delivery settings error:",error);
-    settingsLoaded=false;
-    locationFee=null;
-    label.textContent="Delivery charge temporarily unavailable";
+  if(error){
+    console.error("Delivery locations error:",error);
+    locationsLoaded=false;
+    select.innerHTML='<option value="">Could not load locations</option>';
+    label.textContent="Delivery locations temporarily unavailable";
     updateCartBill();
     return;
   }
 
-  locationName=data.location_name;
-  locationFee=Number(data.distance_fee);
-  settingsLoaded=true;
+  deliveryLocations=data||[];
+  locationsLoaded=true;
 
-  document.getElementById("locationLabel").textContent=locationName;
-  document.getElementById("locationFeeTitle").textContent=locationName+" delivery";
-  label.textContent="Location delivery charge: "+money(locationFee);
+  if(!deliveryLocations.length){
+    select.innerHTML='<option value="">No delivery locations available</option>';
+    label.textContent="No delivery locations available";
+    updateCartBill();
+    return;
+  }
+
+  select.innerHTML=
+    '<option value="">Choose your village</option>'+
+    deliveryLocations.map(item=>
+      '<option value="'+safe(item.id)+'">'+safe(item.location_name)+'</option>'
+    ).join("");
+
+  label.textContent="Choose your village during checkout";
+  updateCartBill();
+}
+
+function selectDeliveryLocation(){
+  const select=document.getElementById("deliveryLocation");
+  const selected=deliveryLocations.find(item=>item.id===select.value);
+
+  if(!selected){
+    selectedDeliveryLocationId="";
+    selectedLocationName="";
+    locationFee=null;
+  }else{
+    selectedDeliveryLocationId=selected.id;
+    selectedLocationName=selected.location_name;
+    locationFee=Number(selected.distance_fee);
+  }
+
+  document.getElementById("locationLabel").textContent=
+    selectedLocationName||"Choose at checkout";
+
+  document.getElementById("locationFeeLabel").textContent=
+    selected?("Location delivery charge: "+money(locationFee)):
+    "Select your village during checkout";
+
+  document.getElementById("locationFeeTitle").textContent=
+    selected?selectedLocationName+" delivery":"Village delivery";
 
   updateCartBill();
 }
@@ -248,9 +296,7 @@ function render(){
         <div class="pname">${safe(p.name)}</div>
         <div class="desc">${safe(details)}</div>
         <div class="price">${money(p.price)}</div>
-        <div class="delivery-tag">
-          Product delivery fee: ${money(fee)}
-        </div>
+        <div class="delivery-tag">Product delivery fee: ${money(fee)}</div>
         <button class="add"
           onclick="add('${p.id}')"
           ${Number(p.stock)<=0?"disabled":""}>
@@ -321,21 +367,27 @@ function updateCartBill(){
 
   document.getElementById("subtotal").textContent=money(totals.subtotal);
   document.getElementById("productDelivery").textContent=money(totals.productDelivery);
-  document.getElementById("locationDelivery").textContent=money(totals.locationDelivery);
+  document.getElementById("locationDelivery").textContent=
+    locationFee===null?"Select village":money(totals.locationDelivery);
   document.getElementById("total").textContent=money(totals.grandTotal);
 
   document.getElementById("deliveryExplanation").textContent=
-    "Only the highest product delivery fee is charged once, plus the "+
-    locationName+" location delivery fee.";
+    selectedDeliveryLocationId
+    ?"Highest product delivery fee is charged once, plus "+selectedLocationName+" delivery."
+    :"Choose your delivery village to calculate the final delivery charge.";
 
   const button=document.getElementById("placeOrderButton");
-  button.disabled=!settingsLoaded||totals.items.length===0;
+  const canOrder=locationsLoaded&&
+    !!selectedDeliveryLocationId&&
+    totals.items.length>0;
 
-  if(!settingsLoaded){
-    button.textContent="Delivery charge unavailable";
-  }else{
-    button.textContent="Place Order · Cash on Delivery";
-  }
+  button.disabled=!canOrder;
+
+  button.textContent=canOrder
+    ?"Place Order · Cash on Delivery"
+    :(!locationsLoaded?"Delivery locations unavailable":
+      (!selectedDeliveryLocationId?"Select delivery village":
+      "Your cart is empty"));
 }
 
 function drawCart(){
@@ -398,8 +450,8 @@ async function placeOrder(){
     return;
   }
 
-  if(!settingsLoaded){
-    message.textContent="Delivery charge could not be loaded. Please refresh and try again.";
+  if(!selectedDeliveryLocationId){
+    message.textContent="Please select your delivery village.";
     return;
   }
 
@@ -415,14 +467,19 @@ async function placeOrder(){
     p_customer_name:name,
     p_customer_phone:phone,
     p_customer_address:address,
-    p_items:items
+    p_items:items,
+    p_delivery_location_id:selectedDeliveryLocationId
   });
-
-  button.disabled=false;
-  button.textContent="Place Order · Cash on Delivery";
 
   if(error){
     message.textContent="Order failed: "+error.message;
+    updateCartBill();
+    return;
+  }
+
+  if(!data||!data.success){
+    message.textContent=data?.message||"Order could not be completed. Please try again.";
+    updateCartBill();
     return;
   }
 
@@ -440,11 +497,12 @@ async function placeOrder(){
     " | Total: "+money(data.total);
 
   await loadProducts();
+  updateCartBill();
 }
 
 async function initialize(){
   await Promise.all([
-    loadDeliverySettings(),
+    loadDeliveryLocations(),
     loadProducts()
   ]);
 }
