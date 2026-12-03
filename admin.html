@@ -15,6 +15,7 @@ main{max-width:700px;margin:auto;padding:16px}
 h2{font-size:19px;margin-top:0}
 input,select,textarea,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd8ce;border-radius:8px;font-size:15px}
 button{background:#168344;color:white;border:0;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6}
 .danger{background:#c0392b}
 .secondary{background:#52675a}
 .product{border-bottom:1px solid #eee;padding:12px 0}
@@ -23,6 +24,11 @@ button{background:#168344;color:white;border:0;font-weight:bold;cursor:pointer}
 .small{font-size:13px;color:#667}
 #dashboard{display:none}
 #message{font-size:14px;color:#b33}
+.order{border:1px solid #dce8df;border-radius:10px;padding:14px;margin:12px 0}
+.order h3{margin:0 0 8px;font-size:17px}
+.order p{font-size:14px;line-height:1.5;margin:6px 0}
+.order-items{padding-left:20px;font-size:14px;line-height:1.6}
+.order select{margin-top:8px}
 </style>
 </head>
 <body>
@@ -40,7 +46,7 @@ button{background:#168344;color:white;border:0;font-weight:bold;cursor:pointer}
 <section id="dashboard">
 <div class="card">
 <h2>Welcome, Admin 👋</h2>
-<p class="small">Manage your shop products here.</p>
+<p class="small">Manage your shop products and customer orders here.</p>
 <button class="secondary" onclick="logout()">Logout</button>
 </div>
 
@@ -72,6 +78,12 @@ button{background:#168344;color:white;border:0;font-weight:bold;cursor:pointer}
 <h2>📦 Your Products</h2>
 <div id="products">Loading products...</div>
 </div>
+
+<div class="card">
+<h2>🛒 Customer Orders</h2>
+<div id="orders">Loading orders...</div>
+</div>
+
 </section>
 </main>
 
@@ -82,14 +94,28 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentUser=null;
 
+const orderStatuses=[
+"Pending",
+"Accepted",
+"Preparing",
+"Out for Delivery",
+"Delivered",
+"Cancelled"
+];
+
 async function login(){
 const message=document.getElementById("message");
 message.textContent="Checking login...";
+
 const {data,error}=await db.auth.signInWithPassword({
 email:document.getElementById("email").value.trim(),
 password:document.getElementById("password").value
 });
-if(error){message.textContent=error.message;return;}
+
+if(error){
+message.textContent=error.message;
+return;
+}
 
 const {data:admin,error:adminError}=await db
 .from("admins").select("user_id")
@@ -97,13 +123,17 @@ const {data:admin,error:adminError}=await db
 
 if(adminError || !admin){
 await db.auth.signOut();
-message.textContent="Admin authorization failed: "+(adminError?.message || "Account not authorised");
+message.textContent="Admin authorization failed: "+
+(adminError?.message || "Account not authorised");
 return;
 }
+
 currentUser=data.user;
 document.getElementById("login").style.display="none";
 document.getElementById("dashboard").style.display="block";
+
 loadProducts();
+loadOrders();
 }
 
 async function logout(){
@@ -116,54 +146,183 @@ document.getElementById("login").style.display="block";
 async function loadProducts(){
 const box=document.getElementById("products");
 box.textContent="Loading...";
+
 const {data,error}=await db.from("products")
 .select("*").order("created_at",{ascending:false});
-if(error){box.textContent=error.message;return;}
-if(!data.length){box.textContent="No products added yet.";return;}
+
+if(error){
+box.textContent=error.message;
+return;
+}
+
+if(!data.length){
+box.textContent="No products added yet.";
+return;
+}
 
 box.innerHTML="";
+
 data.forEach(p=>{
 const item=document.createElement("div");
 item.className="product";
+
 if(p.image_url){
 const img=document.createElement("img");
 img.src=p.image_url;
 img.alt=p.name;
 item.appendChild(img);
 }
+
 const details=document.createElement("div");
 const title=document.createElement("strong");
 title.textContent=p.name;
+
 const info=document.createElement("p");
 info.className="small";
-info.textContent=p.category+" · ₹"+p.price+" · Stock: "+p.stock+" · "+(p.is_active?"Active":"Hidden");
+info.textContent=p.category+" · ₹"+p.price+
+" · Stock: "+p.stock+" · "+(p.is_active?"Active":"Hidden");
+
 details.append(title,info);
+
 const edit=document.createElement("button");
 edit.textContent="Edit";
 edit.onclick=()=>editProduct(p);
+
 const del=document.createElement("button");
 del.textContent="Delete";
 del.className="danger";
 del.onclick=()=>deleteProduct(p.id);
+
 details.append(edit,del);
 item.appendChild(details);
 box.appendChild(item);
 });
 }
 
+async function loadOrders(){
+const box=document.getElementById("orders");
+box.textContent="Loading orders...";
+
+const {data,error}=await db.from("orders")
+.select("*").order("created_at",{ascending:false});
+
+if(error){
+box.textContent="Could not load orders: "+error.message;
+return;
+}
+
+if(!data.length){
+box.textContent="No customer orders yet.";
+return;
+}
+
+box.innerHTML="";
+
+data.forEach(order=>{
+const card=document.createElement("div");
+card.className="order";
+
+const heading=document.createElement("h3");
+heading.textContent="Order #"+order.order_number;
+
+const date=document.createElement("p");
+date.textContent="Date: "+new Date(order.created_at).toLocaleString("en-IN");
+
+const customer=document.createElement("p");
+customer.textContent="Customer: "+order.customer_name;
+
+const phone=document.createElement("p");
+phone.textContent="Phone: "+order.customer_phone;
+
+const address=document.createElement("p");
+address.textContent="Address: "+order.customer_address;
+
+const itemsTitle=document.createElement("p");
+itemsTitle.textContent="Ordered products:";
+
+const itemList=document.createElement("ul");
+itemList.className="order-items";
+
+(order.items || []).forEach(product=>{
+const li=document.createElement("li");
+li.textContent=product.name+" × "+product.quantity+
+" — ₹"+(Number(product.price)*Number(product.quantity)).toFixed(2);
+itemList.appendChild(li);
+});
+
+const total=document.createElement("p");
+total.textContent="Total: ₹"+Number(order.total).toFixed(2);
+
+const statusLabel=document.createElement("p");
+statusLabel.textContent="Order status:";
+
+const status=document.createElement("select");
+
+orderStatuses.forEach(value=>{
+const option=document.createElement("option");
+option.value=value;
+option.textContent=value;
+status.appendChild(option);
+});
+
+status.value=order.status;
+
+const save=document.createElement("button");
+save.textContent="Update Order Status";
+save.onclick=()=>updateOrderStatus(order.id,status.value,save);
+
+card.append(
+heading,date,customer,phone,address,
+itemsTitle,itemList,total,statusLabel,status,save
+);
+
+box.appendChild(card);
+});
+}
+
+async function updateOrderStatus(id,status,button){
+button.disabled=true;
+button.textContent="Updating...";
+
+const {error}=await db.from("orders")
+.update({status:status}).eq("id",id);
+
+button.disabled=false;
+button.textContent="Update Order Status";
+
+if(error){
+alert("Status update failed: "+error.message);
+return;
+}
+
+alert("Order status updated successfully!");
+loadOrders();
+}
+
 document.getElementById("productForm").addEventListener("submit",async(e)=>{
 e.preventDefault();
+
 const msg=document.getElementById("productMessage");
 msg.textContent="Saving product...";
+
 const file=document.getElementById("photo").files[0];
 let image_url=null;
 
 if(file){
 const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
 const path=Date.now()+"-"+safeName;
-const {error:uploadError}=await db.storage.from("product-images").upload(path,file);
-if(uploadError){msg.textContent="Photo upload failed: "+uploadError.message;return;}
-const {data:urlData}=db.storage.from("product-images").getPublicUrl(path);
+
+const {error:uploadError}=await db.storage
+.from("product-images").upload(path,file);
+
+if(uploadError){
+msg.textContent="Photo upload failed: "+uploadError.message;
+return;
+}
+
+const {data:urlData}=db.storage
+.from("product-images").getPublicUrl(path);
+
 image_url=urlData.publicUrl;
 }
 
@@ -180,7 +339,12 @@ is_active:true
 };
 
 const {error}=await db.from("products").insert(product);
-if(error){msg.textContent="Save failed: "+error.message;return;}
+
+if(error){
+msg.textContent="Save failed: "+error.message;
+return;
+}
+
 msg.textContent="Product added successfully!";
 e.target.reset();
 loadProducts();
@@ -189,36 +353,56 @@ loadProducts();
 async function editProduct(p){
 const name=prompt("Product name:",p.name);
 if(name===null)return;
+
 const price=prompt("Price:",p.price);
 if(price===null)return;
+
 const stock=prompt("Stock:",p.stock);
 if(stock===null)return;
+
 const {error}=await db.from("products").update({
-name:name.trim(),price:Number(price),stock:Number(stock)
+name:name.trim(),
+price:Number(price),
+stock:Number(stock)
 }).eq("id",p.id);
-if(error){alert("Update failed: "+error.message);return;}
+
+if(error){
+alert("Update failed: "+error.message);
+return;
+}
+
 alert("Product updated!");
 loadProducts();
 }
 
 async function deleteProduct(id){
 if(!confirm("Delete this product?"))return;
+
 const {error}=await db.from("products").delete().eq("id",id);
-if(error){alert("Delete failed: "+error.message);return;}
+
+if(error){
+alert("Delete failed: "+error.message);
+return;
+}
+
 loadProducts();
 }
 
 (async()=>{
 const {data}=await db.auth.getSession();
+
 if(data.session){
 const user=data.session.user;
+
 const {data:admin,error}=await db.from("admins")
 .select("user_id").eq("user_id",user.id).maybeSingle();
+
 if(admin && !error){
 currentUser=user;
 document.getElementById("login").style.display="none";
 document.getElementById("dashboard").style.display="block";
 loadProducts();
+loadOrders();
 }
 }
 })();
