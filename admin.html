@@ -13,6 +13,7 @@ header{background:#168344;color:white;padding:18px;font-size:21px;font-weight:bo
 main{max-width:700px;margin:auto;padding:16px}
 .card{background:white;padding:18px;border-radius:14px;margin:15px 0;box-shadow:0 2px 10px #0001}
 h2{font-size:19px;margin-top:0}
+h3{font-size:16px}
 input,select,textarea,button{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd8ce;border-radius:8px;font-size:15px}
 button{background:#168344;color:white;border:0;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.6}
@@ -30,6 +31,10 @@ button:disabled{opacity:.6}
 .order-items{padding-left:20px;font-size:14px;line-height:1.6}
 .order select{margin-top:8px}
 .help{font-size:13px;color:#667;line-height:1.5}
+.location{border:1px solid #dce8df;border-radius:10px;padding:12px;margin:10px 0}
+.location.inactive{background:#f4f4f4;opacity:.8}
+.location button{margin-top:5px}
+hr{border:0;border-top:1px solid #eee;margin:18px 0}
 </style>
 </head>
 <body>
@@ -48,19 +53,25 @@ button:disabled{opacity:.6}
 
 <div class="card">
 <h2>Welcome, Admin 👋</h2>
-<p class="small">Manage your shop products, delivery charges and customer orders here.</p>
+<p class="small">Manage your shop products, delivery locations and customer orders here.</p>
 <button class="secondary" onclick="logout()">Logout</button>
 </div>
 
 <div class="card">
-<h2>🚚 Location Delivery Charge</h2>
-<label class="small">Delivery location</label>
-<input id="locationName" value="Gopal Prasad" readonly>
-<label class="small">Delivery charge ₹</label>
-<input id="distanceFee" type="number" min="0" step="0.01" placeholder="Enter location delivery charge">
-<p class="help">This charge applies once to each order delivered to this location. Enter 0 for free delivery.</p>
-<button onclick="saveDeliverySettings()">Save Location Charge</button>
+<h2>🚚 Manage Delivery Locations</h2>
+<p class="help">Add villages, rename locations and set individual delivery charges.</p>
+
+<h3>➕ Add New Location</h3>
+<input id="newLocationName" placeholder="Enter village / location name">
+<input id="newLocationFee" type="number" min="0" step="0.01" placeholder="Delivery charge ₹">
+<button onclick="addDeliveryLocation()">Add Location</button>
+
 <p id="deliveryMessage" class="small"></p>
+
+<hr>
+
+<h3>📍 Your Delivery Locations</h3>
+<div id="deliveryLocations">Loading locations...</div>
 </div>
 
 <div class="card">
@@ -78,7 +89,7 @@ button:disabled{opacity:.6}
 
 <input id="price" type="number" min="0" step="0.01" placeholder="Price ₹" required>
 <input id="deliveryFee" type="number" min="0" step="0.01" placeholder="Fixed product delivery fee ₹ (optional)" value="0">
-<p class="help">This product fee is charged only once per order. If the cart has multiple products with fees, the highest product fee is used.</p>
+<p class="help">This product fee is charged only once per order. If multiple products have fees, the highest product fee is used.</p>
 
 <input id="stock" type="number" min="0" step="1" placeholder="Stock quantity" required>
 <input id="sizes" placeholder="Sizes (example: S,M,L,XL)">
@@ -122,7 +133,7 @@ const orderStatuses=[
 function showDashboard(){
 document.getElementById("login").style.display="none";
 document.getElementById("dashboard").style.display="block";
-loadDeliverySettings();
+loadDeliveryLocations();
 loadProducts();
 loadOrders();
 }
@@ -163,51 +174,143 @@ document.getElementById("dashboard").style.display="none";
 document.getElementById("login").style.display="block";
 }
 
-async function loadDeliverySettings(){
+async function loadDeliveryLocations(){
+const box=document.getElementById("deliveryLocations");
 const msg=document.getElementById("deliveryMessage");
-msg.textContent="Loading delivery settings...";
 
-const {data,error}=await db.from("delivery_settings")
-.select("location_name,distance_fee")
-.eq("id",true)
-.maybeSingle();
+box.textContent="Loading locations...";
+
+const {data,error}=await db.from("delivery_locations")
+.select("id,location_name,distance_fee,is_active")
+.order("created_at",{ascending:true});
 
 if(error){
-msg.textContent="Could not load settings: "+error.message;
+box.textContent="Could not load locations: "+error.message;
+msg.textContent=error.message;
 return;
 }
 
-if(!data){
-msg.textContent="Delivery settings row not found.";
+if(!data.length){
+box.textContent="No delivery locations found. Add your first location above.";
 return;
 }
 
-document.getElementById("locationName").value=data.location_name;
-document.getElementById("distanceFee").value=Number(data.distance_fee);
-msg.textContent="Current location charge loaded.";
+box.innerHTML="";
+
+data.forEach(location=>{
+const card=document.createElement("div");
+card.className="location"+(location.is_active?"":" inactive");
+
+const title=document.createElement("strong");
+title.textContent=location.location_name;
+
+const info=document.createElement("p");
+info.className="small";
+info.textContent="Delivery charge: ₹"+
+Number(location.distance_fee).toFixed(2)+
+" · "+(location.is_active?"Active":"Inactive");
+
+const edit=document.createElement("button");
+edit.textContent="Edit Name / Charge";
+edit.onclick=()=>editDeliveryLocation(location);
+
+const toggle=document.createElement("button");
+toggle.className=location.is_active?"danger":"secondary";
+toggle.textContent=location.is_active?"Deactivate Location":"Activate Location";
+toggle.onclick=()=>toggleDeliveryLocation(location);
+
+card.append(title,info,edit,toggle);
+box.appendChild(card);
+});
+
+msg.textContent=data.length+" location(s) loaded.";
 }
 
-async function saveDeliverySettings(){
+async function addDeliveryLocation(){
 const msg=document.getElementById("deliveryMessage");
-const fee=Number(document.getElementById("distanceFee").value);
+const name=document.getElementById("newLocationName").value.trim();
+const feeText=document.getElementById("newLocationFee").value;
+const fee=Number(feeText);
 
-if(!Number.isFinite(fee) || fee<0){
-msg.textContent="Enter a valid charge of ₹0 or more.";
+if(name.length<2){
+msg.textContent="Enter a valid location name.";
 return;
 }
 
-msg.textContent="Saving...";
+if(feeText===""||!Number.isFinite(fee)||fee<0){
+msg.textContent="Enter a valid delivery charge of ₹0 or more.";
+return;
+}
 
-const {error}=await db.from("delivery_settings")
-.update({distance_fee:fee})
-.eq("id",true);
+msg.textContent="Adding location...";
+
+const {error}=await db.from("delivery_locations").insert({
+location_name:name,
+distance_fee:fee,
+is_active:true
+});
 
 if(error){
-msg.textContent="Save failed: "+error.message;
+msg.textContent="Could not add location: "+error.message;
 return;
 }
 
-msg.textContent="Location delivery charge saved successfully!";
+document.getElementById("newLocationName").value="";
+document.getElementById("newLocationFee").value="";
+
+msg.textContent="Location added successfully!";
+loadDeliveryLocations();
+}
+
+async function editDeliveryLocation(location){
+const name=prompt("Enter location name:",location.location_name);
+if(name===null)return;
+
+const feeText=prompt("Enter delivery charge ₹:",location.distance_fee);
+if(feeText===null)return;
+
+const newName=name.trim();
+const newFee=Number(feeText);
+
+if(newName.length<2||feeText.trim()===""||
+!Number.isFinite(newFee)||newFee<0){
+alert("Please enter a valid location name and delivery charge.");
+return;
+}
+
+const {error}=await db.from("delivery_locations")
+.update({
+location_name:newName,
+distance_fee:newFee
+})
+.eq("id",location.id);
+
+if(error){
+alert("Update failed: "+error.message);
+return;
+}
+
+alert("Location updated successfully!");
+loadDeliveryLocations();
+}
+
+async function toggleDeliveryLocation(location){
+const action=location.is_active?"deactivate":"activate";
+
+if(!confirm("Are you sure you want to "+action+
+" "+location.location_name+"?"))return;
+
+const {error}=await db.from("delivery_locations")
+.update({is_active:!location.is_active})
+.eq("id",location.id);
+
+if(error){
+alert("Could not update location: "+error.message);
+return;
+}
+
+alert("Location status updated!");
+loadDeliveryLocations();
 }
 
 async function loadProducts(){
@@ -305,6 +408,10 @@ phone.textContent="Phone: "+order.customer_phone;
 const address=document.createElement("p");
 address.textContent="Address: "+order.customer_address;
 
+const location=document.createElement("p");
+location.textContent="Delivery location: "+
+(order.delivery_location_name||"Not recorded (older order)");
+
 const itemsTitle=document.createElement("p");
 itemsTitle.textContent="Ordered products:";
 
@@ -323,6 +430,17 @@ const calculatedSubtotal=(order.items||[]).reduce((sum,p)=>{
 return sum+Number(p.price)*Number(p.quantity);
 },0);
 subtotal.textContent="Product subtotal: ₹"+calculatedSubtotal.toFixed(2);
+
+const productFee=document.createElement("p");
+const calculatedProductFee=(order.items||[]).reduce((max,p)=>{
+return Math.max(max,Number(p.delivery_fee||0));
+},0);
+productFee.textContent="Product delivery fee: ₹"+
+calculatedProductFee.toFixed(2);
+
+const locationFee=document.createElement("p");
+locationFee.textContent="Location delivery fee: ₹"+
+Number(order.location_delivery_fee||0).toFixed(2);
 
 const delivery=document.createElement("p");
 delivery.textContent="Total delivery charge: ₹"+
@@ -350,9 +468,9 @@ save.textContent="Update Order Status";
 save.onclick=()=>updateOrderStatus(order.id,status.value,save);
 
 card.append(
-heading,date,customer,phone,address,
-itemsTitle,itemList,subtotal,delivery,total,
-statusLabel,status,save
+heading,date,customer,phone,address,location,
+itemsTitle,itemList,subtotal,productFee,locationFee,
+delivery,total,statusLabel,status,save
 );
 
 box.appendChild(card);
