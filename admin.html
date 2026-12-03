@@ -47,7 +47,7 @@ message.textContent=error.message;
 return;
 }
 const {data:admin,error:adminError}=await db
-.from("admins").select("id").eq("id",data.user.id).maybeSingle();
+.from("admins").select("user_id").eq("user_id",data.user.id).maybeSingle();
 if(adminError || !admin){
 await db.auth.signOut();
 message.textContent="This account is not authorised as an admin.";
