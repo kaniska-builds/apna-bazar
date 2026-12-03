@@ -560,8 +560,9 @@ async function trackOrder(){
         <h3>Items</h3>
         ${itemsHtml||"<p>Item details unavailable.</p>"}
         <div class="bill">
-          <div class="billrow"><span>Product delivery</span><b>${money(order.delivery_fee)}</b></div>
+                    <div class="billrow"><span>Product delivery</span><b>${money(Number(order.delivery_fee||0)-Number(order.location_delivery_fee||0))}</b></div>
           <div class="billrow"><span>Village delivery</span><b>${money(order.location_delivery_fee)}</b></div>
+          <div class="billrow"><span>Total delivery</span><b>${money(order.delivery_fee)}</b></div>
           <div class="billrow billtotal"><span>Order total</span><b>${money(order.total)}</b></div>
         </div>
       </div>`;
