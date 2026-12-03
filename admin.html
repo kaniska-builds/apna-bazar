@@ -60,16 +60,12 @@ hr{border:0;border-top:1px solid #eee;margin:18px 0}
 <div class="card">
 <h2>🚚 Manage Delivery Locations</h2>
 <p class="help">Add villages, rename locations and set individual delivery charges.</p>
-
 <h3>➕ Add New Location</h3>
 <input id="newLocationName" placeholder="Enter village / location name">
 <input id="newLocationFee" type="number" min="0" step="0.01" placeholder="Delivery charge ₹">
 <button onclick="addDeliveryLocation()">Add Location</button>
-
 <p id="deliveryMessage" class="small"></p>
-
 <hr>
-
 <h3>📍 Your Delivery Locations</h3>
 <div id="deliveryLocations">Loading locations...</div>
 </div>
@@ -79,18 +75,15 @@ hr{border:0;border-top:1px solid #eee;margin:18px 0}
 <form id="productForm">
 <input id="name" placeholder="Product name" required>
 <textarea id="description" placeholder="Product description"></textarea>
-
 <select id="category" required>
 <option value="">Choose category</option>
 <option value="Grocery">Grocery</option>
 <option value="Fashion">Fashion</option>
 <option value="Home">Home</option>
 </select>
-
 <input id="price" type="number" min="0" step="0.01" placeholder="Price ₹" required>
 <input id="deliveryFee" type="number" min="0" step="0.01" placeholder="Fixed product delivery fee ₹ (optional)" value="0">
 <p class="help">This product fee is charged only once per order. If multiple products have fees, the highest product fee is used.</p>
-
 <input id="stock" type="number" min="0" step="1" placeholder="Stock quantity" required>
 <input id="sizes" placeholder="Sizes (example: S,M,L,XL)">
 <input id="colors" placeholder="Colors (example: Black,Blue)">
@@ -177,7 +170,6 @@ document.getElementById("login").style.display="block";
 async function loadDeliveryLocations(){
 const box=document.getElementById("deliveryLocations");
 const msg=document.getElementById("deliveryMessage");
-
 box.textContent="Loading locations...";
 
 const {data,error}=await db.from("delivery_locations")
@@ -257,7 +249,6 @@ return;
 
 document.getElementById("newLocationName").value="";
 document.getElementById("newLocationFee").value="";
-
 msg.textContent="Location added successfully!";
 loadDeliveryLocations();
 }
@@ -465,7 +456,16 @@ status.value=order.status;
 
 const save=document.createElement("button");
 save.textContent="Update Order Status";
-save.onclick=()=>updateOrderStatus(order.id,status.value,save);
+
+if(order.status==="Cancelled"){
+status.disabled=true;
+save.disabled=true;
+save.textContent="Order Cancelled";
+}
+
+save.onclick=()=>updateOrderStatus(
+order.id,status.value,save,order.status
+);
 
 card.append(
 heading,date,customer,phone,address,location,
@@ -477,12 +477,52 @@ box.appendChild(card);
 });
 }
 
-async function updateOrderStatus(id,status,button){
+async function updateOrderStatus(id,newStatus,button,currentStatus){
+if(currentStatus==="Cancelled"){
+alert("This order has already been cancelled.");
+return;
+}
+
 button.disabled=true;
 button.textContent="Updating...";
 
+if(newStatus==="Cancelled"){
+const confirmed=confirm(
+"Cancel this order?\n\nThe ordered product quantities will be restored to stock. This action cannot be undone."
+);
+
+if(!confirmed){
+button.disabled=false;
+button.textContent="Update Order Status";
+return;
+}
+
+const {data,error}=await db.rpc("cancel_order",{
+p_order_id:id
+});
+
+button.disabled=false;
+button.textContent="Update Order Status";
+
+if(error){
+alert("Cancellation failed: "+error.message);
+return;
+}
+
+if(!data||!data.success){
+alert(data?.message||"Cancellation could not be completed.");
+return;
+}
+
+alert(data.message);
+
+await loadProducts();
+await loadOrders();
+return;
+}
+
 const {error}=await db.from("orders")
-.update({status:status}).eq("id",id);
+.update({status:newStatus}).eq("id",id);
 
 button.disabled=false;
 button.textContent="Update Order Status";
