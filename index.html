@@ -8,6 +8,7 @@
 <meta name="description" content="Apna Bazar - local grocery and fashion shopping.">
 <link rel="manifest" href="manifest.json">
 <title>Apna Bazar | Local Shopping</title>
+
 <style>
 :root{--green:#176b45;--dark:#123c2b;--cream:#f5f7f3;--muted:#66736b;--line:#e4e9e4}
 *{box-sizing:border-box}
@@ -55,11 +56,15 @@ input,textarea,select{font:inherit}
 .billrow{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:5px 0}
 .billtotal{border-top:1px solid #dce5dd;margin-top:8px;padding-top:10px;font-size:17px;font-weight:800}
 .note{background:#fff8df;border-radius:10px;padding:11px;font-size:12px;color:#715b19;margin-top:12px}
+.trackbox{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;margin:24px 0}
+.trackresult{background:#f5f8f5;border-radius:12px;padding:13px;margin-top:14px;font-size:13px;overflow-wrap:anywhere}
+.trackstatus{font-size:17px;font-weight:800;color:var(--green);margin:8px 0}
+.trackitem{padding:8px 0;border-bottom:1px solid var(--line)}
 @media(min-width:650px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.photo{height:120px}}
 </style>
 </head>
-<body>
 
+<body>
 <header>
  <div class="top">
   <div>
@@ -99,6 +104,18 @@ input,textarea,select{font:inherit}
 
  <div class="products" id="products"></div>
  <div class="note"><b>Delivery charges:</b> The highest product delivery fee in your cart is charged once, plus the delivery charge for your selected village.</div>
+
+ <!-- MY ORDERS -->
+ <section class="trackbox">
+  <h2>📦 My Orders</h2>
+  <p class="sub">Track your order using your order number and mobile number.</p>
+  <label for="trackOrderNumber"><b>Order number</b></label>
+  <input class="field" id="trackOrderNumber" placeholder="Enter your order number" inputmode="numeric">
+  <label for="trackPhone"><b>Mobile number</b></label>
+  <input class="field" id="trackPhone" placeholder="Enter the mobile number used for ordering" inputmode="tel">
+  <button class="add" id="trackButton" onclick="trackOrder()">Track My Order</button>
+  <div id="trackingResult" aria-live="polite"></div>
+ </section>
 </main>
 
 <footer>Apna Bazar · Local shopping for Gopal Prasad and nearby villages</footer>
@@ -122,7 +139,6 @@ input,textarea,select{font:inherit}
   <div class="note" id="deliveryExplanation">Choose your delivery village to calculate the final total.</div>
 
   <h2>Delivery details</h2>
-
   <label for="deliveryLocation"><b>Select your delivery village</b></label>
   <select class="field" id="deliveryLocation" onchange="selectDeliveryLocation()">
    <option value="">Loading delivery locations...</option>
@@ -142,13 +158,11 @@ input,textarea,select{font:inherit}
 <script>
 const SUPABASE_URL="https://qsqdddtssrsjokppnmsu.supabase.co";
 const SUPABASE_KEY="sb_publishable_dKRHyBRXx_4yTtDqrOwrNA_P0SJWdm5";
-
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let products=[];
 let category="All";
 let cart={};
-
 let deliveryLocations=[];
 let selectedDeliveryLocationId="";
 let selectedLocationName="";
@@ -159,6 +173,12 @@ function money(value){
   return "₹"+Number(value||0).toFixed(2);
 }
 
+function safe(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
 async function loadDeliveryLocations(){
   const label=document.getElementById("locationFeeLabel");
   const select=document.getElementById("deliveryLocation");
@@ -166,8 +186,7 @@ async function loadDeliveryLocations(){
   label.textContent="Loading delivery locations...";
   select.innerHTML='<option value="">Loading delivery locations...</option>';
 
-  const {data,error}=await db
-    .from("delivery_locations")
+  const {data,error}=await db.from("delivery_locations")
     .select("id,location_name,distance_fee")
     .eq("is_active",true)
     .order("location_name",{ascending:true});
@@ -191,8 +210,7 @@ async function loadDeliveryLocations(){
     return;
   }
 
-  select.innerHTML=
-    '<option value="">Choose your village</option>'+
+  select.innerHTML='<option value="">Choose your village</option>'+
     deliveryLocations.map(item=>
       '<option value="'+safe(item.id)+'">'+safe(item.location_name)+'</option>'
     ).join("");
@@ -232,8 +250,7 @@ async function loadProducts(){
   const container=document.getElementById("products");
   container.innerHTML="<p>Loading products...</p>";
 
-  const {data,error}=await db
-    .from("products")
+  const {data,error}=await db.from("products")
     .select("id,name,description,category,price,stock,sizes,colors,image_url,is_active,delivery_fee")
     .eq("is_active",true)
     .order("created_at",{ascending:false});
@@ -247,16 +264,6 @@ async function loadProducts(){
   products=data||[];
   render();
   drawCart();
-}
-
-function safe(value){
-  return String(value??"").replace(/[&<>"']/g,c=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[c]);
 }
 
 function setCategory(c,el){
@@ -297,8 +304,7 @@ function render(){
         <div class="desc">${safe(details)}</div>
         <div class="price">${money(p.price)}</div>
         <div class="delivery-tag">Product delivery fee: ${money(fee)}</div>
-        <button class="add"
-          onclick="add('${p.id}')"
+        <button class="add" onclick="add('${p.id}')"
           ${Number(p.stock)<=0?"disabled":""}>
           ${Number(p.stock)<=0?"Out of stock":"＋ Add to cart"}
         </button>
@@ -311,7 +317,6 @@ function add(id){
   if(!p||Number(p.stock)<=0)return;
 
   const current=cart[id]||0;
-
   if(current>=Number(p.stock)){
     alert("Sorry, only "+p.stock+" available.");
     return;
@@ -348,18 +353,10 @@ function getCartTotals(){
   );
 
   const locationDelivery=Number(locationFee||0);
-
   const deliveryTotal=productDelivery+locationDelivery;
   const grandTotal=subtotal+deliveryTotal;
 
-  return {
-    items,
-    subtotal,
-    productDelivery,
-    locationDelivery,
-    deliveryTotal,
-    grandTotal
-  };
+  return {items,subtotal,productDelivery,locationDelivery,deliveryTotal,grandTotal};
 }
 
 function updateCartBill(){
@@ -377,17 +374,13 @@ function updateCartBill(){
     :"Choose your delivery village to calculate the final delivery charge.";
 
   const button=document.getElementById("placeOrderButton");
-  const canOrder=locationsLoaded&&
-    !!selectedDeliveryLocationId&&
-    totals.items.length>0;
+  const canOrder=locationsLoaded&&!!selectedDeliveryLocationId&&totals.items.length>0;
 
   button.disabled=!canOrder;
-
   button.textContent=canOrder
     ?"Place Order · Cash on Delivery"
     :(!locationsLoaded?"Delivery locations unavailable":
-      (!selectedDeliveryLocationId?"Select delivery village":
-      "Your cart is empty"));
+      (!selectedDeliveryLocationId?"Select delivery village":"Your cart is empty"));
 }
 
 function drawCart(){
@@ -417,7 +410,6 @@ function change(id,n){
   if(!p)return;
 
   const next=(cart[id]||0)+n;
-
   if(next>Number(p.stock)){
     alert("Sorry, only "+p.stock+" available.");
     return;
@@ -439,8 +431,7 @@ async function placeOrder(){
   const address=document.getElementById("custAddress").value.trim();
 
   const items=Object.entries(cart).map(([product_id,quantity])=>({
-    product_id,
-    quantity
+    product_id,quantity
   }));
 
   message.textContent="";
@@ -500,20 +491,65 @@ async function placeOrder(){
   updateCartBill();
 }
 
-async function initialize(){
-  await Promise.all([
-    loadDeliveryLocations(),
-    loadProducts()
-  ]);
-}
+/* CUSTOMER ORDER TRACKING */
+async function trackOrder(){
+  const button=document.getElementById("trackButton");
+  const result=document.getElementById("trackingResult");
 
-initialize();
+  const orderNumber=document.getElementById("trackOrderNumber").value.trim();
+  const phone=document.getElementById("trackPhone").value.trim();
 
-if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
-  window.addEventListener("load",()=>
-    navigator.serviceWorker.register("./sw.js").catch(console.error)
-  );
-}
-</script>
-</body>
-</html>
+  result.innerHTML="";
+
+  if(!orderNumber||phone.replace(/\D/g,"").length<10){
+    result.innerHTML='<p style="color:#b42318">Enter a valid order number and mobile number.</p>';
+    return;
+  }
+
+  button.disabled=true;
+  button.textContent="Checking order...";
+
+  try{
+    const {data,error}=await db.rpc("track_customer_order",{
+      p_order_number:orderNumber,
+      p_customer_phone:phone
+    });
+
+    if(error){
+      console.error("Tracking error:",error);
+      result.innerHTML='<p style="color:#b42318">Could not check your order. Please try again.</p>';
+      return;
+    }
+
+    if(!data||!data.success){
+      result.innerHTML='<p style="color:#b42318">'+
+        safe(data?.message||"Order not found. Check your details.")+
+        '</p>';
+      return;
+    }
+
+    const order=data;
+    let itemsHtml="";
+
+    if(Array.isArray(order.items)){
+      itemsHtml=order.items.map(item=>{
+        if(typeof item!=="object"||item===null){
+          return '<div class="trackitem">'+safe(item)+'</div>';
+        }
+
+        const name=item.name||item.product_name||item.title||item.product_id||"Product";
+        const quantity=item.quantity??item.qty??"";
+        const price=item.price??item.unit_price;
+
+        return '<div class="trackitem"><b>'+safe(name)+'</b>'+
+          (quantity!==""?" · Qty: "+safe(quantity):"")+
+          (price!==undefined?" · "+money(price):"")+
+          '</div>';
+      }).join("");
+    }else{
+      itemsHtml='<div class="trackitem">'+safe(JSON.stringify(order.items??[]))+'</div>';
+    }
+
+    result.innerHTML=`
+      <div class="trackresult">
+ 
