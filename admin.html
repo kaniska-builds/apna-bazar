@@ -29,6 +29,7 @@ button:disabled{opacity:.6}
 .order p{font-size:14px;line-height:1.5;margin:6px 0}
 .order-items{padding-left:20px;font-size:14px;line-height:1.6}
 .order select{margin-top:8px}
+.help{font-size:13px;color:#667;line-height:1.5}
 </style>
 </head>
 <body>
@@ -44,10 +45,22 @@ button:disabled{opacity:.6}
 </section>
 
 <section id="dashboard">
+
 <div class="card">
 <h2>Welcome, Admin 👋</h2>
-<p class="small">Manage your shop products and customer orders here.</p>
+<p class="small">Manage your shop products, delivery charges and customer orders here.</p>
 <button class="secondary" onclick="logout()">Logout</button>
+</div>
+
+<div class="card">
+<h2>🚚 Location Delivery Charge</h2>
+<label class="small">Delivery location</label>
+<input id="locationName" value="Gopal Prasad" readonly>
+<label class="small">Delivery charge ₹</label>
+<input id="distanceFee" type="number" min="0" step="0.01" placeholder="Enter location delivery charge">
+<p class="help">This charge applies once to each order delivered to this location. Enter 0 for free delivery.</p>
+<button onclick="saveDeliverySettings()">Save Location Charge</button>
+<p id="deliveryMessage" class="small"></p>
 </div>
 
 <div class="card">
@@ -64,6 +77,9 @@ button:disabled{opacity:.6}
 </select>
 
 <input id="price" type="number" min="0" step="0.01" placeholder="Price ₹" required>
+<input id="deliveryFee" type="number" min="0" step="0.01" placeholder="Fixed product delivery fee ₹ (optional)" value="0">
+<p class="help">This product fee is charged only once per order. If the cart has multiple products with fees, the highest product fee is used.</p>
+
 <input id="stock" type="number" min="0" step="1" placeholder="Stock quantity" required>
 <input id="sizes" placeholder="Sizes (example: S,M,L,XL)">
 <input id="colors" placeholder="Colors (example: Black,Blue)">
@@ -103,6 +119,14 @@ const orderStatuses=[
 "Cancelled"
 ];
 
+function showDashboard(){
+document.getElementById("login").style.display="none";
+document.getElementById("dashboard").style.display="block";
+loadDeliverySettings();
+loadProducts();
+loadOrders();
+}
+
 async function login(){
 const message=document.getElementById("message");
 message.textContent="Checking login...";
@@ -129,11 +153,7 @@ return;
 }
 
 currentUser=data.user;
-document.getElementById("login").style.display="none";
-document.getElementById("dashboard").style.display="block";
-
-loadProducts();
-loadOrders();
+showDashboard();
 }
 
 async function logout(){
@@ -141,6 +161,53 @@ await db.auth.signOut();
 currentUser=null;
 document.getElementById("dashboard").style.display="none";
 document.getElementById("login").style.display="block";
+}
+
+async function loadDeliverySettings(){
+const msg=document.getElementById("deliveryMessage");
+msg.textContent="Loading delivery settings...";
+
+const {data,error}=await db.from("delivery_settings")
+.select("location_name,distance_fee")
+.eq("id",true)
+.maybeSingle();
+
+if(error){
+msg.textContent="Could not load settings: "+error.message;
+return;
+}
+
+if(!data){
+msg.textContent="Delivery settings row not found.";
+return;
+}
+
+document.getElementById("locationName").value=data.location_name;
+document.getElementById("distanceFee").value=Number(data.distance_fee);
+msg.textContent="Current location charge loaded.";
+}
+
+async function saveDeliverySettings(){
+const msg=document.getElementById("deliveryMessage");
+const fee=Number(document.getElementById("distanceFee").value);
+
+if(!Number.isFinite(fee) || fee<0){
+msg.textContent="Enter a valid charge of ₹0 or more.";
+return;
+}
+
+msg.textContent="Saving...";
+
+const {error}=await db.from("delivery_settings")
+.update({distance_fee:fee})
+.eq("id",true);
+
+if(error){
+msg.textContent="Save failed: "+error.message;
+return;
+}
+
+msg.textContent="Location delivery charge saved successfully!";
 }
 
 async function loadProducts(){
@@ -179,7 +246,8 @@ title.textContent=p.name;
 
 const info=document.createElement("p");
 info.className="small";
-info.textContent=p.category+" · ₹"+p.price+
+info.textContent=p.category+" · ₹"+Number(p.price).toFixed(2)+
+" · Product delivery: ₹"+Number(p.delivery_fee||0).toFixed(2)+
 " · Stock: "+p.stock+" · "+(p.is_active?"Active":"Hidden");
 
 details.append(title,info);
@@ -243,15 +311,25 @@ itemsTitle.textContent="Ordered products:";
 const itemList=document.createElement("ul");
 itemList.className="order-items";
 
-(order.items || []).forEach(product=>{
+(order.items||[]).forEach(product=>{
 const li=document.createElement("li");
 li.textContent=product.name+" × "+product.quantity+
 " — ₹"+(Number(product.price)*Number(product.quantity)).toFixed(2);
 itemList.appendChild(li);
 });
 
+const subtotal=document.createElement("p");
+const calculatedSubtotal=(order.items||[]).reduce((sum,p)=>{
+return sum+Number(p.price)*Number(p.quantity);
+},0);
+subtotal.textContent="Product subtotal: ₹"+calculatedSubtotal.toFixed(2);
+
+const delivery=document.createElement("p");
+delivery.textContent="Total delivery charge: ₹"+
+Number(order.delivery_fee||0).toFixed(2);
+
 const total=document.createElement("p");
-total.textContent="Total: ₹"+Number(order.total).toFixed(2);
+total.textContent="Grand total: ₹"+Number(order.total).toFixed(2);
 
 const statusLabel=document.createElement("p");
 statusLabel.textContent="Order status:";
@@ -273,7 +351,8 @@ save.onclick=()=>updateOrderStatus(order.id,status.value,save);
 
 card.append(
 heading,date,customer,phone,address,
-itemsTitle,itemList,total,statusLabel,status,save
+itemsTitle,itemList,subtotal,delivery,total,
+statusLabel,status,save
 );
 
 box.appendChild(card);
@@ -305,6 +384,17 @@ e.preventDefault();
 const msg=document.getElementById("productMessage");
 msg.textContent="Saving product...";
 
+const price=Number(document.getElementById("price").value);
+const fee=Number(document.getElementById("deliveryFee").value||0);
+const stock=Number(document.getElementById("stock").value);
+
+if(!Number.isFinite(price)||price<0||
+!Number.isFinite(fee)||fee<0||
+!Number.isInteger(stock)||stock<0){
+msg.textContent="Please enter valid price, delivery fee and stock.";
+return;
+}
+
 const file=document.getElementById("photo").files[0];
 let image_url=null;
 
@@ -330,11 +420,12 @@ const product={
 name:document.getElementById("name").value.trim(),
 description:document.getElementById("description").value.trim(),
 category:document.getElementById("category").value,
-price:Number(document.getElementById("price").value),
-stock:Number(document.getElementById("stock").value),
+price:price,
+delivery_fee:fee,
+stock:stock,
 sizes:document.getElementById("sizes").value.split(",").map(x=>x.trim()).filter(Boolean),
 colors:document.getElementById("colors").value.split(",").map(x=>x.trim()).filter(Boolean),
-image_url,
+image_url:image_url,
 is_active:true
 };
 
@@ -347,6 +438,7 @@ return;
 
 msg.textContent="Product added successfully!";
 e.target.reset();
+document.getElementById("deliveryFee").value="0";
 loadProducts();
 });
 
@@ -357,13 +449,28 @@ if(name===null)return;
 const price=prompt("Price:",p.price);
 if(price===null)return;
 
+const fee=prompt("Fixed product delivery fee:",p.delivery_fee||0);
+if(fee===null)return;
+
 const stock=prompt("Stock:",p.stock);
 if(stock===null)return;
 
+const newPrice=Number(price);
+const newFee=Number(fee);
+const newStock=Number(stock);
+
+if(!name.trim()||!Number.isFinite(newPrice)||newPrice<0||
+!Number.isFinite(newFee)||newFee<0||
+!Number.isInteger(newStock)||newStock<0){
+alert("Invalid product details. Please try again.");
+return;
+}
+
 const {error}=await db.from("products").update({
 name:name.trim(),
-price:Number(price),
-stock:Number(stock)
+price:newPrice,
+delivery_fee:newFee,
+stock:newStock
 }).eq("id",p.id);
 
 if(error){
@@ -397,12 +504,9 @@ const user=data.session.user;
 const {data:admin,error}=await db.from("admins")
 .select("user_id").eq("user_id",user.id).maybeSingle();
 
-if(admin && !error){
+if(admin&&!error){
 currentUser=user;
-document.getElementById("login").style.display="none";
-document.getElementById("dashboard").style.display="block";
-loadProducts();
-loadOrders();
+showDashboard();
 }
 }
 })();
