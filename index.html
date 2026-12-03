@@ -63,8 +63,9 @@ input,textarea{font:inherit}.field{width:100%;padding:12px;border:1px solid var(
   <input class="field" id="custName" placeholder="Your full name">
   <input class="field" id="custPhone" placeholder="Mobile number" inputmode="numeric">
   <textarea class="field" id="custAddress" placeholder="Village, landmark and full delivery address" rows="3"></textarea>
-  <button class="add" onclick="placeDemoOrder()">Continue with Cash on Delivery</button>
-  <div class="note">Demo only: this preview does not send orders to the shop. A secure database and admin order panel will be added next.</div>
+<button class="add" id="placeOrderButton" onclick="placeOrder()">Place Order · Cash on Delivery</button>
+<p id="orderMessage"></p>
+<div class="note">Cash on Delivery · Order details will be sent to the shop.</div>
  </section>
 </div>
 
@@ -218,9 +219,65 @@ function change(id, n) {
   drawCart();
 }
 
-function placeDemoOrder() {
-  alert("Checkout is not connected yet. No order has been placed.");
+
+async function placeOrder() {
+  const button = document.getElementById("placeOrderButton");
+  const message = document.getElementById("orderMessage");
+
+  const name = document.getElementById("custName").value.trim();
+  const phone = document.getElementById("custPhone").value.trim();
+  const address = document.getElementById("custAddress").value.trim();
+
+  const items = Object.entries(cart).map(([product_id, quantity]) => ({
+    product_id,
+    quantity
+  }));
+
+  message.textContent = "";
+
+  if (!items.length) {
+    message.textContent = "Your cart is empty.";
+    return;
+  }
+
+  if (name.length < 2 || !/^[0-9+\s-]{10,15}$/.test(phone) || address.length < 5) {
+    message.textContent = "Please enter valid name, mobile number and address.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Placing order...";
+
+  const { data, error } = await db.rpc("place_order", {
+    p_customer_name: name,
+    p_customer_phone: phone,
+    p_customer_address: address,
+    p_items: items
+  });
+
+  button.disabled = false;
+  button.textContent = "Place Order · Cash on Delivery";
+
+  if (error) {
+    message.textContent = "Order failed: " + error.message;
+    return;
+  }
+
+  cart = {};
+  updateCount();
+  drawCart();
+
+  document.getElementById("custName").value = "";
+  document.getElementById("custPhone").value = "";
+  document.getElementById("custAddress").value = "";
+
+  message.textContent =
+    "Order placed! Order #" + data.order_number +
+    " | Total: ₹" + Number(data.total).toFixed(2);
+
+  await loadProducts();
 }
+ 
 
 loadProducts();
 
