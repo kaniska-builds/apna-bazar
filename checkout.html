@@ -1,3 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | Apna Bazar</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f4f7f4;
+ color:#222;
+}
+header{
+ background:#176b45;
+ color:white;
+ padding:18px 15px;
+}
+header h2{margin:0 0 5px}
+header p{margin:0;font-size:13px}
+main{
+ max-width:650px;
+ margin:20px auto;
+ padding:0 14px 30px;
+}
+.card{
+ background:white;
+ border-radius:14px;
+ padding:18px;
+ margin-bottom:15px;
+ box-shadow:0 2px 10px #0000000c;
+}
+h3{margin:0 0 15px}
+.product{
+ display:flex;
+ align-items:center;
+ gap:14px;
+}
+.product img{
+ width:90px;
+ height:90px;
+ object-fit:contain;
+ border-radius:10px;
+ background:#f5f5f5;
+}
+.product-name{font-weight:bold;font-size:17px}
+.muted{color:#666;font-size:13px;margin-top:5px}
+.price{color:#176b45;font-weight:bold;margin-top:7px}
+label{
+ display:block;
+ font-weight:bold;
+ font-size:14px;
+ margin:13px 0 6px;
+}
+input,select,textarea{
+ width:100%;
+ padding:12px;
+ border:1px solid #ccc;
+ border-radius:8px;
+ font-size:15px;
+ background:white;
+}
+textarea{min-height:85px;resize:vertical}
+.billrow{
+ display:flex;
+ justify-content:space-between;
+ gap:12px;
+ padding:9px 0;
+ border-bottom:1px solid #eee;
+ font-size:14px;
+}
+.billtotal{
+ border:0;
+ font-size:18px;
+ font-weight:bold;
+ color:#176b45;
+}
+button{
+ width:100%;
+ border:0;
+ border-radius:9px;
+ padding:14px;
+ background:#176b45;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ margin-top:12px;
+}
+button:disabled{opacity:.55}
+.back{
+ display:block;
+ text-align:center;
+ color:#176b45;
+ margin:18px 0;
+ text-decoration:none;
+}
+#message{
+ margin:12px 0;
+ font-size:14px;
+ line-height:1.5;
+}
+</style>
+</head>
+
+<body>
+<header>
+ <h2>🛍️ Apna Bazar</h2>
+ <p>Gopal Prasad · Jaleswar · Balasore</p>
+</header>
+
+<main>
+ <div class="card">
+  <h3>Your selected product</h3>
+  <div id="productArea">Loading product...</div>
+ </div>
+
+ <div class="card">
+  <h3>Delivery details</h3>
+
+  <label for="customerName">Your name</label>
+  <input id="customerName" type="text" placeholder="Enter your full name" required>
+
+  <label for="customerPhone">Mobile number</label>
+  <input id="customerPhone" type="tel" placeholder="Enter your mobile number" required>
+
+  <label for="deliveryLocation">Delivery village</label>
+  <select id="deliveryLocation">
+   <option value="">Loading villages...</option>
+  </select>
+
+  <label for="customerAddress">Full delivery address</label>
+  <textarea id="customerAddress" placeholder="House number, street, landmark..." required></textarea>
+ </div>
+
+ <div class="card">
+  <h3>Order summary</h3>
+  <div id="billArea">Calculating bill...</div>
+  <div id="message"></div>
+  <button id="confirmButton" type="button" onclick="confirmOrder()" disabled>
+   Confirm Order · Cash on Delivery
+  </button>
+ </div>
+
+ <a class="back" href="./index.html">← Back to shopping</a>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 const SUPABASE_URL="https://qsqdddtssrsjokppnmsu.supabase.co";
 const SUPABASE_KEY="sb_publishable_dKRHyBRXx_4yTtDqrOwrNA_P0SJWdm5";
 
@@ -245,4 +394,5 @@ async function startCheckout(){
 startCheckout();
 </script>
 </body>
-</html>
+ </html>
+ <script>
