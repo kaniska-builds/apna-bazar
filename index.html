@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -7,49 +8,103 @@
 <meta name="description" content="Apna Bazar - local grocery and fashion shopping.">
 <link rel="manifest" href="manifest.json">
 <title>Apna Bazar | Local Shopping</title>
+
 <style>
-:root{--green:#176b45;--dark:#123c2b;--cream:#f5f7f3;--muted:#66736b;--line:#e4e9e4}
+:root{
+  --green:#176b45;
+  --dark:#123c2b;
+  --cream:#f5f7f3;
+  --muted:#66736b;
+  --line:#e4e9e4;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#17251d}
-header{background:var(--green);color:white;padding:18px 16px 22px;border-radius:0 0 22px 22px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+body{
+  margin:0;
+  background:var(--cream);
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  color:#17251d;
+}
+header{
+  background:var(--green);
+  color:white;
+  padding:18px 16px 22px;
+  border-radius:0 0 22px 22px;
+}
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
 .brand{font-size:23px;font-weight:800;letter-spacing:-.5px}
 .place{font-size:12px;opacity:.9;margin-top:3px}
-.cartbtn{border:0;background:white;color:var(--green);padding:10px 13px;border-radius:13px;font-weight:700}
-.search{margin-top:18px;width:100%;padding:14px 15px;border:0;border-radius:13px;font-size:15px;outline:none}
+.cartbtn{
+  border:0;background:white;color:var(--green);
+  padding:10px 13px;border-radius:13px;font-weight:700;
+}
+.search{
+  margin-top:18px;width:100%;padding:14px 15px;
+  border:0;border-radius:13px;font-size:15px;outline:none;
+}
 main{max-width:900px;margin:auto;padding:18px 15px 40px}
 .welcome{font-size:21px;font-weight:800;margin:4px 0}
 .sub{color:var(--muted);font-size:13px;margin:5px 0 18px}
-.banner{background:#e1f0e6;border-radius:16px;padding:16px;margin:12px 0 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.banner{
+  background:#e1f0e6;border-radius:16px;padding:16px;
+  margin:12px 0 20px;display:flex;
+  justify-content:space-between;align-items:center;gap:10px;
+}
 .banner b{font-size:16px;color:var(--dark)}
 .banner span{font-size:12px;color:#486354}
 .banner .emoji{font-size:34px}
 h2{font-size:18px;margin:20px 0 12px}
 .categories{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.cat{border:1px solid var(--line);background:white;border-radius:14px;padding:12px 5px;text-align:center;font-size:12px;font-weight:700;color:#34483c;cursor:pointer}
+.cat{
+  border:1px solid var(--line);background:white;border-radius:14px;
+  padding:12px 5px;text-align:center;font-size:12px;
+  font-weight:700;color:#34483c;cursor:pointer;
+}
 .cat .ico{display:block;font-size:25px;margin-bottom:5px}
 .cat.active{border:2px solid var(--green);background:#edf7f0;color:var(--green)}
 .tools{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .tools small{color:var(--muted)}
 .products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .product{background:white;border:1px solid var(--line);border-radius:15px;padding:12px;min-width:0}
-.photo{height:92px;border-radius:11px;background:#f0f4ef;display:grid;place-items:center;font-size:43px;overflow:hidden}
+.photo{
+  height:92px;border-radius:11px;background:#f0f4ef;
+  display:grid;place-items:center;font-size:43px;overflow:hidden;
+}
 .pname{font-weight:700;margin:10px 0 3px;font-size:14px}
 .desc{font-size:11px;color:var(--muted);min-height:16px}
 .price{font-weight:800;color:var(--green);margin:8px 0}
 .delivery-tag{font-size:11px;color:#52675a;margin:5px 0 9px}
-.add{width:100%;border:0;background:var(--green);color:white;padding:10px;border-radius:10px;font-weight:700;cursor:pointer}
+.add{
+  width:100%;border:0;background:var(--green);color:white;
+  padding:10px;border-radius:10px;font-weight:700;cursor:pointer;
+}
 .add:disabled{opacity:.5}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
-.panel{display:none;position:fixed;inset:0;background:#0007;z-index:5;align-items:flex-end;justify-content:center}
+.panel{
+  display:none;position:fixed;inset:0;background:#0007;
+  z-index:5;align-items:flex-end;justify-content:center;
+}
 .panel.open{display:flex}
-.sheet{background:white;width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px}
+.sheet{
+  background:white;width:100%;max-width:560px;max-height:88vh;
+  overflow:auto;border-radius:20px 20px 0 0;padding:20px;
+}
 .sheethead{display:flex;justify-content:space-between;align-items:center}
 .close{border:0;background:#edf2ed;padding:8px 12px;border-radius:9px}
-.cartrow{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:12px}
+.cartrow{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 0;border-bottom:1px solid var(--line);gap:12px;
+}
 .qty button{border:0;background:#e8f2eb;padding:6px 10px;border-radius:7px}
 input,textarea,select{font:inherit}
-.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;margin:6px 0 10px;background:white}
+.field{
+  width:100%;padding:12px;border:1px solid var(--line);
+  border-radius:10px;margin:6px 0 10px;background:white;
+}
 .bill{background:#f5f8f5;border-radius:12px;padding:13px;margin:14px 0}
 .billrow{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:5px 0}
 .billtotal{border-top:1px solid #dce5dd;margin-top:8px;padding-top:10px;font-size:17px;font-weight:800}
@@ -60,7 +115,11 @@ input,textarea,select{font:inherit}
 .trackitem{padding:8px 0;border-bottom:1px solid var(--line)}
 .order-timeline{display:flex;flex-direction:column;gap:0;margin:18px 0}
 .timeline-step{display:flex;align-items:center;gap:12px;min-height:42px;position:relative}
-.timeline-icon{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#e8eee9;color:#829087;font-size:13px;font-weight:800;flex-shrink:0;z-index:1}
+.timeline-icon{
+  width:27px;height:27px;border-radius:50%;display:grid;
+  place-items:center;background:#e8eee9;color:#829087;
+  font-size:13px;font-weight:800;flex-shrink:0;z-index:1;
+}
 .timeline-step.done .timeline-icon,.timeline-step.current .timeline-icon{background:var(--green);color:white}
 .timeline-step span:last-child{color:#829087;font-size:13px}
 .timeline-step.done span:last-child,.timeline-step.current span:last-child{color:var(--dark);font-weight:700}
@@ -72,9 +131,29 @@ input,textarea,select{font:inherit}
 .history-meta{font-size:12px;color:var(--muted);line-height:1.8}
 .history-status{font-weight:800;color:var(--green);margin:7px 0}
 .history-track{margin-top:10px}
-@media(min-width:650px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.photo{height:120px}}
+
+/* Customer account and authentication */
+.account-box{
+  background:white;border:1px solid var(--line);
+  border-radius:15px;padding:16px;margin:20px 0;
+}
+.auth-message{font-size:13px;margin:10px 0;overflow-wrap:anywhere}
+.auth-tabs{display:flex;gap:8px;margin:12px 0}
+.auth-tab{
+  flex:1;border:1px solid var(--line);background:#f5f8f5;
+  padding:11px;border-radius:10px;font-weight:700;color:var(--dark);
+}
+.auth-tab.active{background:var(--green);color:white}
+.auth-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.auth-actions button{flex:1;min-width:120px}
+.account-email{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+@media(min-width:650px){
+  .products{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .photo{height:120px}
+}
 </style>
 </head>
+
 <body>
 <header>
  <div class="top">
@@ -90,6 +169,7 @@ input,textarea,select{font:inherit}
 <main>
  <div class="welcome">Shopping made local ❤️</div>
  <div class="sub">Your neighbourhood grocery & fashion store</div>
+
  <div class="banner">
   <div>
    <b>Everyday essentials, closer to home</b><br>
@@ -98,6 +178,51 @@ input,textarea,select{font:inherit}
   </div>
   <div class="emoji">🛒</div>
  </div>
+
+ <!-- CUSTOMER ACCOUNT -->
+ <section class="account-box">
+  <h2>👤 My Account</h2>
+  <div id="signedOutArea">
+   <p class="sub">Create an account or log in using your email.</p>
+   <div class="auth-tabs">
+    <button class="auth-tab active" id="loginTab" onclick="showAuthMode('login')">Login</button>
+    <button class="auth-tab" id="signupTab" onclick="showAuthMode('signup')">Sign Up</button>
+   </div>
+
+   <label for="authEmail"><b>Email address</b></label>
+   <input class="field" id="authEmail" type="email" placeholder="Enter your email">
+
+   <label for="authPassword"><b>Password</b></label>
+   <input class="field" id="authPassword" type="password" placeholder="Enter password">
+
+   <div id="confirmPasswordArea" style="display:none">
+    <label for="authConfirmPassword"><b>Confirm password</b></label>
+    <input class="field" id="authConfirmPassword" type="password" placeholder="Enter password again">
+   </div>
+
+   <div class="auth-actions">
+    <button class="add" id="authSubmitButton" onclick="submitAuth()">Login</button>
+   </div>
+   <button id="forgotPasswordButton" onclick="sendPasswordReset()" style="border:0;background:none;color:#176b45;padding:12px 0;font-weight:700">
+    Forgot password?
+   </button>
+  </div>
+
+  <div id="signedInArea" style="display:none">
+   <p class="account-email">You are logged in as:</p>
+   <p><b id="accountEmail"></b></p>
+   <button class="add" onclick="logoutCustomer()">Logout</button>
+  </div>
+
+  <div id="authMessage" class="auth-message" aria-live="polite"></div>
+
+  <div id="newPasswordArea" style="display:none">
+   <h3>Set a new password</h3>
+   <input class="field" id="newPassword" type="password" placeholder="Enter new password">
+   <input class="field" id="confirmNewPassword" type="password" placeholder="Confirm new password">
+   <button class="add" onclick="saveNewPassword()">Update password</button>
+  </div>
+ </section>
 
  <h2>Shop by category</h2>
  <div class="categories">
@@ -112,10 +237,14 @@ input,textarea,select{font:inherit}
   <small id="shown"></small>
  </div>
  <div class="products" id="products"></div>
- <div class="note"><b>Delivery charges:</b> The highest product delivery fee in your cart is charged once, plus the delivery charge for your selected village.</div>
-  <section class="trackbox">
+
+ <div class="note">
+  <b>Delivery charges:</b> The highest product delivery fee in your cart is charged once, plus the delivery charge for your selected village.
+ </div>
+
+ <section class="trackbox">
   <h2>🧾 My Order History</h2>
-  <p class="sub">Enter your mobile number to see all your previous orders.</p>
+  <p class="sub">Enter your mobile number to see your previous orders.</p>
   <input class="field" id="historyPhone" placeholder="Enter your mobile number" inputmode="tel">
   <button class="add" id="historyButton" onclick="loadOrderHistory()">View My Orders</button>
   <div id="orderHistoryResult" aria-live="polite"></div>
@@ -140,23 +269,31 @@ input,textarea,select{font:inherit}
    <h2>Your cart</h2>
    <button class="close" onclick="closeCart()">Close ✕</button>
   </div>
+
   <div id="cartItems"></div>
+
   <div class="bill">
    <div class="billrow"><span>Product subtotal</span><strong id="subtotal">₹0.00</strong></div>
    <div class="billrow"><span>Product delivery fee (once)</span><strong id="productDelivery">₹0.00</strong></div>
    <div class="billrow"><span id="locationFeeTitle">Village delivery</span><strong id="locationDelivery">₹0.00</strong></div>
    <div class="billrow billtotal"><span>Grand total</span><strong id="total">₹0.00</strong></div>
   </div>
+
   <div class="note" id="deliveryExplanation">Choose your delivery village to calculate the final total.</div>
+
   <h2>Delivery details</h2>
   <label for="deliveryLocation"><b>Select your delivery village</b></label>
   <select class="field" id="deliveryLocation" onchange="selectDeliveryLocation()">
    <option value="">Loading delivery locations...</option>
   </select>
+
   <input class="field" id="custName" placeholder="Your full name">
   <input class="field" id="custPhone" placeholder="Mobile number" inputmode="numeric">
   <textarea class="field" id="custAddress" placeholder="Village, landmark and full delivery address" rows="3"></textarea>
-  <button class="add" id="placeOrderButton" onclick="placeOrder()" disabled>Place Order · Cash on Delivery</button>
+
+  <button class="add" id="placeOrderButton" onclick="placeOrder()" disabled>
+   Place Order · Cash on Delivery
+  </button>
   <p id="orderMessage"></p>
   <div class="note">Cash on Delivery · Order details will be sent to the shop.</div>
  </section>
@@ -164,7 +301,7 @@ input,textarea,select{font:inherit}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
- const SUPABASE_URL="https://qsqdddtssrsjokppnmsu.supabase.co";
+const SUPABASE_URL="https://qsqdddtssrsjokppnmsu.supabase.co";
 const SUPABASE_KEY="sb_publishable_dKRHyBRXx_4yTtDqrOwrNA_P0SJWdm5";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
@@ -176,448 +313,689 @@ let selectedDeliveryLocationId="";
 let selectedLocationName="";
 let locationFee=null;
 let locationsLoaded=false;
+let currentAuthMode="login";
+let currentUser=null;
+let recoveryMode=false;
 
 function money(value){
-  return "₹"+Number(value||0).toFixed(2);
+ return "₹"+Number(value||0).toFixed(2);
 }
 
 function safe(value){
-  return String(value??"").replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"
-  })[c]);
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"
+ })[c]);
 }
 
 async function loadDeliveryLocations(){
-  const label=document.getElementById("locationFeeLabel");
-  const select=document.getElementById("deliveryLocation");
-  label.textContent="Loading delivery locations...";
-  select.innerHTML='<option value="">Loading delivery locations...</option>';
+ const label=document.getElementById("locationFeeLabel");
+ const select=document.getElementById("deliveryLocation");
+ label.textContent="Loading delivery locations...";
+ select.innerHTML='<option value="">Loading delivery locations...</option>';
 
-  const {data,error}=await db.from("delivery_locations")
-    .select("id,location_name,distance_fee")
-    .eq("is_active",true)
-    .order("location_name",{ascending:true});
+ const {data,error}=await db.from("delivery_locations")
+  .select("id,location_name,distance_fee")
+  .eq("is_active",true)
+  .order("location_name",{ascending:true});
 
-  if(error){
-    console.error("Delivery locations error:",error);
-    locationsLoaded=false;
-    select.innerHTML='<option value="">Could not load locations</option>';
-    label.textContent="Delivery locations temporarily unavailable";
-    updateCartBill();
-    return;
-  }
-
-  deliveryLocations=data||[];
-  locationsLoaded=true;
-
-  if(!deliveryLocations.length){
-    select.innerHTML='<option value="">No delivery locations available</option>';
-    label.textContent="No delivery locations available";
-    updateCartBill();
-    return;
-  }
-
-  select.innerHTML='<option value="">Choose your village</option>'+
-    deliveryLocations.map(item=>'<option value="'+safe(item.id)+'">'+safe(item.location_name)+'</option>').join("");
-
-  label.textContent="Choose your village during checkout";
+ if(error){
+  console.error(error);
+  locationsLoaded=false;
+  select.innerHTML='<option value="">Could not load locations</option>';
+  label.textContent="Delivery locations temporarily unavailable";
   updateCartBill();
+  return;
+ }
+
+ deliveryLocations=data||[];
+ locationsLoaded=true;
+
+ if(!deliveryLocations.length){
+  select.innerHTML='<option value="">No delivery locations available</option>';
+  label.textContent="No delivery locations available";
+  updateCartBill();
+  return;
+ }
+
+ select.innerHTML='<option value="">Choose your village</option>'+
+  deliveryLocations.map(item=>'<option value="'+safe(item.id)+'">'+safe(item.location_name)+'</option>').join("");
+
+ label.textContent="Choose your village during checkout";
+ updateCartBill();
 }
 
 function selectDeliveryLocation(){
-  const select=document.getElementById("deliveryLocation");
-  const selected=deliveryLocations.find(item=>item.id===select.value);
+ const select=document.getElementById("deliveryLocation");
+ const selected=deliveryLocations.find(item=>item.id===select.value);
 
-  if(!selected){
-    selectedDeliveryLocationId="";
-    selectedLocationName="";
-    locationFee=null;
-  }else{
-    selectedDeliveryLocationId=selected.id;
-    selectedLocationName=selected.location_name;
-    locationFee=Number(selected.distance_fee||0);
-  }
+ if(!selected){
+  selectedDeliveryLocationId="";
+  selectedLocationName="";
+  locationFee=null;
+ }else{
+  selectedDeliveryLocationId=selected.id;
+  selectedLocationName=selected.location_name;
+  locationFee=Number(selected.distance_fee||0);
+ }
 
-  document.getElementById("locationLabel").textContent=selectedLocationName||"Choose at checkout";
-  document.getElementById("locationFeeLabel").textContent=
-    selected?("Location delivery charge: "+money(locationFee)):"Select your village during checkout";
-  document.getElementById("locationFeeTitle").textContent=
-    selected?selectedLocationName+" delivery":"Village delivery";
+ document.getElementById("locationLabel").textContent=selectedLocationName||"Choose at checkout";
+ document.getElementById("locationFeeLabel").textContent=
+  selected?("Location delivery charge: "+money(locationFee)):"Select your village during checkout";
+ document.getElementById("locationFeeTitle").textContent=
+  selected?selectedLocationName+" delivery":"Village delivery";
 
-  updateCartBill();
+ updateCartBill();
 }
 
 async function loadProducts(){
-  const container=document.getElementById("products");
-  container.innerHTML="<p>Loading products...</p>";
+ const container=document.getElementById("products");
+ container.innerHTML="<p>Loading products...</p>";
 
-  const {data,error}=await db.from("products")
-    .select("id,name,description,category,price,stock,sizes,colors,image_url,is_active,delivery_fee")
-    .eq("is_active",true)
-    .order("created_at",{ascending:false});
+ const {data,error}=await db.from("products")
+  .select("id,name,description,category,price,stock,sizes,colors,image_url,is_active,delivery_fee")
+  .eq("is_active",true)
+  .order("created_at",{ascending:false});
 
-  if(error){
-    console.error(error);
-    container.innerHTML="<p>Could not load products. Please refresh.</p>";
-    return;
-  }
+ if(error){
+  console.error(error);
+  container.innerHTML="<p>Could not load products. Please refresh.</p>";
+  return;
+ }
 
-  products=data||[];
-  render();
-  drawCart();
+ products=data||[];
+ render();
+ drawCart();
 }
 
 function setCategory(c,el){
-  category=c;
-  document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));
-  el.classList.add("active");
-  render();
+ category=c;
+ document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));
+ el.classList.add("active");
+ render();
 }
 
 function render(){
-  const q=document.getElementById("search").value.toLowerCase();
-  const list=products.filter(p=>
-    (category==="All"||p.category===category)&&
-    ((p.name||"").toLowerCase().includes(q)||(p.category||"").toLowerCase().includes(q))
-  );
+ const q=document.getElementById("search").value.toLowerCase();
+ const list=products.filter(p=>
+  (category==="All"||p.category===category)&&
+  ((p.name||"").toLowerCase().includes(q)||(p.category||"").toLowerCase().includes(q))
+ );
 
-  document.getElementById("shown").textContent=list.length+" items";
-  document.getElementById("products").innerHTML=list.map(p=>{
-    const photo=p.image_url
-      ?`<img src="${safe(p.image_url)}" alt="${safe(p.name)}" style="width:100%;height:100%;object-fit:cover;border-radius:11px">`
-      :"🛍️";
-    const details=[
-      p.description,
-      p.sizes?.length?"Sizes: "+p.sizes.join(", "):"",
-      p.colors?.length?"Colors: "+p.colors.join(", "):""
-    ].filter(Boolean).join(" · ");
-    const fee=Number(p.delivery_fee||0);
+ document.getElementById("shown").textContent=list.length+" items";
+ document.getElementById("products").innerHTML=list.map(p=>{
+  const photo=p.image_url
+   ?`<img src="${safe(p.image_url)}" alt="${safe(p.name)}" style="width:100%;height:100%;object-fit:cover;border-radius:11px">`
+   :"🛍️";
 
-    return `
-      <article class="product">
-        <div class="photo">${photo}</div>
-        <div class="pname">${safe(p.name)}</div>
-        <div class="desc">${safe(details)}</div>
-        <div class="price">${money(p.price)}</div>
-        <div class="delivery-tag">Product delivery fee: ${money(fee)}</div>
-        <button class="add" onclick="add('${p.id}')" ${Number(p.stock)<=0?"disabled":""}>
-          ${Number(p.stock)<=0?"Out of stock":"＋ Add to cart"}
-        </button>
-      </article>`;
-  }).join("")||"<p>No products available yet.</p>";
+  const details=[
+   p.description,
+   p.sizes?.length?"Sizes: "+p.sizes.join(", "):"",
+   p.colors?.length?"Colors: "+p.colors.join(", "):""
+  ].filter(Boolean).join(" · ");
+
+  const fee=Number(p.delivery_fee||0);
+
+  return `
+   <article class="product">
+    <div class="photo">${photo}</div>
+    <div class="pname">${safe(p.name)}</div>
+    <div class="desc">${safe(details)}</div>
+    <div class="price">${money(p.price)}</div>
+    <div class="delivery-tag">Product delivery fee: ${money(fee)}</div>
+    <button class="add" onclick="add('${p.id}')" ${Number(p.stock)<=0?"disabled":""}>
+     ${Number(p.stock)<=0?"Out of stock":"＋ Add to cart"}
+    </button>
+   </article>`;
+ }).join("")||"<p>No products available yet.</p>";
 }
 
 function add(id){
-  const p=products.find(x=>x.id===id);
-  if(!p||Number(p.stock)<=0)return;
-  const current=cart[id]||0;
-  if(current>=Number(p.stock)){
-    alert("Sorry, only "+p.stock+" available.");
-    return;
-  }
-  cart[id]=current+1;
-  updateCount();
-  drawCart();
+ const p=products.find(x=>x.id===id);
+ if(!p||Number(p.stock)<=0)return;
+
+ const current=cart[id]||0;
+ if(current>=Number(p.stock)){
+  alert("Sorry, only "+p.stock+" available.");
+  return;
+ }
+
+ cart[id]=current+1;
+ updateCount();
+ drawCart();
 }
 
 function updateCount(){
-  document.getElementById("count").textContent=
-    Object.values(cart).reduce((a,b)=>a+b,0);
+ document.getElementById("count").textContent=
+  Object.values(cart).reduce((a,b)=>a+b,0);
 }
 
 function openCart(){
-  document.getElementById("cartPanel").classList.add("open");
-  drawCart();
+ document.getElementById("cartPanel").classList.add("open");
+ drawCart();
 }
 
 function closeCart(){
-  document.getElementById("cartPanel").classList.remove("open");
+ document.getElementById("cartPanel").classList.remove("open");
 }
 
 function getCartTotals(){
-  const items=products.filter(p=>cart[p.id]);
-  const subtotal=items.reduce((sum,p)=>sum+Number(p.price)*cart[p.id],0);
-  const productDelivery=items.reduce((highest,p)=>Math.max(highest,Number(p.delivery_fee||0)),0);
-  const locationDelivery=Number(locationFee||0);
-  const deliveryTotal=productDelivery+locationDelivery;
-  const grandTotal=subtotal+deliveryTotal;
-  return {items,subtotal,productDelivery,locationDelivery,deliveryTotal,grandTotal};
+ const items=products.filter(p=>cart[p.id]);
+ const subtotal=items.reduce((sum,p)=>sum+Number(p.price)*cart[p.id],0);
+ const productDelivery=items.reduce((highest,p)=>Math.max(highest,Number(p.delivery_fee||0)),0);
+ const locationDelivery=Number(locationFee||0);
+ const deliveryTotal=productDelivery+locationDelivery;
+ const grandTotal=subtotal+deliveryTotal;
+
+ return {items,subtotal,productDelivery,locationDelivery,deliveryTotal,grandTotal};
 }
 
 function updateCartBill(){
-  const totals=getCartTotals();
-  document.getElementById("subtotal").textContent=money(totals.subtotal);
-  document.getElementById("productDelivery").textContent=money(totals.productDelivery);
-  document.getElementById("locationDelivery").textContent=
-    locationFee===null?"Select village":money(totals.locationDelivery);
-  document.getElementById("total").textContent=money(totals.grandTotal);
-  document.getElementById("deliveryExplanation").textContent=
-    selectedDeliveryLocationId
-    ?"Highest product delivery fee is charged once, plus "+selectedLocationName+" delivery."
-    :"Choose your delivery village to calculate the final delivery charge.";
+ const totals=getCartTotals();
 
-  const button=document.getElementById("placeOrderButton");
-  const canOrder=locationsLoaded&&!!selectedDeliveryLocationId&&totals.items.length>0;
-  button.disabled=!canOrder;
-  button.textContent=canOrder
-    ?"Place Order · Cash on Delivery"
-    :(!locationsLoaded?"Delivery locations unavailable":
-      (!selectedDeliveryLocationId?"Select delivery village":"Your cart is empty"));
+ document.getElementById("subtotal").textContent=money(totals.subtotal);
+ document.getElementById("productDelivery").textContent=money(totals.productDelivery);
+ document.getElementById("locationDelivery").textContent=
+  locationFee===null?"Select village":money(totals.locationDelivery);
+ document.getElementById("total").textContent=money(totals.grandTotal);
+
+ document.getElementById("deliveryExplanation").textContent=
+  selectedDeliveryLocationId
+  ?"Highest product delivery fee is charged once, plus "+selectedLocationName+" delivery."
+  :"Choose your delivery village to calculate the final delivery charge.";
+
+ const button=document.getElementById("placeOrderButton");
+ const canOrder=locationsLoaded&&!!selectedDeliveryLocationId&&totals.items.length>0;
+
+ button.disabled=!canOrder;
+ button.textContent=canOrder
+  ?"Place Order · Cash on Delivery"
+  :(!locationsLoaded?"Delivery locations unavailable":
+    (!selectedDeliveryLocationId?"Select delivery village":"Your cart is empty"));
 }
 
 function drawCart(){
-  const totals=getCartTotals();
-  document.getElementById("cartItems").innerHTML=totals.items.length
-    ?totals.items.map(p=>`
-      <div class="cartrow">
-        <div>
-          <b>${safe(p.name)}</b><br>
-          <small>${money(p.price)} each</small><br>
-          <small>Product delivery fee: ${money(p.delivery_fee||0)}</small>
-        </div>
-        <div class="qty">
-          <button onclick="change('${p.id}',-1)">−</button>
-          ${cart[p.id]}
-          <button onclick="change('${p.id}',1)">＋</button>
-        </div>
-      </div>`).join("")
-    :"<p>Your cart is empty.</p>";
-  updateCartBill();
+ const totals=getCartTotals();
+
+ document.getElementById("cartItems").innerHTML=totals.items.length
+  ?totals.items.map(p=>`
+   <div class="cartrow">
+    <div>
+     <b>${safe(p.name)}</b><br>
+     <small>${money(p.price)} each</small><br>
+     <small>Product delivery fee: ${money(p.delivery_fee||0)}</small>
+    </div>
+    <div class="qty">
+     <button onclick="change('${p.id}',-1)">−</button>
+     ${cart[p.id]}
+     <button onclick="change('${p.id}',1)">＋</button>
+    </div>
+   </div>`).join("")
+  :"<p>Your cart is empty.</p>";
+
+ updateCartBill();
 }
 
 function change(id,n){
-  const p=products.find(x=>x.id===id);
-  if(!p)return;
-  const next=(cart[id]||0)+n;
-  if(next>Number(p.stock)){
-    alert("Sorry, only "+p.stock+" available.");
-    return;
-  }
-  if(next<=0)delete cart[id];
-  else cart[id]=next;
-  updateCount();
-  drawCart();
+ const p=products.find(x=>x.id===id);
+ if(!p)return;
+
+ const next=(cart[id]||0)+n;
+ if(next>Number(p.stock)){
+  alert("Sorry, only "+p.stock+" available.");
+  return;
  }
- async function placeOrder(){
-  const name=document.getElementById("custName").value.trim();
-  const phone=document.getElementById("custPhone").value.trim();
-  const address=document.getElementById("custAddress").value.trim();
-  const message=document.getElementById("orderMessage");
-  const button=document.getElementById("placeOrderButton");
-  const totals=getCartTotals();
 
-  if(!name||!phone||!address){
-    message.textContent="Please complete all delivery details.";
-    return;
-  }
-  if(!/^[0-9+\-\s()]{10,16}$/.test(phone)){
-    message.textContent="Please enter a valid mobile number.";
-    return;
-  }
-  if(!selectedDeliveryLocationId){
-    message.textContent="Please select your delivery village.";
-    return;
-  }
-  if(!totals.items.length){
-    message.textContent="Your cart is empty.";
-    return;
-  }
+ if(next<=0)delete cart[id];
+ else cart[id]=next;
 
-  const items=totals.items.map(p=>({
-    product_id:p.id,
-    quantity:cart[p.id]
-  }));
+ updateCount();
+ drawCart();
+}
 
-  button.disabled=true;
-  message.textContent="Placing your order...";
+async function placeOrder(){
+ const name=document.getElementById("custName").value.trim();
+ const phone=document.getElementById("custPhone").value.trim();
+ const address=document.getElementById("custAddress").value.trim();
+ const message=document.getElementById("orderMessage");
+ const button=document.getElementById("placeOrderButton");
+ const totals=getCartTotals();
 
-  const {data,error}=await db.rpc("place_order",{
-    p_customer_name:name,
-    p_customer_phone:phone,
-    p_customer_address:address,
-    p_items:items,
-    p_delivery_location_id:selectedDeliveryLocationId
-  });
+ if(!name||!phone||!address){
+  message.textContent="Please complete all delivery details.";
+  return;
+ }
 
-  if(error||!data||data.success===false){
-    console.error("Order error:",error||data);
-    message.textContent=data?.message||error?.message||"Could not place order. Please try again.";
-    button.disabled=false;
-    updateCartBill();
-    return;
-  }
+ if(!/^[0-9+\-\s()]{10,16}$/.test(phone)){
+  message.textContent="Please enter a valid mobile number.";
+  return;
+ }
 
-  const orderNumber=data.order_number;
-  message.textContent="Order placed! Order #"+orderNumber+
-    " | Delivery: "+money(totals.deliveryTotal)+
-    " | Total: "+money(totals.grandTotal);
+ if(!selectedDeliveryLocationId){
+  message.textContent="Please select your delivery village.";
+  return;
+ }
 
-  cart={};
-  updateCount();
-  drawCart();
-  await loadProducts();
+ if(!totals.items.length){
+  message.textContent="Your cart is empty.";
+  return;
+ }
 
-  document.getElementById("trackOrderNumber").value=orderNumber;
-  document.getElementById("trackPhone").value=phone;
-  document.getElementById("historyPhone").value=phone;
+ const items=totals.items.map(p=>({
+  product_id:p.id,
+  quantity:cart[p.id]
+ }));
 
+ button.disabled=true;
+ message.textContent="Placing your order...";
+
+ const {data,error}=await db.rpc("place_order",{
+  p_customer_name:name,
+  p_customer_phone:phone,
+  p_customer_address:address,
+  p_items:items,
+  p_delivery_location_id:selectedDeliveryLocationId
+ });
+
+ if(error||!data||data.success===false){
+  console.error("Order error:",error||data);
+  message.textContent=data?.message||error?.message||"Could not place order. Please try again.";
   button.disabled=false;
+  updateCartBill();
+  return;
+ }
+
+ const orderNumber=data.order_number;
+
+ message.textContent="Order placed! Order #"+orderNumber+
+  " | Delivery: "+money(totals.deliveryTotal)+
+  " | Total: "+money(totals.grandTotal);
+
+ cart={};
+ updateCount();
+ drawCart();
+ await loadProducts();
+
+ document.getElementById("trackOrderNumber").value=orderNumber;
+ document.getElementById("trackPhone").value=phone;
+ document.getElementById("historyPhone").value=phone;
+
+ button.disabled=false;
 }
 
 function renderTimeline(status){
-  const stages=["Pending","Accepted","Preparing","Out for Delivery","Delivered"];
-  const current=stages.indexOf(status);
+ const stages=["Pending","Accepted","Preparing","Out for Delivery","Delivered"];
+ const current=stages.indexOf(status);
 
-  if(status==="Cancelled"){
-    return '<div class="cancelled-note">This order has been cancelled.</div>';
-  }
+ if(status==="Cancelled"){
+  return '<div class="cancelled-note">This order has been cancelled.</div>';
+ }
 
-  return '<div class="order-timeline">'+stages.map((stage,i)=>{
-    const done=i<current;
-    const active=i===current;
-    return (i>0?'<div class="timeline-line '+(i<=current?"done":"")+'"></div>':"")+
-      '<div class="timeline-step '+(done?"done":active?"current":"")+'">'+
-      '<span class="timeline-icon">'+(done?"✓":active?"●":(i+1))+'</span>'+
-      '<span>'+(stage)+(active?" · Current":"")+'</span></div>';
-  }).join("")+'</div>';
+ return '<div class="order-timeline">'+stages.map((stage,i)=>{
+  const done=i<current;
+  const active=i===current;
+
+  return (i>0?'<div class="timeline-line '+(i<=current?"done":"")+'"></div>':"")+
+   '<div class="timeline-step '+(done?"done":active?"current":"")+'">'+
+   '<span class="timeline-icon">'+(done?"✓":active?"●":(i+1))+'</span>'+
+   '<span>'+stage+(active?" · Current":"")+'</span></div>';
+ }).join("")+'</div>';
 }
 
 async function trackOrder(){
-  const number=document.getElementById("trackOrderNumber").value.trim().replace(/^#/,"");
-  const phone=document.getElementById("trackPhone").value.trim();
-  const result=document.getElementById("trackingResult");
-  const button=document.getElementById("trackButton");
+ const number=document.getElementById("trackOrderNumber").value.trim().replace(/^#/,"");
+ const phone=document.getElementById("trackPhone").value.trim();
+ const result=document.getElementById("trackingResult");
+ const button=document.getElementById("trackButton");
 
-  if(!number||!phone){
-    result.innerHTML='<p>Please enter your order number and mobile number.</p>';
-    return;
-  }
+ if(!number||!phone){
+  result.innerHTML="<p>Please enter your order number and mobile number.</p>";
+  return;
+ }
 
-  button.disabled=true;
-  result.textContent="Loading order details...";
+ button.disabled=true;
+ result.textContent="Loading order details...";
 
-  const {data,error}=await db.rpc("track_customer_order",{
-    p_order_number:number,
-    p_customer_phone:phone
-  });
+ const {data,error}=await db.rpc("track_customer_order",{
+  p_order_number:number,
+  p_customer_phone:phone
+ });
 
-  button.disabled=false;
+ button.disabled=false;
 
-  if(error||!data||data.success===false){
-    result.innerHTML='<p>Could not find this order. Check your order number and mobile number.</p>';
-    console.error(error||data);
-    return;
-  }
+ if(error||!data||data.success===false){
+  result.innerHTML="<p>Could not find this order. Check your order number and mobile number.</p>";
+  console.error(error||data);
+  return;
+ }
 
-  const order=data.order||data;
-  const status=order.status||"Pending";
-  const locationFee=Number(order.location_delivery_fee||0);
-  const totalDelivery=Number(order.delivery_fee||0);
-  const productDelivery=Math.max(0,totalDelivery-locationFee);
-  const items=Array.isArray(order.items)?order.items:[];
+ const order=data.order||data;
+ const status=order.status||"Pending";
+ const locationFee=Number(order.location_delivery_fee||0);
+ const totalDelivery=Number(order.delivery_fee||0);
+ const productDelivery=Math.max(0,totalDelivery-locationFee);
+ const items=Array.isArray(order.items)?order.items:[];
 
-  result.innerHTML=`
-    <div class="trackresult">
-      <h3>Order #${safe(number)}</h3>
-      <div class="trackstatus">${safe(status)}</div>
-      <b>Delivery progress</b>
-      ${renderTimeline(status)}
-      <div class="trackitem">Delivery location: ${safe(order.delivery_location_name||"Not recorded")}</div>
-      <div class="trackitem">Order date: ${order.created_at?new Date(order.created_at).toLocaleString("en-IN"):"Not available"}</div>
-      <h3>Items</h3>
-      ${items.map(item=>`
-        <div class="trackitem">
-          ${safe(item.name||item.product_name||"Product")} · Qty: ${safe(item.quantity||1)} · ${money(item.price||0)}
-        </div>`).join("")}
-      <div class="bill">
-        <div class="billrow"><span>Product delivery</span><strong>${money(productDelivery)}</strong></div>
-        <div class="billrow"><span>Village delivery</span><strong>${money(locationFee)}</strong></div>
-        <div class="billrow"><span>Total delivery</span><strong>${money(totalDelivery)}</strong></div>
-        <div class="billrow billtotal"><span>Order total</span><strong>${money(order.total)}</strong></div>
-      </div>
-    </div>`;
+ result.innerHTML=`
+  <div class="trackresult">
+   <h3>Order #${safe(number)}</h3>
+   <div class="trackstatus">${safe(status)}</div>
+   <b>Delivery progress</b>
+   ${renderTimeline(status)}
+   <div class="trackitem">Delivery location: ${safe(order.delivery_location_name||"Not recorded")}</div>
+   <div class="trackitem">Order date: ${order.created_at?new Date(order.created_at).toLocaleString("en-IN"):"Not available"}</div>
+   <h3>Items</h3>
+   ${items.map(item=>`
+    <div class="trackitem">
+     ${safe(item.name||item.product_name||"Product")} · Qty: ${safe(item.quantity||1)} · ${money(item.price||0)}
+    </div>`).join("")}
+   <div class="bill">
+    <div class="billrow"><span>Product delivery</span><strong>${money(productDelivery)}</strong></div>
+    <div class="billrow"><span>Village delivery</span><strong>${money(locationFee)}</strong></div>
+    <div class="billrow"><span>Total delivery</span><strong>${money(totalDelivery)}</strong></div>
+    <div class="billrow billtotal"><span>Order total</span><strong>${money(order.total)}</strong></div>
+   </div>
+  </div>`;
 }
 
 async function loadOrderHistory(){
-  const phone=document.getElementById("historyPhone").value.trim();
-  const result=document.getElementById("orderHistoryResult");
-  const button=document.getElementById("historyButton");
+ const phone=document.getElementById("historyPhone").value.trim();
+ const result=document.getElementById("orderHistoryResult");
+ const button=document.getElementById("historyButton");
 
-  if(!/^[0-9+\-\s()]{10,16}$/.test(phone)){
-    result.innerHTML="<p>Please enter a valid mobile number.</p>";
-    return;
-  }
+ if(!/^[0-9+\-\s()]{10,16}$/.test(phone)){
+  result.innerHTML="<p>Please enter a valid mobile number.</p>";
+  return;
+ }
 
-  button.disabled=true;
-  result.textContent="Loading your orders...";
+ button.disabled=true;
+ result.textContent="Loading your orders...";
 
-  const {data,error}=await db.rpc("get_customer_order_history",{
-    p_customer_phone:phone
-  });
+ const {data,error}=await db.rpc("get_customer_order_history",{
+  p_customer_phone:phone
+ });
 
-  button.disabled=false;
+ button.disabled=false;
 
-  if(error||!data||data.success===false){
-    result.innerHTML="<p>Could not load order history. Please try again.</p>";
-    console.error(error||data);
-    return;
-  }
+ if(error||!data||data.success===false){
+  result.innerHTML="<p>Could not load order history. Please try again.</p>";
+  console.error(error||data);
+  return;
+ }
 
-  const orders=data.orders||[];
+ const orders=data.orders||[];
 
-  if(!orders.length){
-    result.innerHTML="<p>No previous orders found for this mobile number.</p>";
-    return;
-  }
+ if(!orders.length){
+  result.innerHTML="<p>No previous orders found for this mobile number.</p>";
+  return;
+ }
 
-  result.innerHTML="<p><b>"+orders.length+" order(s) found</b></p>"+
-    orders.map(order=>{
-      const delivery=Number(order.delivery_fee||0);
-      const villageFee=Number(order.location_delivery_fee||0);
-      return `
-        <div class="history-card">
-          <h3>Order #${safe(order.order_number)}</h3>
-          <div class="history-meta">
-            Date: ${order.created_at?new Date(order.created_at).toLocaleString("en-IN"):"Not available"}<br>
-            Delivery location: ${safe(order.delivery_location_name||"Not recorded")}
-          </div>
-          <div class="history-status">${safe(order.status)}</div>
-          <b>Order total: ${money(order.total)}</b>
-          <div class="history-meta">
-            Total delivery: ${money(delivery)} · Village delivery: ${money(villageFee)}
-          </div>
-          <button class="add history-track"
-            onclick="trackFromHistory('${safe(order.order_number)}')">
-            Track this order
-          </button>
-        </div>`;
-    }).join("");
+ result.innerHTML="<p><b>"+orders.length+" order(s) found</b></p>"+
+  orders.map(order=>{
+   const delivery=Number(order.delivery_fee||0);
+   const villageFee=Number(order.location_delivery_fee||0);
+
+   return `
+    <div class="history-card">
+     <h3>Order #${safe(order.order_number)}</h3>
+     <div class="history-meta">
+      Date: ${order.created_at?new Date(order.created_at).toLocaleString("en-IN"):"Not available"}<br>
+      Delivery location: ${safe(order.delivery_location_name||"Not recorded")}
+     </div>
+     <div class="history-status">${safe(order.status)}</div>
+     <b>Order total: ${money(order.total)}</b>
+     <div class="history-meta">
+      Total delivery: ${money(delivery)} · Village delivery: ${money(villageFee)}
+     </div>
+     <button class="add history-track" onclick="trackFromHistory('${safe(order.order_number)}')">
+      Track this order
+     </button>
+    </div>`;
+  }).join("");
 }
 
 function trackFromHistory(orderNumber){
-  document.getElementById("trackOrderNumber").value=orderNumber;
-  document.getElementById("trackPhone").value=
-    document.getElementById("historyPhone").value.trim();
-  trackOrder();
-  document.getElementById("trackingResult").scrollIntoView({behavior:"smooth",block:"center"});
-     }
- async function startApp(){
-  await Promise.all([
-    loadDeliveryLocations(),
-    loadProducts()
-  ]);
-  updateCount();
-  drawCart();
+ document.getElementById("trackOrderNumber").value=orderNumber;
+ document.getElementById("trackPhone").value=
+  document.getElementById("historyPhone").value.trim();
+
+ trackOrder();
+
+ document.getElementById("trackingResult").scrollIntoView({
+  behavior:"smooth",block:"center"
+ });
+}
+  </script>
+  
+function showAuthMode(mode){
+ currentAuthMode=mode;
+
+ document.getElementById("loginTab").classList.toggle("active",mode==="login");
+ document.getElementById("signupTab").classList.toggle("active",mode==="signup");
+
+ document.getElementById("authSubmitButton").textContent=
+  mode==="login"?"Login":"Create Account";
+
+ document.getElementById("confirmPasswordArea").style.display=
+  mode==="signup"?"block":"none";
+
+ document.getElementById("forgotPasswordButton").style.display=
+  mode==="login"?"block":"none";
+
+ document.getElementById("authMessage").textContent="";
+}
+
+function showAuthMessage(message,isError=false){
+ const box=document.getElementById("authMessage");
+ box.textContent=message;
+ box.style.color=isError?"#b42318":"#176b45";
+}
+
+function updateAuthUI(){
+ const signedIn=!!currentUser;
+
+ document.getElementById("signedOutArea").style.display=
+  signedIn?"none":"block";
+
+ document.getElementById("signedInArea").style.display=
+  signedIn?"block":"none";
+
+ document.getElementById("accountEmail").textContent=
+  currentUser?.email||"";
+}
+
+async function submitAuth(){
+ const email=document.getElementById("authEmail").value.trim();
+ const password=document.getElementById("authPassword").value;
+ const button=document.getElementById("authSubmitButton");
+
+ if(!email||!password){
+  showAuthMessage("Please enter your email and password.",true);
+  return;
+ }
+
+ if(password.length<6){
+  showAuthMessage("Password must be at least 6 characters.",true);
+  return;
+ }
+
+ if(currentAuthMode==="signup"){
+  const confirm=document.getElementById("authConfirmPassword").value;
+
+  if(password!==confirm){
+   showAuthMessage("Passwords do not match.",true);
+   return;
+  }
+ }
+
+ button.disabled=true;
+ button.textContent="Please wait...";
+
+ try{
+  if(currentAuthMode==="signup"){
+   const {data,error}=await db.auth.signUp({
+    email:email,
+    password:password,
+    options:{
+     emailRedirectTo:window.location.origin+window.location.pathname
+    }
+   });
+
+   if(error)throw error;
+
+   if(data.session){
+    showAuthMessage("Account created successfully. You are logged in.");
+   }else{
+    showAuthMessage("Account created! Please check your email and click the verification link before logging in.");
+   }
+
+   document.getElementById("authPassword").value="";
+   document.getElementById("authConfirmPassword").value="";
+  }else{
+   const {data,error}=await db.auth.signInWithPassword({
+    email:email,
+    password:password
+   });
+
+   if(error)throw error;
+
+   currentUser=data.user;
+   updateAuthUI();
+   showAuthMessage("Login successful. Welcome to Apna Bazar!");
+   document.getElementById("authPassword").value="";
+  }
+ }catch(error){
+  console.error("Authentication error:",error);
+  showAuthMessage(error.message||"Authentication failed. Please try again.",true);
+ }finally{
+  button.disabled=false;
+  button.textContent=currentAuthMode==="login"?"Login":"Create Account";
+ }
+}
+
+async function logoutCustomer(){
+ const {error}=await db.auth.signOut();
+
+ if(error){
+  showAuthMessage(error.message,true);
+  return;
+ }
+
+ currentUser=null;
+ recoveryMode=false;
+ updateAuthUI();
+ showAuthMessage("You have logged out successfully.");
+}
+
+async function sendPasswordReset(){
+ const email=document.getElementById("authEmail").value.trim();
+
+ if(!email){
+  showAuthMessage("Enter your email address first.",true);
+  return;
+ }
+
+ const button=document.getElementById("forgotPasswordButton");
+ button.disabled=true;
+
+ try{
+  const {error}=await db.auth.resetPasswordForEmail(email,{
+   redirectTo:window.location.origin+window.location.pathname
+  });
+
+  if(error)throw error;
+
+  showAuthMessage("If an account exists for this email, a password reset link has been sent. Check your inbox and spam folder.");
+ }catch(error){
+  console.error(error);
+  showAuthMessage(error.message||"Could not send reset email.",true);
+ }finally{
+  button.disabled=false;
+ }
+}
+
+async function saveNewPassword(){
+ const password=document.getElementById("newPassword").value;
+ const confirm=document.getElementById("confirmNewPassword").value;
+
+ if(password.length<6){
+  showAuthMessage("New password must be at least 6 characters.",true);
+  return;
+ }
+
+ if(password!==confirm){
+  showAuthMessage("Passwords do not match.",true);
+  return;
+ }
+
+ const {data,error}=await db.auth.updateUser({
+  password:password
+ });
+
+ if(error){
+  console.error(error);
+  showAuthMessage(error.message||"Could not update password.",true);
+  return;
+ }
+
+ document.getElementById("newPassword").value="";
+ document.getElementById("confirmNewPassword").value="";
+ document.getElementById("newPasswordArea").style.display="none";
+
+ recoveryMode=false;
+ currentUser=data.user;
+ updateAuthUI();
+ showAuthMessage("Your password has been updated successfully.");
+}
+
+function handleAuthState(event,session){
+ currentUser=session?.user||null;
+ updateAuthUI();
+
+ if(event==="PASSWORD_RECOVERY"){
+  recoveryMode=true;
+  document.getElementById("newPasswordArea").style.display="block";
+  showAuthMessage("Enter and confirm your new password below.");
+ }
+
+ if(event==="SIGNED_OUT"){
+  document.getElementById("newPasswordArea").style.display="none";
+ }
+}
+
+async function startApp(){
+ showAuthMode("login");
+
+ const {data:{session},error}=await db.auth.getSession();
+
+ if(error){
+  console.error("Session error:",error);
+ }
+
+ currentUser=session?.user||null;
+ updateAuthUI();
+
+ db.auth.onAuthStateChange((event,newSession)=>{
+  handleAuthState(event,newSession);
+ });
+
+ await Promise.all([
+  loadDeliveryLocations(),
+  loadProducts()
+ ]);
+
+ updateCount();
+ drawCart();
 }
 
 document.addEventListener("DOMContentLoaded",startApp);
 
 if("serviceWorker" in navigator){
-  window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("./sw.js")
-      .catch(error=>console.error("Service worker error:",error));
-  });
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("./sw.js")
+   .catch(error=>console.error("Service worker error:",error));
+ });
 }
 </script>
 </body>
-</html>
+ </html>
+ 
