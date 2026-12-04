@@ -67,6 +67,11 @@ input,textarea,select{font:inherit}
 .timeline-line{width:2px;height:17px;background:#dce5dd;margin-left:12px}
 .timeline-line.done{background:var(--green)}
 .cancelled-note{background:#fff0ef;color:#a12a22;border-radius:10px;padding:12px;margin:16px 0;font-weight:700}
+.history-card{background:white;border:1px solid var(--line);border-radius:12px;padding:13px;margin:12px 0}
+.history-card h3{margin:0 0 8px;font-size:15px}
+.history-meta{font-size:12px;color:var(--muted);line-height:1.8}
+.history-status{font-weight:800;color:var(--green);margin:7px 0}
+.history-track{margin-top:10px}
 @media(min-width:650px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.photo{height:120px}}
 </style>
 </head>
@@ -108,11 +113,18 @@ input,textarea,select{font:inherit}
  </div>
  <div class="products" id="products"></div>
  <div class="note"><b>Delivery charges:</b> The highest product delivery fee in your cart is charged once, plus the delivery charge for your selected village.</div>
+  <section class="trackbox">
+  <h2>🧾 My Order History</h2>
+  <p class="sub">Enter your mobile number to see all your previous orders.</p>
+  <input class="field" id="historyPhone" placeholder="Enter your mobile number" inputmode="tel">
+  <button class="add" id="historyButton" onclick="loadOrderHistory()">View My Orders</button>
+  <div id="orderHistoryResult" aria-live="polite"></div>
+ </section>
 
  <section class="trackbox">
-  <h2>📦 My Orders</h2>
+  <h2>📦 Track My Order</h2>
   <p class="sub">Track your order using your order number and mobile number.</p>
-    <input class="field" id="trackOrderNumber" placeholder="Enter your order number" inputmode="numeric">
+  <input class="field" id="trackOrderNumber" placeholder="Enter your order number" inputmode="numeric">
   <label for="trackPhone"><b>Mobile number</b></label>
   <input class="field" id="trackPhone" placeholder="Enter the mobile number used for ordering" inputmode="tel">
   <button class="add" id="trackButton" onclick="trackOrder()">Track My Order</button>
@@ -152,7 +164,7 @@ input,textarea,select{font:inherit}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const SUPABASE_URL="https://qsqdddtssrsjokppnmsu.supabase.co";
+ const SUPABASE_URL="https://qsqdddtssrsjokppnmsu.supabase.co";
 const SUPABASE_KEY="sb_publishable_dKRHyBRXx_4yTtDqrOwrNA_P0SJWdm5";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
@@ -222,7 +234,9 @@ function selectDeliveryLocation(){
     locationFee=null;
   }else{
     selectedDeliveryLocationId=selected.id;
-     }
+    selectedLocationName=selected.location_name;
+    locationFee=Number(selected.distance_fee||0);
+  }
 
   document.getElementById("locationLabel").textContent=selectedLocationName||"Choose at checkout";
   document.getElementById("locationFeeLabel").textContent=
@@ -337,7 +351,7 @@ function updateCartBill(){
   document.getElementById("locationDelivery").textContent=
     locationFee===null?"Select village":money(totals.locationDelivery);
   document.getElementById("total").textContent=money(totals.grandTotal);
-   document.getElementById("deliveryExplanation").textContent=
+  document.getElementById("deliveryExplanation").textContent=
     selectedDeliveryLocationId
     ?"Highest product delivery fee is charged once, plus "+selectedLocationName+" delivery."
     :"Choose your delivery village to calculate the final delivery charge.";
@@ -383,32 +397,39 @@ function change(id,n){
   else cart[id]=next;
   updateCount();
   drawCart();
-}
-
-async function placeOrder(){
-  const button=document.getElementById("placeOrderButton");
-  const message=document.getElementById("orderMessage");
+ }
+ async function placeOrder(){
   const name=document.getElementById("custName").value.trim();
   const phone=document.getElementById("custPhone").value.trim();
   const address=document.getElementById("custAddress").value.trim();
-  const items=Object.entries(cart).map(([product_id,quantity])=>({product_id,quantity}));
+  const message=document.getElementById("orderMessage");
+  const button=document.getElementById("placeOrderButton");
+  const totals=getCartTotals();
 
-  message.textContent="";
-  if(!items.length){
-    message.textContent="Your cart is empty.";
+  if(!name||!phone||!address){
+    message.textContent="Please complete all delivery details.";
+    return;
+  }
+  if(!/^[0-9+\-\s()]{10,16}$/.test(phone)){
+    message.textContent="Please enter a valid mobile number.";
     return;
   }
   if(!selectedDeliveryLocationId){
     message.textContent="Please select your delivery village.";
     return;
   }
-  if(name.length<2||! /^[0-9+\\s-]{10,15}$/.test(phone)||address.length<5){
-    message.textContent="Please enter valid name, mobile number and address.";
+  if(!totals.items.length){
+    message.textContent="Your cart is empty.";
     return;
   }
 
+  const items=totals.items.map(p=>({
+    product_id:p.id,
+    quantity:cart[p.id]
+  }));
+
   button.disabled=true;
-  button.textContent="Placing order...";
+  message.textContent="Placing your order...";
 
   const {data,error}=await db.rpc("place_order",{
     p_customer_name:name,
@@ -418,148 +439,184 @@ async function placeOrder(){
     p_delivery_location_id:selectedDeliveryLocationId
   });
 
-  if(error){
-    message.textContent="Order failed: "+error.message;
+  if(error||!data||data.success===false){
+    console.error("Order error:",error||data);
+    message.textContent=data?.message||error?.message||"Could not place order. Please try again.";
+    button.disabled=false;
     updateCartBill();
     return;
   }
-  if(!data||!data.success){
-    message.textContent=data?.message||"Order could not be completed. Please try again.";
-    updateCartBill();
-    return;
-  }
+
+  const orderNumber=data.order_number;
+  message.textContent="Order placed! Order #"+orderNumber+
+    " | Delivery: "+money(totals.deliveryTotal)+
+    " | Total: "+money(totals.grandTotal);
 
   cart={};
   updateCount();
   drawCart();
-  document.getElementById("custName").value="";
-  document.getElementById("custPhone").value="";
-  document.getElementById("custAddress").value="";
-  message.textContent="Order placed! Order #"+data.order_number+
-    " | Delivery: "+money(data.delivery_fee)+" | Total: "+money(data.total);
-
   await loadProducts();
-  updateCartBill();
+
+  document.getElementById("trackOrderNumber").value=orderNumber;
+  document.getElementById("trackPhone").value=phone;
+  document.getElementById("historyPhone").value=phone;
+
+  button.disabled=false;
 }
 
-/* CUSTOMER ORDER TRACKING */
-function renderOrderTimeline(status){
+function renderTimeline(status){
   const stages=["Pending","Accepted","Preparing","Out for Delivery","Delivered"];
-  const normalized=String(status||"").trim().toLowerCase();
+  const current=stages.indexOf(status);
 
-  if(normalized==="cancelled"||normalized==="canceled"){
-    return '<div class="cancelled-note">✕ This order has been cancelled.</div>';
+  if(status==="Cancelled"){
+    return '<div class="cancelled-note">This order has been cancelled.</div>';
   }
 
-  const currentIndex=stages.findIndex(stage=>stage.toLowerCase()===normalized);
-  if(currentIndex===-1){
-    return '<p class="sub">The delivery timeline is unavailable for this status.</p>';
-  }
-
-  let html='<h3>Delivery progress</h3><div class="order-timeline">';
-  stages.forEach((stage,index)=>{
-    const isDone=index<currentIndex;
-    const isCurrent=index===currentIndex;
-    const className=isDone?"done":(isCurrent?"current":"");
-    const symbol=isDone?"✓":(isCurrent?"●":String(index+1));
-
-    html+=`
-      <div class="timeline-step ${className}">
-        <span class="timeline-icon">${symbol}</span>
-        <span>${stage}${isCurrent?" · Current":""}</span>
-      </div>`;
-    if(index<stages.length-1){
-      html+=`<div class="timeline-line ${index<currentIndex?"done":""}"></div>`;
-    }
-  });
-  html+='</div>';
-  return html;
+  return '<div class="order-timeline">'+stages.map((stage,i)=>{
+    const done=i<current;
+    const active=i===current;
+    return (i>0?'<div class="timeline-line '+(i<=current?"done":"")+'"></div>':"")+
+      '<div class="timeline-step '+(done?"done":active?"current":"")+'">'+
+      '<span class="timeline-icon">'+(done?"✓":active?"●":(i+1))+'</span>'+
+      '<span>'+(stage)+(active?" · Current":"")+'</span></div>';
+  }).join("")+'</div>';
 }
- async function trackOrder(){
-  const button=document.getElementById("trackButton");
-  const result=document.getElementById("trackingResult");
-  const orderNumber=document.getElementById("trackOrderNumber").value.trim();
-  const phone=document.getElementById("trackPhone").value.trim();
 
-  result.innerHTML="";
-  if(!orderNumber||phone.replace(/\D/g,"").length<10){
-    result.innerHTML='<p style="color:#b42318">Enter a valid order number and mobile number.</p>';
+async function trackOrder(){
+  const number=document.getElementById("trackOrderNumber").value.trim().replace(/^#/,"");
+  const phone=document.getElementById("trackPhone").value.trim();
+  const result=document.getElementById("trackingResult");
+  const button=document.getElementById("trackButton");
+
+  if(!number||!phone){
+    result.innerHTML='<p>Please enter your order number and mobile number.</p>';
     return;
   }
 
   button.disabled=true;
-  button.textContent="Checking order...";
-  try{
-    const {data,error}=await db.rpc("track_customer_order",{
-      p_order_number:orderNumber,
-      p_customer_phone:phone
-    });
+  result.textContent="Loading order details...";
 
-    if(error){
-      console.error("Tracking error:",error);
-      result.innerHTML='<p style="color:#b42318">Could not check your order. Please try again.</p>';
-      return;
-    }
-    if(!data||!data.success){
-      result.innerHTML='<p style="color:#b42318">'+
-        safe(data?.message||"Order not found. Check your details.")+'</p>';
-      return;
-    }
+  const {data,error}=await db.rpc("track_customer_order",{
+    p_order_number:number,
+    p_customer_phone:phone
+  });
 
-    const order=data;
-    let itemsHtml="";
-    if(Array.isArray(order.items)){
-      itemsHtml=order.items.map(item=>{
-        if(typeof item!=="object"||item===null){
-          return '<div class="trackitem">'+safe(item)+'</div>';
-        }
-        const name=item.name||item.product_name||item.title||item.product_id||"Product";
-        const quantity=item.quantity??item.qty??"";
-        const price=item.price??item.unit_price;
-        return '<div class="trackitem"><b>'+safe(name)+'</b>'+
-          (quantity!==""?" · Qty: "+safe(quantity):"")+
-          (price!==undefined?" · "+money(price):"")+'</div>';
-      }).join("");
-    }else{
-      itemsHtml='<div class="trackitem">'+safe(JSON.stringify(order.items??[]))+'</div>';
-    }
+  button.disabled=false;
 
-    const productDelivery=Number(order.delivery_fee||0)-Number(order.location_delivery_fee||0);
-
-    result.innerHTML=`
-      <div class="trackresult">
-        <div><b>Order #${safe(order.order_number)}</b></div>
-        <div class="trackstatus">${safe(order.status||"Status unavailable")}</div>
-        ${renderOrderTimeline(order.status)}
-        <div><b>Delivery location:</b> ${safe(order.delivery_location_name||"Not available")}</div>
-        <div><b>Order date:</b> ${safe(order.created_at?new Date(order.created_at).toLocaleString():"Not available")}</div>
-        <h3>Items</h3>
-        ${itemsHtml||"<p>Item details unavailable.</p>"}
-        <div class="bill">
-          <div class="billrow"><span>Product delivery</span><b>${money(productDelivery)}</b></div>
-          <div class="billrow"><span>Village delivery</span><b>${money(order.location_delivery_fee)}</b></div>
-          <div class="billrow"><span>Total delivery</span><b>${money(order.delivery_fee)}</b></div>
-          <div class="billrow billtotal"><span>Order total</span><b>${money(order.total)}</b></div>
-        </div>
-      </div>`;
-  }catch(err){
-    console.error(err);
-    result.innerHTML='<p style="color:#b42318">Something went wrong. Please try again.</p>';
-  }finally{
-    button.disabled=false;
-    button.textContent="Track My Order";
+  if(error||!data||data.success===false){
+    result.innerHTML='<p>Could not find this order. Check your order number and mobile number.</p>';
+    console.error(error||data);
+    return;
   }
+
+  const order=data.order||data;
+  const status=order.status||"Pending";
+  const locationFee=Number(order.location_delivery_fee||0);
+  const totalDelivery=Number(order.delivery_fee||0);
+  const productDelivery=Math.max(0,totalDelivery-locationFee);
+  const items=Array.isArray(order.items)?order.items:[];
+
+  result.innerHTML=`
+    <div class="trackresult">
+      <h3>Order #${safe(number)}</h3>
+      <div class="trackstatus">${safe(status)}</div>
+      <b>Delivery progress</b>
+      ${renderTimeline(status)}
+      <div class="trackitem">Delivery location: ${safe(order.delivery_location_name||"Not recorded")}</div>
+      <div class="trackitem">Order date: ${order.created_at?new Date(order.created_at).toLocaleString("en-IN"):"Not available"}</div>
+      <h3>Items</h3>
+      ${items.map(item=>`
+        <div class="trackitem">
+          ${safe(item.name||item.product_name||"Product")} · Qty: ${safe(item.quantity||1)} · ${money(item.price||0)}
+        </div>`).join("")}
+      <div class="bill">
+        <div class="billrow"><span>Product delivery</span><strong>${money(productDelivery)}</strong></div>
+        <div class="billrow"><span>Village delivery</span><strong>${money(locationFee)}</strong></div>
+        <div class="billrow"><span>Total delivery</span><strong>${money(totalDelivery)}</strong></div>
+        <div class="billrow billtotal"><span>Order total</span><strong>${money(order.total)}</strong></div>
+      </div>
+    </div>`;
 }
 
-async function initialize(){
-  await Promise.all([loadDeliveryLocations(),loadProducts()]);
-}
-initialize();
+async function loadOrderHistory(){
+  const phone=document.getElementById("historyPhone").value.trim();
+  const result=document.getElementById("orderHistoryResult");
+  const button=document.getElementById("historyButton");
 
-if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
-  window.addEventListener("load",()=>
-    navigator.serviceWorker.register("./sw.js").catch(console.error)
-  );
+  if(!/^[0-9+\-\s()]{10,16}$/.test(phone)){
+    result.innerHTML="<p>Please enter a valid mobile number.</p>";
+    return;
+  }
+
+  button.disabled=true;
+  result.textContent="Loading your orders...";
+
+  const {data,error}=await db.rpc("get_customer_order_history",{
+    p_customer_phone:phone
+  });
+
+  button.disabled=false;
+
+  if(error||!data||data.success===false){
+    result.innerHTML="<p>Could not load order history. Please try again.</p>";
+    console.error(error||data);
+    return;
+  }
+
+  const orders=data.orders||[];
+
+  if(!orders.length){
+    result.innerHTML="<p>No previous orders found for this mobile number.</p>";
+    return;
+  }
+
+  result.innerHTML="<p><b>"+orders.length+" order(s) found</b></p>"+
+    orders.map(order=>{
+      const delivery=Number(order.delivery_fee||0);
+      const villageFee=Number(order.location_delivery_fee||0);
+      return `
+        <div class="history-card">
+          <h3>Order #${safe(order.order_number)}</h3>
+          <div class="history-meta">
+            Date: ${order.created_at?new Date(order.created_at).toLocaleString("en-IN"):"Not available"}<br>
+            Delivery location: ${safe(order.delivery_location_name||"Not recorded")}
+          </div>
+          <div class="history-status">${safe(order.status)}</div>
+          <b>Order total: ${money(order.total)}</b>
+          <div class="history-meta">
+            Total delivery: ${money(delivery)} · Village delivery: ${money(villageFee)}
+          </div>
+          <button class="add history-track"
+            onclick="trackFromHistory('${safe(order.order_number)}')">
+            Track this order
+          </button>
+        </div>`;
+    }).join("");
+}
+
+function trackFromHistory(orderNumber){
+  document.getElementById("trackOrderNumber").value=orderNumber;
+  document.getElementById("trackPhone").value=
+    document.getElementById("historyPhone").value.trim();
+  trackOrder();
+  document.getElementById("trackingResult").scrollIntoView({behavior:"smooth",block:"center"});
+     }
+ async function startApp(){
+  await Promise.all([
+    loadDeliveryLocations(),
+    loadProducts()
+  ]);
+  updateCount();
+  drawCart();
+}
+
+document.addEventListener("DOMContentLoaded",startApp);
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error=>console.error("Service worker error:",error));
+  });
 }
 </script>
 </body>
