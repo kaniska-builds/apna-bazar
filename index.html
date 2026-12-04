@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -218,7 +217,7 @@ input,textarea,select{font:inherit}
    <button class="profilebtn" onclick="openProfile()" aria-label="Open profile menu">👤</button>
   </div>
  </div>
- <input id="search" class="search" placeholder="Search rice, oil, shirts..." oninput="render()">
+  <input id="search" class="search" placeholder="Search rice, oil, shirts..." oninput="render()">
 </header>
 
 <main>
@@ -438,10 +437,10 @@ function safe(value){
 
 function displayOptions(value){
  if(Array.isArray(value))return value.join(", ");
- if(typeof value==="string")return value;
+   if(typeof value==="string")return value;
  return "";
 }
-  
+
 /* DELIVERY LOCATIONS */
 async function loadDeliveryLocations(){
  const label=document.getElementById("locationFeeLabel");
@@ -597,7 +596,7 @@ function render(){
    </article>`;
  }).join("")||"<p>No products available yet.</p>";
 }
-  
+
 /* PRODUCT DETAILS POPUP */
 function openProductDetails(id){
  const p=products.find(x=>String(x.id)===String(id));
@@ -657,8 +656,7 @@ function openProductDetails(id){
 
   <h2 style="margin-bottom:5px">${safe(p.name)}</h2>
   <div class="price" style="font-size:21px">${money(p.price)}</div>
-
-  <div class="detail-description">
+    <div class="detail-description">
    ${safe(p.description||"No product description available.")}
   </div>
 
@@ -686,7 +684,9 @@ function openProductDetails(id){
    <button class="add" onclick="addDetailToCart()" ${available<=0?"disabled":""}>
     ${available<=0?"Out of stock":"＋ Add to cart"}
    </button>
-   <button class="add secondary-btn" onclick="closeProductDetails()">Continue shopping</button>
+   <button class="add" onclick="buyNow()" ${available<=0?"disabled":""}>
+    Buy Now
+   </button>
   </div>
 
   <div style="margin-top:28px;border-top:1px solid #eee;padding-top:18px">
@@ -739,6 +739,31 @@ function addDetailToCart(){
  openCart();
 }
 
+/* BUY NOW */
+function buyNow(){
+ if(!selectedDetailProduct)return;
+
+ const p=selectedDetailProduct;
+ const input=document.getElementById("detailQuantity");
+ const quantity=Number(input.value);
+
+ if(!Number.isInteger(quantity)||quantity<1){
+  alert("Please enter a valid quantity.");
+  return;
+ }
+
+ if(quantity>Number(p.stock)){
+  alert("Only "+Number(p.stock)+" available.");
+  return;
+ }
+
+ const url="checkout.html?product_id="+
+  encodeURIComponent(p.id)+"&quantity="+
+  encodeURIComponent(quantity);
+
+ window.location.href=url;
+}
+
 /* QUICK ADD TO CART */
 function add(id){
  const p=products.find(x=>String(x.id)===String(id));
@@ -788,7 +813,7 @@ function getCartTotals(){
 
  return {items,subtotal,productDelivery,locationDelivery,deliveryTotal,grandTotal};
   }
-  
+
 function updateCartBill(){
  const totals=getCartTotals();
 
@@ -878,8 +903,7 @@ async function placeOrder(){
   message.textContent="Please select your delivery village.";
   return;
  }
-
- if(!totals.items.length){
+   if(!totals.items.length){
   message.textContent="Your cart is empty.";
   return;
  }
@@ -959,7 +983,7 @@ function openMyCart(){
 }
 
 /* ORDER TRACKING */
-  
+
 function renderTimeline(status){
  const stages=["Pending","Accepted","Preparing","Out for Delivery","Delivered"];
  const current=stages.indexOf(status);
@@ -1098,7 +1122,7 @@ async function loadOrderHistory(){
      <button class="add history-track" onclick="trackFromHistory('${safe(order.order_number)}')">
       Track this order
      </button>
-    </div>`;
+         </div>`;
   }).join("");
 }
 
@@ -1305,7 +1329,7 @@ async function saveNewPassword(){
  updateAuthUI();
  showAuthMessage("Your password has been updated successfully.");
   }
-  
+
 /* AUTH STATE */
 function handleAuthState(event,session){
  currentUser=session?.user||null;
