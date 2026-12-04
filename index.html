@@ -27,23 +27,26 @@ body{
 header{
   background:var(--green);
   color:white;
-  padding:18px 16px 22px;
+  padding:16px;
   border-radius:0 0 22px 22px;
 }
 .top{
   display:flex;
   justify-content:space-between;
   align-items:center;
-  gap:12px;
+  gap:10px;
 }
 .brand{font-size:23px;font-weight:800;letter-spacing:-.5px}
 .place{font-size:12px;opacity:.9;margin-top:3px}
-.cartbtn{
+.top-actions{display:flex;gap:8px;align-items:center}
+.cartbtn,.profilebtn{
   border:0;background:white;color:var(--green);
-  padding:10px 13px;border-radius:13px;font-weight:700;
+  padding:10px 12px;border-radius:12px;font-weight:700;
+  cursor:pointer;
 }
+.profilebtn{font-size:19px;padding:8px 12px}
 .search{
-  margin-top:18px;width:100%;padding:14px 15px;
+  margin-top:17px;width:100%;padding:14px 15px;
   border:0;border-radius:13px;font-size:15px;outline:none;
 }
 main{max-width:900px;margin:auto;padding:18px 15px 40px}
@@ -132,7 +135,7 @@ input,textarea,select{font:inherit}
 .history-status{font-weight:800;color:var(--green);margin:7px 0}
 .history-track{margin-top:10px}
 
-/* Customer account and authentication */
+/* Account and profile menu */
 .account-box{
   background:white;border:1px solid var(--line);
   border-radius:15px;padding:16px;margin:20px 0;
@@ -147,6 +150,28 @@ input,textarea,select{font:inherit}
 .auth-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .auth-actions button{flex:1;min-width:120px}
 .account-email{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.profile-menu{
+  display:none;position:fixed;inset:0;background:#0007;
+  z-index:10;align-items:flex-start;justify-content:flex-end;
+  padding:12px;
+}
+.profile-menu.open{display:flex}
+.profile-card{
+  width:100%;max-width:330px;background:white;
+  border-radius:16px;padding:17px;margin-top:58px;
+  box-shadow:0 8px 30px #0002;
+}
+.profile-title{display:flex;justify-content:space-between;align-items:center}
+.profile-link{
+  width:100%;display:flex;align-items:center;gap:12px;
+  border:0;background:white;padding:14px 8px;
+  border-bottom:1px solid var(--line);text-align:left;
+  font-size:15px;font-weight:650;color:var(--dark);
+  cursor:pointer;
+}
+.profile-link:active{background:#f2f7f3}
+.profile-section{font-size:12px;color:var(--muted);font-weight:700;margin:16px 8px 4px}
+.social-link{color:var(--green)}
 @media(min-width:650px){
   .products{grid-template-columns:repeat(3,minmax(0,1fr))}
   .photo{height:120px}
@@ -161,7 +186,10 @@ input,textarea,select{font:inherit}
    <div class="brand">🛍️ Apna Bazar</div>
    <div class="place">Gopal Prasad · Jaleswar · Balasore</div>
   </div>
-  <button class="cartbtn" onclick="openCart()">🛒 Cart <span id="count">0</span></button>
+  <div class="top-actions">
+   <button class="cartbtn" onclick="openCart()">🛒 <span id="count">0</span></button>
+   <button class="profilebtn" onclick="openProfile()" aria-label="Open profile menu">👤</button>
+  </div>
  </div>
  <input id="search" class="search" placeholder="Search rice, oil, shirts..." oninput="render()">
 </header>
@@ -179,9 +207,31 @@ input,textarea,select{font:inherit}
   <div class="emoji">🛒</div>
  </div>
 
- <!-- CUSTOMER ACCOUNT -->
- <section class="account-box">
-  <h2>👤 My Account</h2>
+ <h2>Shop by category</h2>
+ <div class="categories">
+  <button class="cat active" onclick="setCategory('All',this)"><span class="ico">🛍️</span>All</button>
+  <button class="cat" onclick="setCategory('Grocery',this)"><span class="ico">🥦</span>Grocery</button>
+  <button class="cat" onclick="setCategory('Fashion',this)"><span class="ico">👕</span>Fashion</button>
+  <button class="cat" onclick="setCategory('Home',this)"><span class="ico">🧹</span>Home</button>
+ </div>
+
+ <div class="tools">
+  <h2>Popular products</h2>
+  <small id="shown"></small>
+ </div>
+ <div class="products" id="products"></div>
+
+ <div class="note">
+  <b>Delivery charges:</b> The highest product delivery fee in your cart is charged once, plus the delivery charge for your selected village.
+ </div>
+
+ <!-- ACCOUNT: opens from the profile menu -->
+ <section class="account-box" id="accountSection" style="display:none">
+  <div class="sheethead">
+   <h2>👤 My Account</h2>
+   <button class="close" onclick="closeAccount()">Close ✕</button>
+  </div>
+
   <div id="signedOutArea">
    <p class="sub">Create an account or log in using your email.</p>
    <div class="auth-tabs">
@@ -224,45 +274,66 @@ input,textarea,select{font:inherit}
   </div>
  </section>
 
- <h2>Shop by category</h2>
- <div class="categories">
-  <button class="cat active" onclick="setCategory('All',this)"><span class="ico">🛍️</span>All</button>
-  <button class="cat" onclick="setCategory('Grocery',this)"><span class="ico">🥦</span>Grocery</button>
-  <button class="cat" onclick="setCategory('Fashion',this)"><span class="ico">👕</span>Fashion</button>
-  <button class="cat" onclick="setCategory('Home',this)"><span class="ico">🧹</span>Home</button>
- </div>
+ <!-- MY ORDERS -->
+ <section id="ordersSection" style="display:none">
+  <section class="trackbox">
+   <div class="sheethead">
+    <h2>🧾 My Order History</h2>
+    <button class="close" onclick="closeOrders()">Close ✕</button>
+   </div>
+   <p class="sub">Enter your mobile number to see your previous orders.</p>
+   <input class="field" id="historyPhone" placeholder="Enter your mobile number" inputmode="tel">
+   <button class="add" id="historyButton" onclick="loadOrderHistory()">View My Orders</button>
+   <div id="orderHistoryResult" aria-live="polite"></div>
+  </section>
 
- <div class="tools">
-  <h2>Popular products</h2>
-  <small id="shown"></small>
- </div>
- <div class="products" id="products"></div>
-
- <div class="note">
-  <b>Delivery charges:</b> The highest product delivery fee in your cart is charged once, plus the delivery charge for your selected village.
- </div>
-
- <section class="trackbox">
-  <h2>🧾 My Order History</h2>
-  <p class="sub">Enter your mobile number to see your previous orders.</p>
-  <input class="field" id="historyPhone" placeholder="Enter your mobile number" inputmode="tel">
-  <button class="add" id="historyButton" onclick="loadOrderHistory()">View My Orders</button>
-  <div id="orderHistoryResult" aria-live="polite"></div>
- </section>
-
- <section class="trackbox">
-  <h2>📦 Track My Order</h2>
-  <p class="sub">Track your order using your order number and mobile number.</p>
-  <input class="field" id="trackOrderNumber" placeholder="Enter your order number" inputmode="numeric">
-  <label for="trackPhone"><b>Mobile number</b></label>
-  <input class="field" id="trackPhone" placeholder="Enter the mobile number used for ordering" inputmode="tel">
-  <button class="add" id="trackButton" onclick="trackOrder()">Track My Order</button>
-  <div id="trackingResult" aria-live="polite"></div>
+  <section class="trackbox">
+   <h2>📦 Track My Order</h2>
+   <p class="sub">Track your order using your order number and mobile number.</p>
+   <input class="field" id="trackOrderNumber" placeholder="Enter your order number" inputmode="numeric">
+   <label for="trackPhone"><b>Mobile number</b></label>
+   <input class="field" id="trackPhone" placeholder="Enter the mobile number used for ordering" inputmode="tel">
+   <button class="add" id="trackButton" onclick="trackOrder()">Track My Order</button>
+   <div id="trackingResult" aria-live="polite"></div>
+  </section>
  </section>
 </main>
 
 <footer>Apna Bazar · Local shopping for Gopal Prasad and nearby villages</footer>
 
+<!-- PROFILE MENU -->
+<div class="profile-menu" id="profileMenu" onclick="if(event.target===this)closeProfile()">
+ <section class="profile-card">
+  <div class="profile-title">
+   <h2>👤 My Profile</h2>
+   <button class="close" onclick="closeProfile()">✕</button>
+  </div>
+
+  <button class="profile-link" onclick="openAccount()">
+   <span>👤</span> My Account
+  </button>
+
+  <button class="profile-link" onclick="openOrders()">
+   <span>📦</span> My Orders
+  </button>
+
+  <button class="profile-link" onclick="openMyCart()">
+   <span>🛒</span> My Cart
+  </button>
+
+  <div class="profile-section">FOLLOW US</div>
+
+  <a class="profile-link social-link" href="https://www.instagram.com/kaniskaparidaaa?knvt=MTl5djJiYTF5b2I4MQ==" target="_blank" rel="noopener noreferrer">
+   <span>📸</span> Instagram
+  </a>
+
+  <a class="profile-link social-link" href="https://www.facebook.com/share/1WqErKbfqA/" target="_blank" rel="noopener noreferrer">
+   <span>📘</span> Facebook
+  </a>
+ </section>
+</div>
+
+<!-- CART -->
 <div class="panel" id="cartPanel" onclick="if(event.target===this)closeCart()">
  <section class="sheet">
   <div class="sheethead">
@@ -298,6 +369,7 @@ input,textarea,select{font:inherit}
   <div class="note">Cash on Delivery · Order details will be sent to the shop.</div>
  </section>
 </div>
+</body>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -382,7 +454,7 @@ function selectDeliveryLocation(){
  document.getElementById("locationFeeLabel").textContent=
   selected?("Location delivery charge: "+money(locationFee)):"Select your village during checkout";
  document.getElementById("locationFeeTitle").textContent=
-  selected?selectedLocationName+" delivery":"Village delivery";
+  selected?selected.location_name+" delivery":"Village delivery";
 
  updateCartBill();
 }
@@ -621,7 +693,48 @@ async function placeOrder(){
 
  button.disabled=false;
 }
+</script>
 
+<script>
+/* PROFILE MENU */
+function openProfile(){
+ document.getElementById("profileMenu").classList.add("open");
+}
+
+function closeProfile(){
+ document.getElementById("profileMenu").classList.remove("open");
+}
+
+function openAccount(){
+ closeProfile();
+
+ const section=document.getElementById("accountSection");
+ section.style.display="block";
+ section.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function closeAccount(){
+ document.getElementById("accountSection").style.display="none";
+}
+
+function openOrders(){
+ closeProfile();
+
+ const section=document.getElementById("ordersSection");
+ section.style.display="block";
+ section.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function closeOrders(){
+ document.getElementById("ordersSection").style.display="none";
+}
+
+function openMyCart(){
+ closeProfile();
+ openCart();
+}
+
+/* ORDER TRACKING */
 function renderTimeline(status){
  const stages=["Pending","Accepted","Preparing","Out for Delivery","Delivered"];
  const current=stages.indexOf(status);
@@ -697,6 +810,7 @@ async function trackOrder(){
   </div>`;
 }
 
+/* CUSTOMER ORDER HISTORY */
 async function loadOrderHistory(){
  const phone=document.getElementById("historyPhone").value.trim();
  const result=document.getElementById("orderHistoryResult");
@@ -765,7 +879,7 @@ function trackFromHistory(orderNumber){
  });
 }
 
-  
+/* EMAIL AUTHENTICATION */
 function showAuthMode(mode){
  currentAuthMode=mode;
 
@@ -953,6 +1067,7 @@ function handleAuthState(event,session){
 
  if(event==="PASSWORD_RECOVERY"){
   recoveryMode=true;
+  openAccount();
   document.getElementById("newPasswordArea").style.display="block";
   showAuthMessage("Enter and confirm your new password below.");
  }
@@ -962,6 +1077,7 @@ function handleAuthState(event,session){
  }
 }
 
+/* START APP */
 async function startApp(){
  showAuthMode("login");
 
@@ -997,5 +1113,4 @@ if("serviceWorker" in navigator){
 }
 </script>
 </body>
- </html>
- 
+</html>
