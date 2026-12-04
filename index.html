@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -70,6 +69,7 @@ h2{font-size:18px;margin:20px 0 12px}
 .product{
   background:white;border:1px solid var(--line);
   border-radius:15px;padding:12px;min-width:0;
+  cursor:pointer;
 }
 .photo{
   height:92px;border-radius:11px;background:#f0f4ef;
@@ -85,6 +85,7 @@ h2{font-size:18px;margin:20px 0 12px}
 }
 .add:disabled{opacity:.5}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+
 .panel{
   display:none;position:fixed;inset:0;background:#0007;
   z-index:5;align-items:flex-end;justify-content:center;
@@ -110,6 +111,7 @@ input,textarea,select{font:inherit}
 .billrow{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:5px 0}
 .billtotal{border-top:1px solid #dce5dd;margin-top:8px;padding-top:10px;font-size:17px;font-weight:800}
 .note{background:#fff8df;border-radius:10px;padding:11px;font-size:12px;color:#715b19;margin-top:12px}
+
 .trackbox{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;margin:24px 0}
 .trackresult{background:#f5f8f5;border-radius:12px;padding:13px;margin-top:14px;font-size:13px;overflow-wrap:anywhere}
 .trackstatus{font-size:17px;font-weight:800;color:var(--green);margin:8px 0}
@@ -166,14 +168,44 @@ input,textarea,select{font:inherit}
 .profile-link:active{background:#f2f7f3}
 .profile-section{font-size:12px;color:var(--muted);font-weight:700;margin:16px 8px 4px}
 .social-link{color:var(--green)}
+
+/* PRODUCT DETAILS */
+.detail-photo{
+  width:100%;height:260px;background:#f0f4ef;
+  border-radius:14px;display:grid;place-items:center;
+  overflow:hidden;font-size:60px;margin:14px 0;
+}
+.detail-photo img{width:100%;height:100%;object-fit:contain}
+.detail-description{
+  color:#52675a;font-size:14px;line-height:1.6;margin:12px 0;
+}
+.detail-info{
+  background:#f5f8f5;padding:12px;
+  border-radius:12px;margin:12px 0;
+  font-size:14px;line-height:1.8;
+}
+.detail-quantity{
+  display:flex;align-items:center;gap:12px;margin:16px 0;
+}
+.detail-quantity input{
+  width:85px;padding:10px;
+  border:1px solid var(--line);border-radius:9px;
+}
+.secondary-btn{
+  background:#e8f2eb;color:var(--green);margin-bottom:8px;
+}
+.detail-actions{display:flex;gap:9px;margin-top:14px}
+.detail-actions button{flex:1}
+
 @media(min-width:650px){
   .products{grid-template-columns:repeat(3,minmax(0,1fr))}
   .photo{height:120px}
+  .detail-photo{height:320px}
 }
 </style>
 </head>
-
 <body>
+
 <header>
  <div class="top">
   <div>
@@ -220,7 +252,7 @@ input,textarea,select{font:inherit}
  </div>
 </main>
 
-<!-- ACCOUNT -->
+<!-- CUSTOMER ACCOUNT -->
 <section class="account-box" id="accountSection" style="display:none">
  <div class="sheethead">
   <h2>👤 My Account</h2>
@@ -248,6 +280,7 @@ input,textarea,select{font:inherit}
   <div class="auth-actions">
    <button class="add" id="authSubmitButton" onclick="submitAuth()">Login</button>
   </div>
+
   <button id="forgotPasswordButton" onclick="sendPasswordReset()" style="border:0;background:none;color:#176b45;padding:12px 0;font-weight:700">
    Forgot password?
   </button>
@@ -277,14 +310,10 @@ input,textarea,select{font:inherit}
    <button class="close" onclick="closeOrders()">Close ✕</button>
   </div>
 
-  <p class="sub" id="historyAccountMessage">
-   Please log in to view your private order history.
-  </p>
+  <p class="sub" id="historyAccountMessage">Please log in to view your private order history.</p>
 
   <div id="historyLoginPrompt">
-   <button class="add" onclick="openAccount()">
-    Login to View My Orders
-   </button>
+   <button class="add" onclick="openAccount()">Login to View My Orders</button>
   </div>
 
   <div id="orderHistoryResult" aria-live="polite"></div>
@@ -311,27 +340,24 @@ input,textarea,select{font:inherit}
    <button class="close" onclick="closeProfile()">✕</button>
   </div>
 
-  <button class="profile-link" onclick="openAccount()">
-   <span>👤</span> My Account
-  </button>
-
-  <button class="profile-link" onclick="openOrders()">
-   <span>📦</span> My Orders
-  </button>
-
-  <button class="profile-link" onclick="openMyCart()">
-   <span>🛒</span> My Cart
-  </button>
+  <button class="profile-link" onclick="openAccount()"><span>👤</span> My Account</button>
+  <button class="profile-link" onclick="openOrders()"><span>📦</span> My Orders</button>
+  <button class="profile-link" onclick="openMyCart()"><span>🛒</span> My Cart</button>
 
   <div class="profile-section">FOLLOW US</div>
+  <a class="profile-link social-link" href="https://www.instagram.com/kaniskaparidaaa?knvt=MTl5djJiYTF5b2I4MQ==" target="_blank" rel="noopener noreferrer"><span>📸</span> Instagram</a>
+  <a class="profile-link social-link" href="https://www.facebook.com/share/1WqErKbfqA/" target="_blank" rel="noopener noreferrer"><span>📘</span> Facebook</a>
+ </section>
+</div>
 
-  <a class="profile-link social-link" href="https://www.instagram.com/kaniskaparidaaa?knvt=MTl5djJiYTF5b2I4MQ==" target="_blank" rel="noopener noreferrer">
-   <span>📸</span> Instagram
-  </a>
-
-  <a class="profile-link social-link" href="https://www.facebook.com/share/1WqErKbfqA/" target="_blank" rel="noopener noreferrer">
-   <span>📘</span> Facebook
-  </a>
+<!-- PRODUCT DETAILS POPUP -->
+<div class="panel" id="productDetailsPanel" onclick="if(event.target===this)closeProductDetails()">
+ <section class="sheet">
+  <div class="sheethead">
+   <h2>Product Details</h2>
+   <button class="close" onclick="closeProductDetails()">Close ✕</button>
+  </div>
+  <div id="productDetailsContent"></div>
  </section>
 </div>
 
@@ -371,7 +397,6 @@ input,textarea,select{font:inherit}
   <div class="note">Cash on Delivery · Order details will be sent to the shop.</div>
  </section>
 </div>
-  
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL="https://qsqdddtssrsjokppnmsu.supabase.co";
@@ -386,9 +411,8 @@ let selectedDeliveryLocationId="";
 let selectedLocationName="";
 let locationFee=null;
 let locationsLoaded=false;
-let currentAuthMode="login";
-let currentUser=null;
-let recoveryMode=false;
+
+let selectedDetailProduct=null;
 
 function money(value){
  return "₹"+Number(value||0).toFixed(2);
@@ -400,9 +424,17 @@ function safe(value){
  })[c]);
 }
 
+function displayOptions(value){
+ if(Array.isArray(value))return value.join(", ");
+ if(typeof value==="string")return value;
+ return "";
+}
+
+/* DELIVERY LOCATIONS */
 async function loadDeliveryLocations(){
  const label=document.getElementById("locationFeeLabel");
  const select=document.getElementById("deliveryLocation");
+
  label.textContent="Loading delivery locations...";
  select.innerHTML='<option value="">Loading delivery locations...</option>';
 
@@ -431,7 +463,9 @@ async function loadDeliveryLocations(){
  }
 
  select.innerHTML='<option value="">Choose your village</option>'+
-  deliveryLocations.map(item=>'<option value="'+safe(item.id)+'">'+safe(item.location_name)+'</option>').join("");
+  deliveryLocations.map(item=>
+   '<option value="'+safe(item.id)+'">'+safe(item.location_name)+'</option>'
+  ).join("");
 
  label.textContent="Choose your village during checkout";
  updateCartBill();
@@ -451,15 +485,20 @@ function selectDeliveryLocation(){
   locationFee=Number(selected.distance_fee||0);
  }
 
- document.getElementById("locationLabel").textContent=selectedLocationName||"Choose at checkout";
+ document.getElementById("locationLabel").textContent=
+  selectedLocationName||"Choose at checkout";
+
  document.getElementById("locationFeeLabel").textContent=
-  selected?("Location delivery charge: "+money(locationFee)):"Select your village during checkout";
+  selected?("Location delivery charge: "+money(locationFee)):
+  "Select your village during checkout";
+
  document.getElementById("locationFeeTitle").textContent=
   selected?selected.location_name+" delivery":"Village delivery";
 
  updateCartBill();
 }
 
+/* LOAD PRODUCTS */
 async function loadProducts(){
  const container=document.getElementById("products");
  container.innerHTML="<p>Loading products...</p>";
@@ -487,14 +526,20 @@ function setCategory(c,el){
  render();
 }
 
+/* PRODUCT CARDS */
 function render(){
  const q=document.getElementById("search").value.toLowerCase();
+
  const list=products.filter(p=>
   (category==="All"||p.category===category)&&
-  ((p.name||"").toLowerCase().includes(q)||(p.category||"").toLowerCase().includes(q))
+  (
+   (p.name||"").toLowerCase().includes(q)||
+   (p.category||"").toLowerCase().includes(q)
+  )
  );
 
  document.getElementById("shown").textContent=list.length+" items";
+
  document.getElementById("products").innerHTML=list.map(p=>{
   const photo=p.image_url
    ?`<img src="${safe(p.image_url)}" alt="${safe(p.name)}" style="width:100%;height:100%;object-fit:cover;border-radius:11px">`
@@ -502,31 +547,123 @@ function render(){
 
   const details=[
    p.description,
-   p.sizes?.length?"Sizes: "+p.sizes.join(", "):"",
-   p.colors?.length?"Colors: "+p.colors.join(", "):""
+   displayOptions(p.sizes)?"Sizes: "+displayOptions(p.sizes):"",
+   displayOptions(p.colors)?"Colors: "+displayOptions(p.colors):""
   ].filter(Boolean).join(" · ");
 
   const fee=Number(p.delivery_fee||0);
 
   return `
-   <article class="product">
+   <article class="product" onclick="openProductDetails('${safe(p.id)}')" style="cursor:pointer">
     <div class="photo">${photo}</div>
     <div class="pname">${safe(p.name)}</div>
     <div class="desc">${safe(details)}</div>
     <div class="price">${money(p.price)}</div>
     <div class="delivery-tag">Product delivery fee: ${money(fee)}</div>
-    <button class="add" onclick="add('${p.id}')" ${Number(p.stock)<=0?"disabled":""}>
+    <button class="add" onclick="event.stopPropagation();add('${safe(p.id)}')" ${Number(p.stock)<=0?"disabled":""}>
      ${Number(p.stock)<=0?"Out of stock":"＋ Add to cart"}
     </button>
+    <div style="text-align:center;font-size:11px;color:#176b45;margin-top:9px">Tap to view product details</div>
    </article>`;
  }).join("")||"<p>No products available yet.</p>";
 }
 
+/* PRODUCT DETAILS POPUP */
+function openProductDetails(id){
+ const p=products.find(x=>String(x.id)===String(id));
+ if(!p)return;
+
+ selectedDetailProduct=p;
+
+ const alreadyInCart=Number(cart[p.id]||0);
+ const available=Math.max(0,Number(p.stock||0)-alreadyInCart);
+
+ const photo=p.image_url
+  ?`<img src="${safe(p.image_url)}" alt="${safe(p.name)}">`
+  :"🛍️";
+
+ const sizes=displayOptions(p.sizes);
+ const colors=displayOptions(p.colors);
+
+ document.getElementById("productDetailsContent").innerHTML=`
+  <div class="detail-photo">${photo}</div>
+
+  <h2 style="margin-bottom:5px">${safe(p.name)}</h2>
+  <div class="price" style="font-size:21px">${money(p.price)}</div>
+
+  <div class="detail-description">
+   ${safe(p.description||"No product description available.")}
+  </div>
+
+  <div class="detail-info">
+   <div><b>Category:</b> ${safe(p.category||"General")}</div>
+   <div><b>Availability:</b> ${available>0?available+" available":"Out of stock"}</div>
+   <div><b>Product delivery fee:</b> ${money(p.delivery_fee||0)}</div>
+   ${sizes?`<div><b>Available sizes:</b> ${safe(sizes)}</div>`:""}
+   ${colors?`<div><b>Available colours:</b> ${safe(colors)}</div>`:""}
+  </div>
+
+  <div class="detail-quantity">
+   <label for="detailQuantity"><b>Quantity:</b></label>
+   <input
+    id="detailQuantity"
+    type="number"
+    min="1"
+    max="${available}"
+    value="1"
+    ${available<=0?"disabled":""}
+   >
+  </div>
+
+  <div class="detail-actions">
+   <button class="add" onclick="addDetailToCart()" ${available<=0?"disabled":""}>
+    ${available<=0?"Out of stock":"＋ Add to cart"}
+   </button>
+   <button class="add secondary-btn" onclick="closeProductDetails()">Continue shopping</button>
+  </div>
+ `;
+
+ document.getElementById("productDetailsPanel").classList.add("open");
+}
+
+function closeProductDetails(){
+ document.getElementById("productDetailsPanel").classList.remove("open");
+ selectedDetailProduct=null;
+}
+
+function addDetailToCart(){
+ if(!selectedDetailProduct)return;
+
+ const p=selectedDetailProduct;
+ const input=document.getElementById("detailQuantity");
+ const quantity=Number(input.value);
+ const alreadyInCart=Number(cart[p.id]||0);
+
+ if(!Number.isInteger(quantity)||quantity<1){
+  alert("Please enter a valid quantity.");
+  return;
+ }
+
+ if(alreadyInCart+quantity>Number(p.stock)){
+  alert("Only "+Math.max(0,Number(p.stock)-alreadyInCart)+" more available.");
+  return;
+ }
+
+ cart[p.id]=alreadyInCart+quantity;
+
+ updateCount();
+ drawCart();
+ closeProductDetails();
+ openCart();
+}
+
+/* QUICK ADD TO CART */
 function add(id){
- const p=products.find(x=>x.id===id);
+ const p=products.find(x=>String(x.id)===String(id));
  if(!p||Number(p.stock)<=0)return;
 
- const current=cart[id]||0;
+ const current=Number(cart[id]||0);
+
  if(current>=Number(p.stock)){
   alert("Sorry, only "+p.stock+" available.");
   return;
@@ -537,6 +674,7 @@ function add(id){
  drawCart();
 }
 
+/* CART */
 function updateCount(){
  document.getElementById("count").textContent=
   Object.values(cart).reduce((a,b)=>a+b,0);
@@ -553,8 +691,15 @@ function closeCart(){
 
 function getCartTotals(){
  const items=products.filter(p=>cart[p.id]);
- const subtotal=items.reduce((sum,p)=>sum+Number(p.price)*cart[p.id],0);
- const productDelivery=items.reduce((highest,p)=>Math.max(highest,Number(p.delivery_fee||0)),0);
+
+ const subtotal=items.reduce(
+  (sum,p)=>sum+Number(p.price)*cart[p.id],0
+ );
+
+ const productDelivery=items.reduce(
+  (highest,p)=>Math.max(highest,Number(p.delivery_fee||0)),0
+ );
+
  const locationDelivery=Number(locationFee||0);
  const deliveryTotal=productDelivery+locationDelivery;
  const grandTotal=subtotal+deliveryTotal;
@@ -567,14 +712,16 @@ function updateCartBill(){
 
  document.getElementById("subtotal").textContent=money(totals.subtotal);
  document.getElementById("productDelivery").textContent=money(totals.productDelivery);
+
  document.getElementById("locationDelivery").textContent=
   locationFee===null?"Select village":money(totals.locationDelivery);
+
  document.getElementById("total").textContent=money(totals.grandTotal);
 
  document.getElementById("deliveryExplanation").textContent=
   selectedDeliveryLocationId
-  ?"Highest product delivery fee is charged once, plus "+selectedLocationName+" delivery."
-  :"Choose your delivery village to calculate the final delivery charge.";
+   ?"Highest product delivery fee is charged once, plus "+selectedLocationName+" delivery."
+   :"Choose your delivery village to calculate the final delivery charge.";
 
  const button=document.getElementById("placeOrderButton");
  const canOrder=locationsLoaded&&!!selectedDeliveryLocationId&&totals.items.length>0;
@@ -598,9 +745,9 @@ function drawCart(){
      <small>Product delivery fee: ${money(p.delivery_fee||0)}</small>
     </div>
     <div class="qty">
-     <button onclick="change('${p.id}',-1)">−</button>
+     <button onclick="change('${safe(p.id)}',-1)">−</button>
      ${cart[p.id]}
-     <button onclick="change('${p.id}',1)">＋</button>
+     <button onclick="change('${safe(p.id)}',1)">＋</button>
     </div>
    </div>`).join("")
   :"<p>Your cart is empty.</p>";
@@ -609,10 +756,11 @@ function drawCart(){
 }
 
 function change(id,n){
- const p=products.find(x=>x.id===id);
+ const p=products.find(x=>String(x.id)===String(id));
  if(!p)return;
 
  const next=(cart[id]||0)+n;
+
  if(next>Number(p.stock)){
   alert("Sorry, only "+p.stock+" available.");
   return;
@@ -625,6 +773,7 @@ function change(id,n){
  drawCart();
 }
 
+/* PLACE ORDER */
 async function placeOrder(){
  const name=document.getElementById("custName").value.trim();
  const phone=document.getElementById("custPhone").value.trim();
@@ -690,10 +839,10 @@ async function placeOrder(){
 
  document.getElementById("trackOrderNumber").value=orderNumber;
  document.getElementById("trackPhone").value=phone;
-button.disabled=false;
-  }
- </script>
-<script>
+ button.disabled=false;
+}
+  </script>
+  <script>
 /* PROFILE MENU */
 function openProfile(){
  document.getElementById("profileMenu").classList.add("open");
@@ -721,9 +870,7 @@ function openOrders(){
  updateOrderHistoryAccess();
  section.scrollIntoView({behavior:"smooth",block:"start"});
 
- if(currentUser){
-  loadOrderHistory();
- }
+ if(currentUser)loadOrderHistory();
 }
 
 function closeOrders(){
@@ -811,7 +958,7 @@ async function trackOrder(){
   </div>`;
 }
 
-/* PRIVATE CUSTOMER ORDER HISTORY */
+/* CUSTOMER ORDER HISTORY */
 function updateOrderHistoryAccess(){
  const loggedIn=!!currentUser;
  const message=document.getElementById("historyAccountMessage");
@@ -824,9 +971,7 @@ function updateOrderHistoryAccess(){
 
  prompt.style.display=loggedIn?"none":"block";
 
- if(!loggedIn){
-  result.innerHTML="";
- }
+ if(!loggedIn)result.innerHTML="";
 }
 
 async function loadOrderHistory(){
@@ -893,7 +1038,10 @@ function trackFromHistory(orderNumber){
  });
 }
 
-/* EMAIL AUTHENTICATION */
+/* EMAIL LOGIN AND SIGNUP */
+let currentAuthMode="login";
+let currentUser=null;
+
 function showAuthMode(mode){
  currentAuthMode=mode;
 
@@ -990,6 +1138,7 @@ async function submitAuth(){
 
    currentUser=data.user;
    updateAuthUI();
+
    showAuthMessage("Login successful. Welcome to Apna Bazar!");
    document.getElementById("authPassword").value="";
 
@@ -1015,11 +1164,11 @@ async function logoutCustomer(){
  }
 
  currentUser=null;
- recoveryMode=false;
  updateAuthUI();
  showAuthMessage("You have logged out successfully.");
 }
 
+/* PASSWORD RESET */
 async function sendPasswordReset(){
  const email=document.getElementById("authEmail").value.trim();
 
@@ -1075,18 +1224,17 @@ async function saveNewPassword(){
  document.getElementById("confirmNewPassword").value="";
  document.getElementById("newPasswordArea").style.display="none";
 
- recoveryMode=false;
  currentUser=data.user;
  updateAuthUI();
  showAuthMessage("Your password has been updated successfully.");
 }
 
+/* AUTH STATE */
 function handleAuthState(event,session){
  currentUser=session?.user||null;
  updateAuthUI();
 
  if(event==="PASSWORD_RECOVERY"){
-  recoveryMode=true;
   openAccount();
   document.getElementById("newPasswordArea").style.display="block";
   showAuthMessage("Enter and confirm your new password below.");
@@ -1107,9 +1255,7 @@ async function startApp(){
 
  const {data:{session},error}=await db.auth.getSession();
 
- if(error){
-  console.error("Session error:",error);
- }
+ if(error)console.error("Session error:",error);
 
  currentUser=session?.user||null;
  updateAuthUI();
@@ -1136,5 +1282,6 @@ if("serviceWorker" in navigator){
  });
 }
 </script>
+
 </body>
 </html>
