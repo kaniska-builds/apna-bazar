@@ -112,8 +112,7 @@ input,textarea,select{font:inherit}
  <section class="trackbox">
   <h2>📦 My Orders</h2>
   <p class="sub">Track your order using your order number and mobile number.</p>
-  <label for="trackOrderNumber"><b>Order number</b></label>
-  <input class="field" id="trackOrderNumber" placeholder="Enter your order number" inputmode="numeric">
+    <input class="field" id="trackOrderNumber" placeholder="Enter your order number" inputmode="numeric">
   <label for="trackPhone"><b>Mobile number</b></label>
   <input class="field" id="trackPhone" placeholder="Enter the mobile number used for ordering" inputmode="tel">
   <button class="add" id="trackButton" onclick="trackOrder()">Track My Order</button>
@@ -172,7 +171,7 @@ function money(value){
 
 function safe(value){
   return String(value??"").replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"
   })[c]);
 }
 
@@ -223,9 +222,7 @@ function selectDeliveryLocation(){
     locationFee=null;
   }else{
     selectedDeliveryLocationId=selected.id;
-    selectedLocationName=selected.location_name;
-    locationFee=Number(selected.distance_fee);
-  }
+     }
 
   document.getElementById("locationLabel").textContent=selectedLocationName||"Choose at checkout";
   document.getElementById("locationFeeLabel").textContent=
@@ -340,8 +337,7 @@ function updateCartBill(){
   document.getElementById("locationDelivery").textContent=
     locationFee===null?"Select village":money(totals.locationDelivery);
   document.getElementById("total").textContent=money(totals.grandTotal);
-
-  document.getElementById("deliveryExplanation").textContent=
+   document.getElementById("deliveryExplanation").textContent=
     selectedDeliveryLocationId
     ?"Highest product delivery fee is charged once, plus "+selectedLocationName+" delivery."
     :"Choose your delivery village to calculate the final delivery charge.";
@@ -476,26 +472,10 @@ function renderOrderTimeline(status){
       html+=`<div class="timeline-line ${index<currentIndex?"done":""}"></div>`;
     }
   });
-  html+='</div>
-       const isDone=index<currentIndex;
-    const isCurrent=index===currentIndex;
-    const className=isDone?"done":(isCurrent?"current":"");
-    const symbol=isDone?"✓":(isCurrent?"●":String(index+1));
-
-    html+=`
-      <div class="timeline-step ${className}">
-        <span class="timeline-icon">${symbol}</span>
-        <span>${stage}${isCurrent?" · Current":""}</span>
-      </div>`;
-    if(index<stages.length-1){
-      html+=`<div class="timeline-line ${index<currentIndex?"done":""}"></div>`;
-    }
-  });
   html+='</div>';
   return html;
 }
-
-async function trackOrder(){
+ async function trackOrder(){
   const button=document.getElementById("trackButton");
   const result=document.getElementById("trackingResult");
   const orderNumber=document.getElementById("trackOrderNumber").value.trim();
