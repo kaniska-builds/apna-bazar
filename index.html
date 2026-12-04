@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -8,7 +7,6 @@
 <meta name="description" content="Apna Bazar - local grocery and fashion shopping.">
 <link rel="manifest" href="manifest.json">
 <title>Apna Bazar | Local Shopping</title>
-
 <style>
 :root{--green:#176b45;--dark:#123c2b;--cream:#f5f7f3;--muted:#66736b;--line:#e4e9e4}
 *{box-sizing:border-box}
@@ -60,10 +58,18 @@ input,textarea,select{font:inherit}
 .trackresult{background:#f5f8f5;border-radius:12px;padding:13px;margin-top:14px;font-size:13px;overflow-wrap:anywhere}
 .trackstatus{font-size:17px;font-weight:800;color:var(--green);margin:8px 0}
 .trackitem{padding:8px 0;border-bottom:1px solid var(--line)}
+.order-timeline{display:flex;flex-direction:column;gap:0;margin:18px 0}
+.timeline-step{display:flex;align-items:center;gap:12px;min-height:42px;position:relative}
+.timeline-icon{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#e8eee9;color:#829087;font-size:13px;font-weight:800;flex-shrink:0;z-index:1}
+.timeline-step.done .timeline-icon,.timeline-step.current .timeline-icon{background:var(--green);color:white}
+.timeline-step span:last-child{color:#829087;font-size:13px}
+.timeline-step.done span:last-child,.timeline-step.current span:last-child{color:var(--dark);font-weight:700}
+.timeline-line{width:2px;height:17px;background:#dce5dd;margin-left:12px}
+.timeline-line.done{background:var(--green)}
+.cancelled-note{background:#fff0ef;color:#a12a22;border-radius:10px;padding:12px;margin:16px 0;font-weight:700}
 @media(min-width:650px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.photo{height:120px}}
 </style>
 </head>
-
 <body>
 <header>
  <div class="top">
@@ -79,7 +85,6 @@ input,textarea,select{font:inherit}
 <main>
  <div class="welcome">Shopping made local ❤️</div>
  <div class="sub">Your neighbourhood grocery & fashion store</div>
-
  <div class="banner">
   <div>
    <b>Everyday essentials, closer to home</b><br>
@@ -101,11 +106,9 @@ input,textarea,select{font:inherit}
   <h2>Popular products</h2>
   <small id="shown"></small>
  </div>
-
  <div class="products" id="products"></div>
  <div class="note"><b>Delivery charges:</b> The highest product delivery fee in your cart is charged once, plus the delivery charge for your selected village.</div>
 
- <!-- MY ORDERS -->
  <section class="trackbox">
   <h2>📦 My Orders</h2>
   <p class="sub">Track your order using your order number and mobile number.</p>
@@ -126,28 +129,22 @@ input,textarea,select{font:inherit}
    <h2>Your cart</h2>
    <button class="close" onclick="closeCart()">Close ✕</button>
   </div>
-
   <div id="cartItems"></div>
-
   <div class="bill">
    <div class="billrow"><span>Product subtotal</span><strong id="subtotal">₹0.00</strong></div>
    <div class="billrow"><span>Product delivery fee (once)</span><strong id="productDelivery">₹0.00</strong></div>
    <div class="billrow"><span id="locationFeeTitle">Village delivery</span><strong id="locationDelivery">₹0.00</strong></div>
    <div class="billrow billtotal"><span>Grand total</span><strong id="total">₹0.00</strong></div>
   </div>
-
   <div class="note" id="deliveryExplanation">Choose your delivery village to calculate the final total.</div>
-
   <h2>Delivery details</h2>
   <label for="deliveryLocation"><b>Select your delivery village</b></label>
   <select class="field" id="deliveryLocation" onchange="selectDeliveryLocation()">
    <option value="">Loading delivery locations...</option>
   </select>
-
   <input class="field" id="custName" placeholder="Your full name">
   <input class="field" id="custPhone" placeholder="Mobile number" inputmode="numeric">
   <textarea class="field" id="custAddress" placeholder="Village, landmark and full delivery address" rows="3"></textarea>
-
   <button class="add" id="placeOrderButton" onclick="placeOrder()" disabled>Place Order · Cash on Delivery</button>
   <p id="orderMessage"></p>
   <div class="note">Cash on Delivery · Order details will be sent to the shop.</div>
@@ -182,7 +179,6 @@ function safe(value){
 async function loadDeliveryLocations(){
   const label=document.getElementById("locationFeeLabel");
   const select=document.getElementById("deliveryLocation");
-
   label.textContent="Loading delivery locations...";
   select.innerHTML='<option value="">Loading delivery locations...</option>';
 
@@ -211,9 +207,7 @@ async function loadDeliveryLocations(){
   }
 
   select.innerHTML='<option value="">Choose your village</option>'+
-    deliveryLocations.map(item=>
-      '<option value="'+safe(item.id)+'">'+safe(item.location_name)+'</option>'
-    ).join("");
+    deliveryLocations.map(item=>'<option value="'+safe(item.id)+'">'+safe(item.location_name)+'</option>').join("");
 
   label.textContent="Choose your village during checkout";
   updateCartBill();
@@ -233,13 +227,9 @@ function selectDeliveryLocation(){
     locationFee=Number(selected.distance_fee);
   }
 
-  document.getElementById("locationLabel").textContent=
-    selectedLocationName||"Choose at checkout";
-
+  document.getElementById("locationLabel").textContent=selectedLocationName||"Choose at checkout";
   document.getElementById("locationFeeLabel").textContent=
-    selected?("Location delivery charge: "+money(locationFee)):
-    "Select your village during checkout";
-
+    selected?("Location delivery charge: "+money(locationFee)):"Select your village during checkout";
   document.getElementById("locationFeeTitle").textContent=
     selected?selectedLocationName+" delivery":"Village delivery";
 
@@ -275,26 +265,21 @@ function setCategory(c,el){
 
 function render(){
   const q=document.getElementById("search").value.toLowerCase();
-
   const list=products.filter(p=>
     (category==="All"||p.category===category)&&
-    ((p.name||"").toLowerCase().includes(q)||
-     (p.category||"").toLowerCase().includes(q))
+    ((p.name||"").toLowerCase().includes(q)||(p.category||"").toLowerCase().includes(q))
   );
 
   document.getElementById("shown").textContent=list.length+" items";
-
   document.getElementById("products").innerHTML=list.map(p=>{
     const photo=p.image_url
       ?`<img src="${safe(p.image_url)}" alt="${safe(p.name)}" style="width:100%;height:100%;object-fit:cover;border-radius:11px">`
       :"🛍️";
-
     const details=[
       p.description,
       p.sizes?.length?"Sizes: "+p.sizes.join(", "):"",
       p.colors?.length?"Colors: "+p.colors.join(", "):""
     ].filter(Boolean).join(" · ");
-
     const fee=Number(p.delivery_fee||0);
 
     return `
@@ -304,8 +289,7 @@ function render(){
         <div class="desc">${safe(details)}</div>
         <div class="price">${money(p.price)}</div>
         <div class="delivery-tag">Product delivery fee: ${money(fee)}</div>
-        <button class="add" onclick="add('${p.id}')"
-          ${Number(p.stock)<=0?"disabled":""}>
+        <button class="add" onclick="add('${p.id}')" ${Number(p.stock)<=0?"disabled":""}>
           ${Number(p.stock)<=0?"Out of stock":"＋ Add to cart"}
         </button>
       </article>`;
@@ -315,13 +299,11 @@ function render(){
 function add(id){
   const p=products.find(x=>x.id===id);
   if(!p||Number(p.stock)<=0)return;
-
   const current=cart[id]||0;
   if(current>=Number(p.stock)){
     alert("Sorry, only "+p.stock+" available.");
     return;
   }
-
   cart[id]=current+1;
   updateCount();
   drawCart();
@@ -343,25 +325,16 @@ function closeCart(){
 
 function getCartTotals(){
   const items=products.filter(p=>cart[p.id]);
-
-  const subtotal=items.reduce(
-    (sum,p)=>sum+Number(p.price)*cart[p.id],0
-  );
-
-  const productDelivery=items.reduce(
-    (highest,p)=>Math.max(highest,Number(p.delivery_fee||0)),0
-  );
-
+  const subtotal=items.reduce((sum,p)=>sum+Number(p.price)*cart[p.id],0);
+  const productDelivery=items.reduce((highest,p)=>Math.max(highest,Number(p.delivery_fee||0)),0);
   const locationDelivery=Number(locationFee||0);
   const deliveryTotal=productDelivery+locationDelivery;
   const grandTotal=subtotal+deliveryTotal;
-
   return {items,subtotal,productDelivery,locationDelivery,deliveryTotal,grandTotal};
 }
 
 function updateCartBill(){
   const totals=getCartTotals();
-
   document.getElementById("subtotal").textContent=money(totals.subtotal);
   document.getElementById("productDelivery").textContent=money(totals.productDelivery);
   document.getElementById("locationDelivery").textContent=
@@ -375,7 +348,6 @@ function updateCartBill(){
 
   const button=document.getElementById("placeOrderButton");
   const canOrder=locationsLoaded&&!!selectedDeliveryLocationId&&totals.items.length>0;
-
   button.disabled=!canOrder;
   button.textContent=canOrder
     ?"Place Order · Cash on Delivery"
@@ -385,7 +357,6 @@ function updateCartBill(){
 
 function drawCart(){
   const totals=getCartTotals();
-
   document.getElementById("cartItems").innerHTML=totals.items.length
     ?totals.items.map(p=>`
       <div class="cartrow">
@@ -401,23 +372,19 @@ function drawCart(){
         </div>
       </div>`).join("")
     :"<p>Your cart is empty.</p>";
-
   updateCartBill();
 }
 
 function change(id,n){
   const p=products.find(x=>x.id===id);
   if(!p)return;
-
   const next=(cart[id]||0)+n;
   if(next>Number(p.stock)){
     alert("Sorry, only "+p.stock+" available.");
     return;
   }
-
   if(next<=0)delete cart[id];
   else cart[id]=next;
-
   updateCount();
   drawCart();
 }
@@ -425,28 +392,21 @@ function change(id,n){
 async function placeOrder(){
   const button=document.getElementById("placeOrderButton");
   const message=document.getElementById("orderMessage");
-
   const name=document.getElementById("custName").value.trim();
   const phone=document.getElementById("custPhone").value.trim();
   const address=document.getElementById("custAddress").value.trim();
-
-  const items=Object.entries(cart).map(([product_id,quantity])=>({
-    product_id,quantity
-  }));
+  const items=Object.entries(cart).map(([product_id,quantity])=>({product_id,quantity}));
 
   message.textContent="";
-
   if(!items.length){
     message.textContent="Your cart is empty.";
     return;
   }
-
   if(!selectedDeliveryLocationId){
     message.textContent="Please select your delivery village.";
     return;
   }
-
-  if(name.length<2||! /^[0-9+\s-]{10,15}$/.test(phone)||address.length<5){
+  if(name.length<2||! /^[0-9+\\s-]{10,15}$/.test(phone)||address.length<5){
     message.textContent="Please enter valid name, mobile number and address.";
     return;
   }
@@ -467,7 +427,6 @@ async function placeOrder(){
     updateCartBill();
     return;
   }
-
   if(!data||!data.success){
     message.textContent=data?.message||"Order could not be completed. Please try again.";
     updateCartBill();
@@ -477,30 +436,72 @@ async function placeOrder(){
   cart={};
   updateCount();
   drawCart();
-
   document.getElementById("custName").value="";
   document.getElementById("custPhone").value="";
   document.getElementById("custAddress").value="";
-
-  message.textContent=
-    "Order placed! Order #"+data.order_number+
-    " | Delivery: "+money(data.delivery_fee)+
-    " | Total: "+money(data.total);
+  message.textContent="Order placed! Order #"+data.order_number+
+    " | Delivery: "+money(data.delivery_fee)+" | Total: "+money(data.total);
 
   await loadProducts();
   updateCartBill();
 }
 
 /* CUSTOMER ORDER TRACKING */
+function renderOrderTimeline(status){
+  const stages=["Pending","Accepted","Preparing","Out for Delivery","Delivered"];
+  const normalized=String(status||"").trim().toLowerCase();
+
+  if(normalized==="cancelled"||normalized==="canceled"){
+    return '<div class="cancelled-note">✕ This order has been cancelled.</div>';
+  }
+
+  const currentIndex=stages.findIndex(stage=>stage.toLowerCase()===normalized);
+  if(currentIndex===-1){
+    return '<p class="sub">The delivery timeline is unavailable for this status.</p>';
+  }
+
+  let html='<h3>Delivery progress</h3><div class="order-timeline">';
+  stages.forEach((stage,index)=>{
+    const isDone=index<currentIndex;
+    const isCurrent=index===currentIndex;
+    const className=isDone?"done":(isCurrent?"current":"");
+    const symbol=isDone?"✓":(isCurrent?"●":String(index+1));
+
+    html+=`
+      <div class="timeline-step ${className}">
+        <span class="timeline-icon">${symbol}</span>
+        <span>${stage}${isCurrent?" · Current":""}</span>
+      </div>`;
+    if(index<stages.length-1){
+      html+=`<div class="timeline-line ${index<currentIndex?"done":""}"></div>`;
+    }
+  });
+  html+='</div>
+       const isDone=index<currentIndex;
+    const isCurrent=index===currentIndex;
+    const className=isDone?"done":(isCurrent?"current":"");
+    const symbol=isDone?"✓":(isCurrent?"●":String(index+1));
+
+    html+=`
+      <div class="timeline-step ${className}">
+        <span class="timeline-icon">${symbol}</span>
+        <span>${stage}${isCurrent?" · Current":""}</span>
+      </div>`;
+    if(index<stages.length-1){
+      html+=`<div class="timeline-line ${index<currentIndex?"done":""}"></div>`;
+    }
+  });
+  html+='</div>';
+  return html;
+}
+
 async function trackOrder(){
   const button=document.getElementById("trackButton");
   const result=document.getElementById("trackingResult");
-
   const orderNumber=document.getElementById("trackOrderNumber").value.trim();
   const phone=document.getElementById("trackPhone").value.trim();
 
   result.innerHTML="";
-
   if(!orderNumber||phone.replace(/\D/g,"").length<10){
     result.innerHTML='<p style="color:#b42318">Enter a valid order number and mobile number.</p>';
     return;
@@ -508,7 +509,6 @@ async function trackOrder(){
 
   button.disabled=true;
   button.textContent="Checking order...";
-
   try{
     const {data,error}=await db.rpc("track_customer_order",{
       p_order_number:orderNumber,
@@ -520,47 +520,43 @@ async function trackOrder(){
       result.innerHTML='<p style="color:#b42318">Could not check your order. Please try again.</p>';
       return;
     }
-
     if(!data||!data.success){
       result.innerHTML='<p style="color:#b42318">'+
-        safe(data?.message||"Order not found. Check your details.")+
-        '</p>';
+        safe(data?.message||"Order not found. Check your details.")+'</p>';
       return;
     }
 
     const order=data;
     let itemsHtml="";
-
     if(Array.isArray(order.items)){
       itemsHtml=order.items.map(item=>{
         if(typeof item!=="object"||item===null){
           return '<div class="trackitem">'+safe(item)+'</div>';
         }
-
         const name=item.name||item.product_name||item.title||item.product_id||"Product";
         const quantity=item.quantity??item.qty??"";
         const price=item.price??item.unit_price;
-
         return '<div class="trackitem"><b>'+safe(name)+'</b>'+
           (quantity!==""?" · Qty: "+safe(quantity):"")+
-          (price!==undefined?" · "+money(price):"")+
-          '</div>';
+          (price!==undefined?" · "+money(price):"")+'</div>';
       }).join("");
     }else{
       itemsHtml='<div class="trackitem">'+safe(JSON.stringify(order.items??[]))+'</div>';
     }
 
+    const productDelivery=Number(order.delivery_fee||0)-Number(order.location_delivery_fee||0);
+
     result.innerHTML=`
       <div class="trackresult">
-      
         <div><b>Order #${safe(order.order_number)}</b></div>
         <div class="trackstatus">${safe(order.status||"Status unavailable")}</div>
+        ${renderOrderTimeline(order.status)}
         <div><b>Delivery location:</b> ${safe(order.delivery_location_name||"Not available")}</div>
         <div><b>Order date:</b> ${safe(order.created_at?new Date(order.created_at).toLocaleString():"Not available")}</div>
         <h3>Items</h3>
         ${itemsHtml||"<p>Item details unavailable.</p>"}
         <div class="bill">
-                    <div class="billrow"><span>Product delivery</span><b>${money(Number(order.delivery_fee||0)-Number(order.location_delivery_fee||0))}</b></div>
+          <div class="billrow"><span>Product delivery</span><b>${money(productDelivery)}</b></div>
           <div class="billrow"><span>Village delivery</span><b>${money(order.location_delivery_fee)}</b></div>
           <div class="billrow"><span>Total delivery</span><b>${money(order.delivery_fee)}</b></div>
           <div class="billrow billtotal"><span>Order total</span><b>${money(order.total)}</b></div>
@@ -576,21 +572,15 @@ async function trackOrder(){
 }
 
 async function initialize(){
-  await Promise.all([
-    loadDeliveryLocations(),
-    loadProducts()
-  ]);
+  await Promise.all([loadDeliveryLocations(),loadProducts()]);
 }
-
 initialize();
 
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
-  window.addEventListener("load",()=> 
+  window.addEventListener("load",()=>
     navigator.serviceWorker.register("./sw.js").catch(console.error)
   );
 }
 </script>
 </body>
 </html>
-
- 
