@@ -1,0 +1,248 @@
+const SUPABASE_URL="https://qsqdddtssrsjokppnmsu.supabase.co";
+const SUPABASE_KEY="sb_publishable_dKRHyBRXx_4yTtDqrOwrNA_P0SJWdm5";
+
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+const params=new URLSearchParams(window.location.search);
+const productId=params.get("product_id");
+const quantity=Number(params.get("quantity"));
+
+let product=null;
+let locations=[];
+let selectedLocation=null;
+
+function money(value){
+ return "₹"+Number(value||0).toFixed(2);
+}
+
+function safe(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ })[c]);
+}
+
+function showMessage(message,isError=false){
+ const box=document.getElementById("message");
+ box.textContent=message;
+ box.style.color=isError?"#b42318":"#176b45";
+}
+
+function updateBill(){
+ if(!product)return;
+
+ const subtotal=Number(product.price)*quantity;
+ const productDelivery=Number(product.delivery_fee||0);
+ const villageDelivery=selectedLocation?
+  Number(selectedLocation.distance_fee||0):0;
+
+ const total=subtotal+productDelivery+villageDelivery;
+
+ document.getElementById("billArea").innerHTML=`
+  <div class="billrow">
+   <span>Product subtotal</span>
+   <strong>${money(subtotal)}</strong>
+  </div>
+  <div class="billrow">
+   <span>Product delivery</span>
+   <strong>${money(productDelivery)}</strong>
+  </div>
+  <div class="billrow">
+   <span>Village delivery</span>
+   <strong>${selectedLocation?money(villageDelivery):"Select village"}</strong>
+  </div>
+  <div class="billrow billtotal">
+   <span>Grand total</span>
+   <strong>${money(total)}</strong>
+  </div>
+ `;
+
+ document.getElementById("confirmButton").disabled=
+  !selectedLocation||!product||quantity>Number(product.stock);
+}
+
+async function loadProduct(){
+ const area=document.getElementById("productArea");
+
+ if(!productId||!Number.isInteger(quantity)||quantity<1){
+  area.textContent="Invalid product or quantity. Please return to shopping.";
+  return;
+ }
+
+ const {data,error}=await db.from("products")
+  .select("id,name,description,price,stock,image_url,delivery_fee,is_active")
+  .eq("id",productId)
+  .eq("is_active",true)
+  .maybeSingle();
+
+ if(error||!data){
+  console.error(error);
+  area.textContent="Product not found or unavailable.";
+  return;
+ }
+
+ product=data;
+
+ if(quantity>Number(product.stock)){
+  area.textContent="Sorry, the requested quantity is not available.";
+  return;
+ }
+
+ const image=product.image_url?
+  `<img src="${safe(product.image_url)}" alt="${safe(product.name)}" onerror="this.style.display='none'">`:
+  `<div style="width:90px;height:90px;border-radius:12px;background:#f0f4ef;display:grid;place-items:center;font-size:35px">🛍️</div>`;
+
+ area.innerHTML=`
+  <div class="product">
+   ${image}
+   <div>
+    <div class="product-name">${safe(product.name)}</div>
+    <div class="muted">${safe(product.description||"")}</div>
+    <div class="muted">Quantity: ${quantity}</div>
+    <div class="price">${money(product.price)} each</div>
+   </div>
+  </div>
+ `;
+
+ updateBill();
+}
+
+async function loadLocations(){
+ const select=document.getElementById("deliveryLocation");
+
+ const {data,error}=await db.from("delivery_locations")
+  .select("id,location_name,distance_fee")
+  .eq("is_active",true)
+  .order("location_name",{ascending:true});
+
+ if(error){
+  console.error(error);
+  select.innerHTML='<option value="">Could not load villages</option>';
+  showMessage("Could not load delivery locations. Please refresh.",true);
+  return;
+ }
+
+ locations=data||[];
+
+ if(!locations.length){
+  select.innerHTML='<option value="">No delivery locations available</option>';
+  showMessage("No delivery locations are currently available.",true);
+  return;
+ }
+
+ select.innerHTML=
+  '<option value="">Choose your village</option>'+
+  locations.map(item=>
+   `<option value="${safe(item.id)}">${safe(item.location_name)} — ${money(item.distance_fee)}</option>`
+  ).join("");
+}
+
+document.getElementById("deliveryLocation").addEventListener("change",function(){
+ selectedLocation=locations.find(item=>item.id===this.value)||null;
+ updateBill();
+});
+
+async function confirmOrder(){
+ const name=document.getElementById("customerName").value.trim();
+ const phone=document.getElementById("customerPhone").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
+ const button=document.getElementById("confirmButton");
+
+ if(!product){
+  showMessage("Product information is not available.",true);
+  return;
+ }
+
+ if(!name||!phone||!address){
+  showMessage("Please complete all delivery details.",true);
+  return;
+ }
+
+ if(!/^[0-9+\-\s()]{10,16}$/.test(phone)){
+  showMessage("Please enter a valid mobile number.",true);
+  return;
+ }
+
+ if(!selectedLocation){
+  showMessage("Please select your delivery village.",true);
+  return;
+ }
+
+ if(quantity>Number(product.stock)){
+  showMessage("Requested quantity is no longer available.",true);
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent="Placing your order...";
+ showMessage("Please wait. Your order is being placed...");
+
+ try{
+  const {data,error}=await db.rpc("place_order",{
+   p_customer_name:name,
+   p_customer_phone:phone,
+   p_customer_address:address,
+   p_items:[{
+    product_id:product.id,
+    quantity:quantity
+   }],
+   p_delivery_location_id:selectedLocation.id
+  });
+
+  if(error||!data||data.success===false){
+   console.error("Order error:",error||data);
+   showMessage(data?.message||error?.message||"Could not place your order. Please try again.",true);
+   button.disabled=false;
+   button.textContent="Confirm Order · Cash on Delivery";
+   return;
+  }
+
+  const orderNumber=data.order_number;
+
+  document.getElementById("productArea").innerHTML=`
+   <h3>✅ Order placed successfully!</h3>
+   <p>Your order number: <b>#${safe(orderNumber)}</b></p>
+   <p>${safe(product.name)} · Quantity: ${quantity}</p>
+  `;
+
+  document.querySelectorAll(".card")[1].style.display="none";
+  document.querySelectorAll(".card")[2].style.display="none";
+  button.style.display="none";
+
+  showMessage(
+   "Thank you! Your order has been placed. Total: "+
+   money(data.total)+". Payment: Cash on Delivery."
+  );
+
+  const tracking=document.createElement("a");
+  tracking.className="back";
+  tracking.href="./index.html";
+  tracking.textContent="Return to Apna Bazar";
+  document.querySelector("main").appendChild(tracking);
+
+ }catch(error){
+  console.error(error);
+  showMessage(error.message||"Something went wrong. Please try again.",true);
+  button.disabled=false;
+  button.textContent="Confirm Order · Cash on Delivery";
+ }
+}
+
+async function startCheckout(){
+ document.getElementById("confirmButton").disabled=true;
+
+ await Promise.all([
+  loadProduct(),
+  loadLocations()
+ ]);
+
+ updateBill();
+}
+
+startCheckout();
+</script>
+</body>
+</html>
