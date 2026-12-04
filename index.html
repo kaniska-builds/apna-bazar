@@ -947,7 +947,9 @@ async function placeOrder(){
  document.getElementById("trackPhone").value=phone;
  button.disabled=false;
 }
-
+function openProfile(){
+ document.getElementById("profileMenu").classList.add("open");
+  }
 function closeProfile(){
  document.getElementById("profileMenu").classList.remove("open");
 }
