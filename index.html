@@ -19,30 +19,25 @@
 }
 *{box-sizing:border-box}
 body{
-  margin:0;
-  background:var(--cream);
+  margin:0;background:var(--cream);
   font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
   color:#17251d;
 }
 header{
-  background:var(--green);
-  color:white;
-  padding:16px;
-  border-radius:0 0 22px 22px;
+  background:var(--green);color:white;
+  padding:16px;border-radius:0 0 22px 22px;
 }
 .top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px;
 }
 .brand{font-size:23px;font-weight:800;letter-spacing:-.5px}
 .place{font-size:12px;opacity:.9;margin-top:3px}
 .top-actions{display:flex;gap:8px;align-items:center}
 .cartbtn,.profilebtn{
   border:0;background:white;color:var(--green);
-  padding:10px 12px;border-radius:12px;font-weight:700;
-  cursor:pointer;
+  padding:10px 12px;border-radius:12px;
+  font-weight:700;cursor:pointer;
 }
 .profilebtn{font-size:19px;padding:8px 12px}
 .search{
@@ -63,16 +58,19 @@ main{max-width:900px;margin:auto;padding:18px 15px 40px}
 h2{font-size:18px;margin:20px 0 12px}
 .categories{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
 .cat{
-  border:1px solid var(--line);background:white;border-radius:14px;
-  padding:12px 5px;text-align:center;font-size:12px;
-  font-weight:700;color:#34483c;cursor:pointer;
+  border:1px solid var(--line);background:white;
+  border-radius:14px;padding:12px 5px;text-align:center;
+  font-size:12px;font-weight:700;color:#34483c;cursor:pointer;
 }
 .cat .ico{display:block;font-size:25px;margin-bottom:5px}
 .cat.active{border:2px solid var(--green);background:#edf7f0;color:var(--green)}
 .tools{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .tools small{color:var(--muted)}
 .products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.product{background:white;border:1px solid var(--line);border-radius:15px;padding:12px;min-width:0}
+.product{
+  background:white;border:1px solid var(--line);
+  border-radius:15px;padding:12px;min-width:0;
+}
 .photo{
   height:92px;border-radius:11px;background:#f0f4ef;
   display:grid;place-items:center;font-size:43px;overflow:hidden;
@@ -134,8 +132,6 @@ input,textarea,select{font:inherit}
 .history-meta{font-size:12px;color:var(--muted);line-height:1.8}
 .history-status{font-weight:800;color:var(--green);margin:7px 0}
 .history-track{margin-top:10px}
-
-/* Account and profile menu */
 .account-box{
   background:white;border:1px solid var(--line);
   border-radius:15px;padding:16px;margin:20px 0;
@@ -152,8 +148,7 @@ input,textarea,select{font:inherit}
 .account-email{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
 .profile-menu{
   display:none;position:fixed;inset:0;background:#0007;
-  z-index:10;align-items:flex-start;justify-content:flex-end;
-  padding:12px;
+  z-index:10;align-items:flex-start;justify-content:flex-end;padding:12px;
 }
 .profile-menu.open{display:flex}
 .profile-card{
@@ -166,8 +161,7 @@ input,textarea,select{font:inherit}
   width:100%;display:flex;align-items:center;gap:12px;
   border:0;background:white;padding:14px 8px;
   border-bottom:1px solid var(--line);text-align:left;
-  font-size:15px;font-weight:650;color:var(--dark);
-  cursor:pointer;
+  font-size:15px;font-weight:650;color:var(--dark);cursor:pointer;
 }
 .profile-link:active{background:#f2f7f3}
 .profile-section{font-size:12px;color:var(--muted);font-weight:700;margin:16px 8px 4px}
@@ -224,80 +218,88 @@ input,textarea,select{font:inherit}
  <div class="note">
   <b>Delivery charges:</b> The highest product delivery fee in your cart is charged once, plus the delivery charge for your selected village.
  </div>
+</main>
 
- <!-- ACCOUNT: opens from the profile menu -->
- <section class="account-box" id="accountSection" style="display:none">
-  <div class="sheethead">
-   <h2>👤 My Account</h2>
-   <button class="close" onclick="closeAccount()">Close ✕</button>
+<!-- ACCOUNT -->
+<section class="account-box" id="accountSection" style="display:none">
+ <div class="sheethead">
+  <h2>👤 My Account</h2>
+  <button class="close" onclick="closeAccount()">Close ✕</button>
+ </div>
+
+ <div id="signedOutArea">
+  <p class="sub">Create an account or log in using your email.</p>
+  <div class="auth-tabs">
+   <button class="auth-tab active" id="loginTab" onclick="showAuthMode('login')">Login</button>
+   <button class="auth-tab" id="signupTab" onclick="showAuthMode('signup')">Sign Up</button>
   </div>
 
-  <div id="signedOutArea">
-   <p class="sub">Create an account or log in using your email.</p>
-   <div class="auth-tabs">
-    <button class="auth-tab active" id="loginTab" onclick="showAuthMode('login')">Login</button>
-    <button class="auth-tab" id="signupTab" onclick="showAuthMode('signup')">Sign Up</button>
-   </div>
+  <label for="authEmail"><b>Email address</b></label>
+  <input class="field" id="authEmail" type="email" placeholder="Enter your email">
 
-   <label for="authEmail"><b>Email address</b></label>
-   <input class="field" id="authEmail" type="email" placeholder="Enter your email">
+  <label for="authPassword"><b>Password</b></label>
+  <input class="field" id="authPassword" type="password" placeholder="Enter password">
 
-   <label for="authPassword"><b>Password</b></label>
-   <input class="field" id="authPassword" type="password" placeholder="Enter password">
+  <div id="confirmPasswordArea" style="display:none">
+   <label for="authConfirmPassword"><b>Confirm password</b></label>
+   <input class="field" id="authConfirmPassword" type="password" placeholder="Enter password again">
+  </div>
 
-   <div id="confirmPasswordArea" style="display:none">
-    <label for="authConfirmPassword"><b>Confirm password</b></label>
-    <input class="field" id="authConfirmPassword" type="password" placeholder="Enter password again">
-   </div>
+  <div class="auth-actions">
+   <button class="add" id="authSubmitButton" onclick="submitAuth()">Login</button>
+  </div>
+  <button id="forgotPasswordButton" onclick="sendPasswordReset()" style="border:0;background:none;color:#176b45;padding:12px 0;font-weight:700">
+   Forgot password?
+  </button>
+ </div>
 
-   <div class="auth-actions">
-    <button class="add" id="authSubmitButton" onclick="submitAuth()">Login</button>
-   </div>
-   <button id="forgotPasswordButton" onclick="sendPasswordReset()" style="border:0;background:none;color:#176b45;padding:12px 0;font-weight:700">
-    Forgot password?
+ <div id="signedInArea" style="display:none">
+  <p class="account-email">You are logged in as:</p>
+  <p><b id="accountEmail"></b></p>
+  <button class="add" onclick="logoutCustomer()">Logout</button>
+ </div>
+
+ <div id="authMessage" class="auth-message" aria-live="polite"></div>
+
+ <div id="newPasswordArea" style="display:none">
+  <h3>Set a new password</h3>
+  <input class="field" id="newPassword" type="password" placeholder="Enter new password">
+  <input class="field" id="confirmNewPassword" type="password" placeholder="Confirm new password">
+  <button class="add" onclick="saveNewPassword()">Update password</button>
+ </div>
+</section>
+
+<!-- MY ORDERS -->
+<section id="ordersSection" style="display:none">
+ <section class="trackbox">
+  <div class="sheethead">
+   <h2>🧾 My Order History</h2>
+   <button class="close" onclick="closeOrders()">Close ✕</button>
+  </div>
+
+  <p class="sub" id="historyAccountMessage">
+   Please log in to view your private order history.
+  </p>
+
+  <div id="historyLoginPrompt">
+   <button class="add" onclick="openAccount()">
+    Login to View My Orders
    </button>
   </div>
 
-  <div id="signedInArea" style="display:none">
-   <p class="account-email">You are logged in as:</p>
-   <p><b id="accountEmail"></b></p>
-   <button class="add" onclick="logoutCustomer()">Logout</button>
-  </div>
-
-  <div id="authMessage" class="auth-message" aria-live="polite"></div>
-
-  <div id="newPasswordArea" style="display:none">
-   <h3>Set a new password</h3>
-   <input class="field" id="newPassword" type="password" placeholder="Enter new password">
-   <input class="field" id="confirmNewPassword" type="password" placeholder="Confirm new password">
-   <button class="add" onclick="saveNewPassword()">Update password</button>
-  </div>
+  <div id="orderHistoryResult" aria-live="polite"></div>
  </section>
 
- <!-- MY ORDERS -->
- <section id="ordersSection" style="display:none">
-  <section class="trackbox">
-   <div class="sheethead">
-    <h2>🧾 My Order History</h2>
-    <button class="close" onclick="closeOrders()">Close ✕</button>
-   </div>
-   <p class="sub">Enter your mobile number to see your previous orders.</p>
-   <input class="field" id="historyPhone" placeholder="Enter your mobile number" inputmode="tel">
-   <button class="add" id="historyButton" onclick="loadOrderHistory()">View My Orders</button>
-   <div id="orderHistoryResult" aria-live="polite"></div>
-  </section>
-
-  <section class="trackbox">
-   <h2>📦 Track My Order</h2>
-   <p class="sub">Track your order using your order number and mobile number.</p>
-   <input class="field" id="trackOrderNumber" placeholder="Enter your order number" inputmode="numeric">
-   <label for="trackPhone"><b>Mobile number</b></label>
-   <input class="field" id="trackPhone" placeholder="Enter the mobile number used for ordering" inputmode="tel">
-   <button class="add" id="trackButton" onclick="trackOrder()">Track My Order</button>
-   <div id="trackingResult" aria-live="polite"></div>
-  </section>
+ <section class="trackbox">
+  <h2>📦 Track My Order</h2>
+  <p class="sub">Track your order using your order number and mobile number.</p>
+  <input class="field" id="trackOrderNumber" placeholder="Enter your order number" inputmode="numeric">
+  <label for="trackPhone"><b>Mobile number</b></label>
+  <input class="field" id="trackPhone" placeholder="Enter the mobile number used for ordering" inputmode="tel">
+  <button class="add" id="trackButton" onclick="trackOrder()">Track My Order</button>
+  <div id="trackingResult" aria-live="polite"></div>
  </section>
-</main>
+</section>
 
 <footer>Apna Bazar · Local shopping for Gopal Prasad and nearby villages</footer>
 
@@ -369,8 +371,7 @@ input,textarea,select{font:inherit}
   <div class="note">Cash on Delivery · Order details will be sent to the shop.</div>
  </section>
 </div>
-
-
+  
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL="https://qsqdddtssrsjokppnmsu.supabase.co";
@@ -689,11 +690,8 @@ async function placeOrder(){
 
  document.getElementById("trackOrderNumber").value=orderNumber;
  document.getElementById("trackPhone").value=phone;
- document.getElementById("historyPhone").value=phone;
-
- button.disabled=false;
-}
-</script>
+button.disabled=false;
+  }
 
 <script>
 /* PROFILE MENU */
@@ -707,7 +705,6 @@ function closeProfile(){
 
 function openAccount(){
  closeProfile();
-
  const section=document.getElementById("accountSection");
  section.style.display="block";
  section.scrollIntoView({behavior:"smooth",block:"start"});
@@ -719,10 +716,14 @@ function closeAccount(){
 
 function openOrders(){
  closeProfile();
-
  const section=document.getElementById("ordersSection");
  section.style.display="block";
+ updateOrderHistoryAccess();
  section.scrollIntoView({behavior:"smooth",block:"start"});
+
+ if(currentUser){
+  loadOrderHistory();
+ }
 }
 
 function closeOrders(){
@@ -810,28 +811,40 @@ async function trackOrder(){
   </div>`;
 }
 
-/* CUSTOMER ORDER HISTORY */
-async function loadOrderHistory(){
- const phone=document.getElementById("historyPhone").value.trim();
+/* PRIVATE CUSTOMER ORDER HISTORY */
+function updateOrderHistoryAccess(){
+ const loggedIn=!!currentUser;
+ const message=document.getElementById("historyAccountMessage");
+ const prompt=document.getElementById("historyLoginPrompt");
  const result=document.getElementById("orderHistoryResult");
- const button=document.getElementById("historyButton");
 
- if(!/^[0-9+\-\s()]{10,16}$/.test(phone)){
-  result.innerHTML="<p>Please enter a valid mobile number.</p>";
+ message.textContent=loggedIn
+  ?"Your account-linked order history:"
+  :"Please log in to view your private order history.";
+
+ prompt.style.display=loggedIn?"none":"block";
+
+ if(!loggedIn){
+  result.innerHTML="";
+ }
+}
+
+async function loadOrderHistory(){
+ const result=document.getElementById("orderHistoryResult");
+
+ if(!currentUser){
+  updateOrderHistoryAccess();
   return;
  }
 
- button.disabled=true;
  result.textContent="Loading your orders...";
 
  const {data,error}=await db.rpc("get_customer_order_history",{
-  p_customer_phone:phone
+  p_customer_phone:""
  });
 
- button.disabled=false;
-
  if(error||!data||data.success===false){
-  result.innerHTML="<p>Could not load order history. Please try again.</p>";
+  result.innerHTML="<p>Could not load your order history. Please try again.</p>";
   console.error(error||data);
   return;
  }
@@ -839,7 +852,7 @@ async function loadOrderHistory(){
  const orders=data.orders||[];
 
  if(!orders.length){
-  result.innerHTML="<p>No previous orders found for this mobile number.</p>";
+  result.innerHTML="<p>No orders are linked to this account yet.</p>";
   return;
  }
 
@@ -869,10 +882,11 @@ async function loadOrderHistory(){
 
 function trackFromHistory(orderNumber){
  document.getElementById("trackOrderNumber").value=orderNumber;
- document.getElementById("trackPhone").value=
-  document.getElementById("historyPhone").value.trim();
 
- trackOrder();
+ document.getElementById("trackingResult").innerHTML=
+  "<p>Enter the mobile number used when placing this order, then tap Track My Order.</p>";
+
+ document.getElementById("trackPhone").focus();
 
  document.getElementById("trackingResult").scrollIntoView({
   behavior:"smooth",block:"center"
@@ -915,6 +929,8 @@ function updateAuthUI(){
 
  document.getElementById("accountEmail").textContent=
   currentUser?.email||"";
+
+ updateOrderHistoryAccess();
 }
 
 async function submitAuth(){
@@ -976,6 +992,10 @@ async function submitAuth(){
    updateAuthUI();
    showAuthMessage("Login successful. Welcome to Apna Bazar!");
    document.getElementById("authPassword").value="";
+
+   if(document.getElementById("ordersSection").style.display!=="none"){
+    await loadOrderHistory();
+   }
   }
  }catch(error){
   console.error("Authentication error:",error);
@@ -1070,6 +1090,10 @@ function handleAuthState(event,session){
   openAccount();
   document.getElementById("newPasswordArea").style.display="block";
   showAuthMessage("Enter and confirm your new password below.");
+ }
+
+ if(event==="SIGNED_IN"&&document.getElementById("ordersSection").style.display!=="none"){
+  loadOrderHistory();
  }
 
  if(event==="SIGNED_OUT"){
