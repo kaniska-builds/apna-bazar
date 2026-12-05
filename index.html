@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -19,185 +18,557 @@
 }
 *{box-sizing:border-box}
 body{
-  margin:0;background:var(--cream);
+  margin:0;
+  background:var(--cream);
   font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
   color:#17251d;
 }
 header{
-  background:var(--green);color:white;
-  padding:16px;border-radius:0 0 22px 22px;
+  background:var(--green);
+  color:white;
+  padding:16px;
+  border-radius:0 0 22px 22px;
 }
 .top{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:10px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
 }
-.brand{font-size:23px;font-weight:800;letter-spacing:-.5px}
-.place{font-size:12px;opacity:.9;margin-top:3px}
-.top-actions{display:flex;gap:8px;align-items:center}
+.brand{
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:-.5px;
+}
+.place{
+  font-size:12px;
+  opacity:.9;
+  margin-top:3px;
+}
+.top-actions{
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
 .cartbtn,.profilebtn{
-  border:0;background:white;color:var(--green);
-  padding:10px 12px;border-radius:12px;
-  font-weight:700;cursor:pointer;
+  border:0;
+  background:white;
+  color:var(--green);
+  padding:10px 12px;
+  border-radius:12px;
+  font-weight:700;
+  cursor:pointer;
 }
-.profilebtn{font-size:19px;padding:8px 12px}
+.profilebtn{
+  font-size:19px;
+  padding:8px 12px;
+}
 .search{
-  margin-top:17px;width:100%;padding:14px 15px;
-  border:0;border-radius:13px;font-size:15px;outline:none;
+  margin-top:17px;
+  width:100%;
+  padding:14px 15px;
+  border:0;
+  border-radius:13px;
+  font-size:15px;
+  outline:none;
 }
-main{max-width:900px;margin:auto;padding:18px 15px 40px}
-.welcome{font-size:21px;font-weight:800;margin:4px 0}
-.sub{color:var(--muted);font-size:13px;margin:5px 0 18px}
+main{
+  max-width:900px;
+  margin:auto;
+  padding:18px 15px 40px;
+}
+.welcome{
+  font-size:21px;
+  font-weight:800;
+  margin:4px 0;
+}
+.sub{
+  color:var(--muted);
+  font-size:13px;
+  margin:5px 0 18px;
+}
 .banner{
-  background:#e1f0e6;border-radius:16px;padding:16px;
-  margin:12px 0 20px;display:flex;
-  justify-content:space-between;align-items:center;gap:10px;
+  background:#e1f0e6;
+  border-radius:16px;
+  padding:16px;
+  margin:12px 0 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
 }
-.banner b{font-size:16px;color:var(--dark)}
-.banner span{font-size:12px;color:#486354}
+.banner b{
+  font-size:16px;
+  color:var(--dark);
+}
+.banner span{
+  font-size:12px;
+  color:#486354;
+}
 .banner .emoji{font-size:34px}
-h2{font-size:18px;margin:20px 0 12px}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.cat{
-  border:1px solid var(--line);background:white;
-  border-radius:14px;padding:12px 5px;text-align:center;
-  font-size:12px;font-weight:700;color:#34483c;cursor:pointer;
+h2{
+  font-size:18px;
+  margin:20px 0 12px;
 }
-.cat .ico{display:block;font-size:25px;margin-bottom:5px}
-.cat.active{border:2px solid var(--green);background:#edf7f0;color:var(--green)}
-.tools{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.categories{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:9px;
+}
+.cat{
+  border:1px solid var(--line);
+  background:white;
+  border-radius:14px;
+  padding:12px 5px;
+  text-align:center;
+  font-size:12px;
+  font-weight:700;
+  color:#34483c;
+  cursor:pointer;
+}
+.cat .ico{
+  display:block;
+  font-size:25px;
+  margin-bottom:5px;
+}
+.cat.active{
+  border:2px solid var(--green);
+  background:#edf7f0;
+  color:var(--green);
+}
+.tools{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
 .tools small{color:var(--muted)}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.products{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
 .product{
-  background:white;border:1px solid var(--line);
-  border-radius:15px;padding:12px;min-width:0;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:12px;
+  min-width:0;
   cursor:pointer;
 }
 .photo{
-  height:92px;border-radius:11px;background:#f0f4ef;
-  display:grid;place-items:center;font-size:43px;overflow:hidden;
+  height:92px;
+  border-radius:11px;
+  background:#f0f4ef;
+  display:grid;
+  place-items:center;
+  font-size:43px;
+  overflow:hidden;
 }
-.pname{font-weight:700;margin:10px 0 3px;font-size:14px}
-.desc{font-size:11px;color:var(--muted);min-height:16px}
-.price{font-weight:800;color:var(--green);margin:8px 0}
-.delivery-tag{font-size:11px;color:#52675a;margin:5px 0 9px}
+.pname{
+  font-weight:700;
+  margin:10px 0 3px;
+  font-size:14px;
+}
+.desc{
+  font-size:11px;
+  color:var(--muted);
+  min-height:16px;
+}
+.price{
+  font-weight:800;
+  color:var(--green);
+  margin:8px 0;
+}
+.delivery-tag{
+  font-size:11px;
+  color:#52675a;
+  margin:5px 0 9px;
+}
 .add{
-  width:100%;border:0;background:var(--green);color:white;
-  padding:10px;border-radius:10px;font-weight:700;cursor:pointer;
+  width:100%;
+  border:0;
+  background:var(--green);
+  color:white;
+  padding:10px;
+  border-radius:10px;
+  font-weight:700;
+  cursor:pointer;
 }
 .add:disabled{opacity:.5}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
-
+footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  padding:18px;
+}
 .panel{
-  display:none;position:fixed;inset:0;background:#0007;
-  z-index:5;align-items:flex-end;justify-content:center;
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#0007;
+  z-index:5;
+  align-items:flex-end;
+  justify-content:center;
 }
 .panel.open{display:flex}
 .sheet{
-  background:white;width:100%;max-width:560px;max-height:88vh;
-  overflow:auto;border-radius:20px 20px 0 0;padding:20px;
+  background:white;
+  width:100%;
+  max-width:560px;
+  max-height:88vh;
+  overflow:auto;
+  border-radius:20px 20px 0 0;
+  padding:20px;
 }
-.sheethead{display:flex;justify-content:space-between;align-items:center}
-.close{border:0;background:#edf2ed;padding:8px 12px;border-radius:9px}
+.sheethead{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.close{
+  border:0;
+  background:#edf2ed;
+  padding:8px 12px;
+  border-radius:9px;
+}
 .cartrow{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:12px 0;border-bottom:1px solid var(--line);gap:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+  gap:12px;
 }
-.qty button{border:0;background:#e8f2eb;padding:6px 10px;border-radius:7px}
+.qty button{
+  border:0;
+  background:#e8f2eb;
+  padding:6px 10px;
+  border-radius:7px;
+}
 input,textarea,select{font:inherit}
 .field{
-  width:100%;padding:12px;border:1px solid var(--line);
-  border-radius:10px;margin:6px 0 10px;background:white;
+  width:100%;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  margin:6px 0 10px;
+  background:white;
 }
-.bill{background:#f5f8f5;border-radius:12px;padding:13px;margin:14px 0}
-.billrow{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:5px 0}
-.billtotal{border-top:1px solid #dce5dd;margin-top:8px;padding-top:10px;font-size:17px;font-weight:800}
-.note{background:#fff8df;border-radius:10px;padding:11px;font-size:12px;color:#715b19;margin-top:12px}
-
-.trackbox{background:white;border:1px solid var(--line);border-radius:15px;padding:16px;margin:24px 0}
-.trackresult{background:#f5f8f5;border-radius:12px;padding:13px;margin-top:14px;font-size:13px;overflow-wrap:anywhere}
-.trackstatus{font-size:17px;font-weight:800;color:var(--green);margin:8px 0}
-.trackitem{padding:8px 0;border-bottom:1px solid var(--line)}
-.order-timeline{display:flex;flex-direction:column;gap:0;margin:18px 0}
-.timeline-step{display:flex;align-items:center;gap:12px;min-height:42px;position:relative}
+.bill{
+  background:#f5f8f5;
+  border-radius:12px;
+  padding:13px;
+  margin:14px 0;
+}
+.billrow{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  font-size:13px;
+  padding:5px 0;
+}
+.billtotal{
+  border-top:1px solid #dce5dd;
+  margin-top:8px;
+  padding-top:10px;
+  font-size:17px;
+  font-weight:800;
+}
+.note{
+  background:#fff8df;
+  border-radius:10px;
+  padding:11px;
+  font-size:12px;
+  color:#715b19;
+  margin-top:12px;
+}
+.trackbox{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:16px;
+  margin:24px 0;
+}
+.trackresult{
+  background:#f5f8f5;
+  border-radius:12px;
+  padding:13px;
+  margin-top:14px;
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+.trackstatus{
+  font-size:17px;
+  font-weight:800;
+  color:var(--green);
+  margin:8px 0;
+}
+.trackitem{
+  padding:8px 0;
+  border-bottom:1px solid var(--line);
+}
+.order-timeline{
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  margin:18px 0;
+}
+.timeline-step{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-height:42px;
+  position:relative;
+}
 .timeline-icon{
-  width:27px;height:27px;border-radius:50%;display:grid;
-  place-items:center;background:#e8eee9;color:#829087;
-  font-size:13px;font-weight:800;flex-shrink:0;z-index:1;
+  width:27px;
+  height:27px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#e8eee9;
+  color:#829087;
+  font-size:13px;
+  font-weight:800;
+  flex-shrink:0;
+  z-index:1;
 }
-.timeline-step.done .timeline-icon,.timeline-step.current .timeline-icon{background:var(--green);color:white}
-.timeline-step span:last-child{color:#829087;font-size:13px}
-.timeline-step.done span:last-child,.timeline-step.current span:last-child{color:var(--dark);font-weight:700}
-.timeline-line{width:2px;height:17px;background:#dce5dd;margin-left:12px}
+.timeline-step.done .timeline-icon,
+.timeline-step.current .timeline-icon{
+  background:var(--green);
+  color:white;
+}
+.timeline-step span:last-child{
+  color:#829087;
+  font-size:13px;
+}
+.timeline-step.done span:last-child,
+.timeline-step.current span:last-child{
+  color:var(--dark);
+  font-weight:700;
+}
+.timeline-line{
+  width:2px;
+  height:17px;
+  background:#dce5dd;
+  margin-left:12px;
+}
 .timeline-line.done{background:var(--green)}
-.cancelled-note{background:#fff0ef;color:#a12a22;border-radius:10px;padding:12px;margin:16px 0;font-weight:700}
-.history-card{background:white;border:1px solid var(--line);border-radius:12px;padding:13px;margin:12px 0}
-.history-card h3{margin:0 0 8px;font-size:15px}
-.history-meta{font-size:12px;color:var(--muted);line-height:1.8}
-.history-status{font-weight:800;color:var(--green);margin:7px 0}
+.cancelled-note{
+  background:#fff0ef;
+  color:#a12a22;
+  border-radius:10px;
+  padding:12px;
+  margin:16px 0;
+  font-weight:700;
+}
+.history-card{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:13px;
+  margin:12px 0;
+}
+.history-card h3{
+  margin:0 0 8px;
+  font-size:15px;
+}
+.history-meta{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.8;
+}
+.history-status{
+  font-weight:800;
+  color:var(--green);
+  margin:7px 0;
+}
 .history-track{margin-top:10px}
 .account-box{
-  background:white;border:1px solid var(--line);
-  border-radius:15px;padding:16px;margin:20px 0;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:16px;
+  margin:20px 0;
 }
-.auth-message{font-size:13px;margin:10px 0;overflow-wrap:anywhere}
-.auth-tabs{display:flex;gap:8px;margin:12px 0}
+.auth-message{
+  font-size:13px;
+  margin:10px 0;
+  overflow-wrap:anywhere;
+}
+.auth-tabs{
+  display:flex;
+  gap:8px;
+  margin:12px 0;
+}
 .auth-tab{
-  flex:1;border:1px solid var(--line);background:#f5f8f5;
-  padding:11px;border-radius:10px;font-weight:700;color:var(--dark);
+  flex:1;
+  border:1px solid var(--line);
+  background:#f5f8f5;
+  padding:11px;
+  border-radius:10px;
+  font-weight:700;
+  color:var(--dark);
 }
-.auth-tab.active{background:var(--green);color:white}
-.auth-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.auth-actions button{flex:1;min-width:120px}
-.account-email{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.auth-tab.active{
+  background:var(--green);
+  color:white;
+}
+.auth-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+.auth-actions button{
+  flex:1;
+  min-width:120px;
+}
+.account-email{
+  font-size:13px;
+  color:var(--muted);
+  overflow-wrap:anywhere;
+}
 .profile-menu{
-  display:none;position:fixed;inset:0;background:#0007;
-  z-index:10;align-items:flex-start;justify-content:flex-end;padding:12px;
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#0007;
+  z-index:10;
+  align-items:flex-start;
+  justify-content:flex-end;
+  padding:12px;
 }
 .profile-menu.open{display:flex}
 .profile-card{
-  width:100%;max-width:330px;background:white;
-  border-radius:16px;padding:17px;margin-top:58px;
+  width:100%;
+  max-width:330px;
+  background:white;
+  border-radius:16px;
+  padding:17px;
+  margin-top:58px;
   box-shadow:0 8px 30px #0002;
 }
-.profile-title{display:flex;justify-content:space-between;align-items:center}
+.profile-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
 .profile-link{
-  width:100%;display:flex;align-items:center;gap:12px;
-  border:0;background:white;padding:14px 8px;
-  border-bottom:1px solid var(--line);text-align:left;
-  font-size:15px;font-weight:650;color:var(--dark);cursor:pointer;
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  border:0;
+  background:white;
+  padding:14px 8px;
+  border-bottom:1px solid var(--line);
+  text-align:left;
+  font-size:15px;
+  font-weight:650;
+  color:var(--dark);
+  cursor:pointer;
 }
 .profile-link:active{background:#f2f7f3}
-.profile-section{font-size:12px;color:var(--muted);font-weight:700;margin:16px 8px 4px}
-.social-link{color:var(--green)}
-
-/* PRODUCT DETAILS */
-.detail-photo{
-  width:100%;height:260px;background:#f0f4ef;
-  border-radius:14px;display:grid;place-items:center;
-  overflow:hidden;font-size:60px;margin:14px 0;
+.profile-section{
+  font-size:12px;
+  color:var(--muted);
+  font-weight:700;
+  margin:16px 8px 4px;
 }
-.detail-photo img{width:100%;height:100%;object-fit:contain}
+.social-link{color:var(--green)}
+.detail-photo{
+  width:100%;
+  height:260px;
+  background:#f0f4ef;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  font-size:60px;
+  margin:14px 0;
+}
+.detail-photo img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
 .detail-description{
-  color:#52675a;font-size:14px;line-height:1.6;margin:12px 0;
+  color:#52675a;
+  font-size:14px;
+  line-height:1.6;
+  margin:12px 0;
 }
 .detail-info{
-  background:#f5f8f5;padding:12px;
-  border-radius:12px;margin:12px 0;
-  font-size:14px;line-height:1.8;
+  background:#f5f8f5;
+  padding:12px;
+  border-radius:12px;
+  margin:12px 0;
+  font-size:14px;
+  line-height:1.8;
 }
 .detail-quantity{
-  display:flex;align-items:center;gap:12px;margin:16px 0;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:16px 0;
 }
 .detail-quantity input{
-  width:85px;padding:10px;
-  border:1px solid var(--line);border-radius:9px;
+  width:85px;
+  padding:10px;
+  border:1px solid var(--line);
+  border-radius:9px;
 }
 .secondary-btn{
-  background:#e8f2eb;color:var(--green);margin-bottom:8px;
+  background:#e8f2eb;
+  color:var(--green);
+  margin-bottom:8px;
 }
-.detail-actions{display:flex;gap:9px;margin-top:14px}
+.detail-actions{
+  display:flex;
+  gap:9px;
+  margin-top:14px;
+}
 .detail-actions button{flex:1}
 
+/* LOGIN REQUIRED SCREEN */
+#loginGate{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:var(--cream);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+#loginGate .gate-card{
+  background:white;
+  padding:25px;
+  border-radius:18px;
+  width:100%;
+  max-width:380px;
+  text-align:center;
+}
+#loginGate .gate-logo{font-size:42px}
+#loginGate p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.5;
+}
+#accountSection.auth-overlay{
+  display:block!important;
+  position:fixed;
+  inset:0;
+  z-index:101;
+  overflow:auto;
+  margin:0;
+  border:0;
+  border-radius:0;
+  padding:24px 18px;
+  background:var(--cream);
+}
 @media(min-width:650px){
   .products{grid-template-columns:repeat(3,minmax(0,1fr))}
   .photo{height:120px}
@@ -205,1205 +576,1931 @@ input,textarea,select{font:inherit}
 }
 </style>
 </head>
+
 <body>
-  
-<header>
- <div class="top">
-  <div>
-   <div class="brand">🛍️ Apna Bazar</div>
-   <div class="place">Gopal Prasad · Jaleswar · Balasore</div>
+
+<!-- LOGIN GATE: shown to customers who are not logged in -->
+<div id="loginGate">
+  <div class="gate-card">
+    <div class="gate-logo">🛍️</div>
+    <h1>Welcome to Apna Bazar</h1>
+    <p>Log in or create an account to browse products and place orders.</p>
+    <button class="add" onclick="openAccount()">
+      Login / Create Account
+    </button>
   </div>
-  <div class="top-actions">
-   <button class="cartbtn" onclick="openCart()">🛒 <span id="count">0</span></button>
-   <button class="profilebtn" onclick="openProfile()" aria-label="Open profile menu">👤</button>
+</div>
+
+<!-- MAIN HEADER -->
+<header id="appHeader">
+  <div class="top">
+    <div>
+      <div class="brand">🛍️ Apna Bazar</div>
+      <div class="place">Gopal Prasad · Jaleswar · Balasore</div>
+    </div>
+
+    <div class="top-actions">
+      <button class="cartbtn" onclick="openCart()">
+        🛒 <span id="count">0</span>
+      </button>
+      <button class="profilebtn"
+        onclick="openProfile()"
+        aria-label="Open profile menu">
+        👤
+      </button>
+    </div>
   </div>
- </div>
-  <input id="search" class="search" placeholder="Search rice, oil, shirts..." oninput="render()">
+
+  <input
+    id="search"
+    class="search"
+    placeholder="Search rice, oil, shirts..."
+    oninput="render()"
+  >
 </header>
 
-<main>
- <div class="welcome">Shopping made local ❤️</div>
- <div class="sub">Your neighbourhood grocery & fashion store</div>
+<!-- SHOPPING PAGE -->
+<main id="appMain">
 
- <div class="banner">
-  <div>
-   <b>Everyday essentials, closer to home</b><br>
-   <span>Delivery location: <strong id="locationLabel">Choose at checkout</strong></span><br>
-   <span id="locationFeeLabel">Select your village during checkout</span>
-  </div>
-  <div class="emoji">🛒</div>
- </div>
+  <section class="welcome">
+    <h2>Shop locally. Shop easily.</h2>
+    <p>Everyday essentials and fashion from your local shop.</p>
+  </section>
 
- <h2>Shop by category</h2>
- <div class="categories">
-  <button class="cat active" onclick="setCategory('All',this)"><span class="ico">🛍️</span>All</button>
-  <button class="cat" onclick="setCategory('Grocery',this)"><span class="ico">🥦</span>Grocery</button>
-  <button class="cat" onclick="setCategory('Fashion',this)"><span class="ico">👕</span>Fashion</button>
-  <button class="cat" onclick="setCategory('Home',this)"><span class="ico">🧹</span>Home</button>
- </div>
+  <section class="banner">
+    <h2>Welcome to Apna Bazar!</h2>
+    <p>Shopping made simple for Gopal Prasad and nearby villages.</p>
+    <p id="locationLabel"></p>
+    <p id="locationFeeLabel"></p>
+  </section>
 
- <div class="tools" style="flex-wrap:wrap">
-  <h2>Popular products</h2>
-  <div style="display:flex;align-items:center;gap:7px">
-   <small>Sort:</small>
-   <select id="sortProducts" onchange="render()"
-    style="padding:9px;border:1px solid #e4e9e4;border-radius:9px;background:white;font-size:12px">
-    <option value="newest">Newest First</option>
-    <option value="price-low">Price: Low to High</option>
-    <option value="price-high">Price: High to Low</option>
-   </select>
-  </div>
-  <small id="shown"></small>
- </div>
+  <section class="category-section">
+    <div class="categories">
+      <button class="category active"
+        onclick="setCategory('All',this)">All</button>
+      <button class="category"
+        onclick="setCategory('Grocery',this)">Grocery</button>
+      <button class="category"
+        onclick="setCategory('Fashion',this)">Fashion</button>
+      <button class="category"
+        onclick="setCategory('Home',this)">Home</button>
+    </div>
 
- <div class="products" id="products"></div>
+    <div class="sort-row">
+      <label for="sortProducts">Sort:</label>
+      <select id="sortProducts" onchange="render()">
+        <option value="default">Recommended</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+        <option value="name">Name: A to Z</option>
+      </select>
+    </div>
+  </section>
 
- <div class="note">
-  <b>Delivery charges:</b> The highest product delivery fee in your cart is charged once, plus the delivery charge for your selected village.
- </div>
+  <p id="shown" class="sub"></p>
+  <section id="products" class="products"></section>
+
+  <p class="delivery-note">
+    Delivery availability and charges depend on your selected location.
+  </p>
+
 </main>
 
 <!-- CUSTOMER ACCOUNT -->
 <section class="account-box" id="accountSection" style="display:none">
- <div class="sheethead">
-  <h2>👤 My Account</h2>
-  <button class="close" onclick="closeAccount()">Close ✕</button>
- </div>
 
- <div id="signedOutArea">
-  <p class="sub">Create an account or log in using your email.</p>
-  <div class="auth-tabs">
-   <button class="auth-tab active" id="loginTab" onclick="showAuthMode('login')">Login</button>
-   <button class="auth-tab" id="signupTab" onclick="showAuthMode('signup')">Sign Up</button>
-  </div>
-
-  <label for="authEmail"><b>Email address</b></label>
-  <input class="field" id="authEmail" type="email" placeholder="Enter your email">
-
-  <label for="authPassword"><b>Password</b></label>
-  <input class="field" id="authPassword" type="password" placeholder="Enter password">
-
-  <div id="confirmPasswordArea" style="display:none">
-   <label for="authConfirmPassword"><b>Confirm password</b></label>
-   <input class="field" id="authConfirmPassword" type="password" placeholder="Enter password again">
-  </div>
-
-  <div class="auth-actions">
-   <button class="add" id="authSubmitButton" onclick="submitAuth()">Login</button>
-  </div>
-
-  <button id="forgotPasswordButton" onclick="sendPasswordReset()" style="border:0;background:none;color:#176b45;padding:12px 0;font-weight:700">
-   Forgot password?
-  </button>
- </div>
-
- <div id="signedInArea" style="display:none">
-  <p class="account-email">You are logged in as:</p>
-  <p><b id="accountEmail"></b></p>
-  <button class="add" onclick="logoutCustomer()">Logout</button>
- </div>
-
- <div id="authMessage" class="auth-message" aria-live="polite"></div>
-
- <div id="newPasswordArea" style="display:none">
-  <h3>Set a new password</h3>
-  <input class="field" id="newPassword" type="password" placeholder="Enter new password">
-  <input class="field" id="confirmNewPassword" type="password" placeholder="Confirm new password">
-  <button class="add" onclick="saveNewPassword()">Update password</button>
- </div>
-</section>
-
-<!-- MY ORDERS -->
-<section id="ordersSection" style="display:none">
- <section class="trackbox">
   <div class="sheethead">
-   <h2>🧾 My Order History</h2>
-   <button class="close" onclick="closeOrders()">Close ✕</button>
+    <h2>👤 My Account</h2>
+    <button class="close" onclick="closeAccount()">Close ✕</button>
   </div>
 
-  <p class="sub" id="historyAccountMessage">Please log in to view your private order history.</p>
+  <div id="signedOutArea">
+    <p class="sub">Create an account or log in using your email.</p>
 
-  <div id="historyLoginPrompt">
-   <button class="add" onclick="openAccount()">Login to View My Orders</button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="loginTab"
+        onclick="showAuthMode('login')">Login</button>
+      <button class="auth-tab" id="signupTab"
+        onclick="showAuthMode('signup')">Sign Up</button>
+    </div>
+
+    <label for="authEmail"><b>Email address</b></label>
+    <input class="field" id="authEmail"
+      type="email" placeholder="Enter your email">
+
+    <label for="authPassword"><b>Password</b></label>
+    <input class="field" id="authPassword"
+      type="password" placeholder="Enter password">
+
+    <div id="confirmPasswordArea" style="display:none">
+      <label for="authConfirmPassword"><b>Confirm password</b></label>
+      <input class="field" id="authConfirmPassword"
+        type="password" placeholder="Enter password again">
+    </div>
+
+    <div class="auth-actions">
+      <button class="add" id="authSubmitButton"
+        onclick="submitAuth()">Login</button>
+    </div>
+
+    <button id="forgotPasswordButton"
+      onclick="sendPasswordReset()"
+      style="display:block;margin-top:12px;background:none;border:0;color:#176b45;font-weight:700">
+      Forgot password?
+    </button>
   </div>
 
-  <div id="orderHistoryResult" aria-live="polite"></div>
- </section>
+  <div id="signedInArea" style="display:none">
+    <p class="account-email">You are logged in as:</p>
+    <p><b id="accountEmail"></b></p>
+    <button class="add" onclick="logoutCustomer()">Logout</button>
+  </div>
 
- <section class="trackbox">
-  <h2>📦 Track My Order</h2>
-  <p class="sub">Track your order using your order number and mobile number.</p>
-  <input class="field" id="trackOrderNumber" placeholder="Enter your order number" inputmode="numeric">
-  <label for="trackPhone"><b>Mobile number</b></label>
-  <input class="field" id="trackPhone" placeholder="Enter the mobile number used for ordering" inputmode="tel">
-  <button class="add" id="trackButton" onclick="trackOrder()">Track My Order</button>
-  <div id="trackingResult" aria-live="polite"></div>
- </section>
+  <div id="authMessage" class="auth-message"
+    aria-live="polite"></div>
+
+  <div id="newPasswordArea" style="display:none">
+    <h3>Set a new password</h3>
+    <input class="field" id="newPassword"
+      type="password" placeholder="Enter new password">
+    <input class="field" id="confirmNewPassword"
+      type="password" placeholder="Confirm new password">
+    <button class="add" onclick="saveNewPassword()">
+      Update password
+    </button>
+  </div>
+
 </section>
-<footer>
- Apna Bazar · Local shopping for Gopal Prasad and nearby villages
- <br><br>
- 📞 Call Shop:
- <a href="tel:9938348249" style="color:#176b45;font-weight:700;text-decoration:none">
-  9938348249
- </a>
-</footer>
-<!-- PROFILE MENU -->
-<!-- PROFILE MENU -->
-<div class="profile-menu" id="profileMenu" onclick="if(event.target===this)closeProfile()">
- <section class="profile-card">
-  <div class="profile-title">
-   <h2>👤 My Profile</h2>
-   <button class="close" onclick="closeProfile()">✕</button>
-  </div>
 
-  <button class="profile-link" onclick="openAccount()"><span>👤</span> My Account</button>
-  <button class="profile-link" onclick="openOrders()"><span>📦</span> My Orders</button>
-  <button class="profile-link" onclick="openMyCart()"><span>🛒</span> My Cart</button>
+<!-- ORDERS AND TRACKING -->
+<section id="ordersSection" style="display:none">
 
-  <div class="profile-section">CONTACT SHOP</div>
-  <a class="profile-link social-link" href="tel:9938348249">
-   <span>📞</span> Contact Shop · 9938348249
+  <section class="trackbox">
+    <div class="sheethead">
+      <h2>🧾 My Order History</h2>
+      <button class="close" onclick="closeOrders()">Close ✕</button>
+    </div>
+
+    <p class="sub" id="historyAccountMessage">
+      Please log in to view your private order history.
+    </p>
+
+    <div id="historyLoginPrompt">
+      <button class="add" onclick="openAccount()">
+        Login to View My Orders
+      </button>
+    </div>
+
+    <div id="orderHistoryResult" aria-live="polite"></div>
+  </section>
+
+  <section class="trackbox">
+    <h2>📦 Track My Order</h2>
+    <p class="sub">
+      Track your order using your order number and mobile number.
+    </p>
+
+    <input class="field" id="trackOrderNumber"
+      placeholder="Enter your order number"
+      inputmode="numeric">
+
+    <label for="trackPhone"><b>Mobile number</b></label>
+    <input class="field" id="trackPhone"
+      placeholder="Enter the mobile number used for ordering"
+      inputmode="tel">
+
+    <button class="add" id="trackButton"
+      onclick="trackOrder()">Track My Order</button>
+
+    <div id="trackingResult" aria-live="polite"></div>
+  </section>
+
+</section>
+
+<!-- FOOTER -->
+<footer id="appFooter">
+  Apna Bazar · Local shopping for Gopal Prasad and nearby villages
+  <br><br>
+  📞 Call Shop:
+  <a href="tel:9938348249"
+    style="color:#176b45;font-weight:700;text-decoration:none">
+    9938348249
   </a>
+</footer>
 
-  <div class="profile-section">FOLLOW US</div>
-  <a class="profile-link social-link" href="https://www.instagram.com/kaniskaparidaaa?knvt=MTl5djJiYTF5b2I4MQ==" target="_blank" rel="noopener noreferrer"><span>📸</span> Instagram</a>
-  <a class="profile-link social-link" href="https://www.facebook.com/share/1WqErKbfqA/" target="_blank" rel="noopener noreferrer"><span>📘</span> Facebook</a>
- </section>
+<!-- PROFILE MENU -->
+<div class="profile-menu" id="profileMenu"
+  onclick="if(event.target===this)closeProfile()">
+
+  <section class="profile-card">
+    <div class="profile-title">
+      <h2>👤 My Profile</h2>
+      <button class="close" onclick="closeProfile()">✕</button>
+    </div>
+
+    <button class="profile-link" onclick="openAccount()">
+      <span>👤</span> My Account
+    </button>
+
+    <button class="profile-link" onclick="openOrders()">
+      <span>📦</span> My Orders
+    </button>
+
+    <button class="profile-link" onclick="openMyCart()">
+      <span>🛒</span> My Cart
+    </button>
+
+    <div class="profile-section">CONTACT SHOP</div>
+
+    <a class="profile-link social-link" href="tel:9938348249">
+      <span>📞</span> Contact Shop · 9938348249
+    </a>
+
+    <div class="profile-section">FOLLOW US</div>
+
+    <a class="profile-link social-link"
+      href="https://www.instagram.com/kaniskaparidaaa?knvt=MTl5djJiYTF5b2I4MQ=="
+      target="_blank" rel="noopener noreferrer">
+      <span>📸</span> Instagram
+    </a>
+
+    <a class="profile-link social-link"
+      href="https://www.facebook.com/share/1WqErKbfqA/"
+      target="_blank" rel="noopener noreferrer">
+      <span>📘</span> Facebook
+    </a>
+  </section>
 </div>
 
 <!-- PRODUCT DETAILS POPUP -->
-<div class="panel" id="productDetailsPanel" onclick="if(event.target===this)closeProductDetails()">
- <section class="sheet">
-  <div class="sheethead">
-   <h2>Product Details</h2>
-   <button class="close" onclick="closeProductDetails()">Close ✕</button>
-  </div>
-  <div id="productDetailsContent"></div>
- </section>
+<div class="panel" id="productDetailsPanel"
+  onclick="if(event.target===this)closeProductDetails()">
+
+  <section class="sheet">
+    <div class="sheethead">
+      <h2>Product Details</h2>
+      <button class="close" onclick="closeProductDetails()">
+        Close ✕
+      </button>
+    </div>
+
+    <div id="productDetailsContent"></div>
+  </section>
 </div>
 
 <!-- CART -->
-<div class="panel" id="cartPanel" onclick="if(event.target===this)closeCart()">
- <section class="sheet">
-  <div class="sheethead">
-   <h2>Your cart</h2>
-   <button class="close" onclick="closeCart()">Close ✕</button>
-  </div>
+<div class="panel" id="cartPanel"
+  onclick="if(event.target===this)closeCart()">
 
-  <div id="cartItems"></div>
+  <section class="sheet">
+    <div class="sheethead">
+      <h2>Your cart</h2>
+      <button class="close" onclick="closeCart()">Close ✕</button>
+    </div>
 
-  <div class="bill">
-   <div class="billrow"><span>Product subtotal</span><strong id="subtotal">₹0.00</strong></div>
-   <div class="billrow"><span>Product delivery fee (once)</span><strong id="productDelivery">₹0.00</strong></div>
-   <div class="billrow"><span id="locationFeeTitle">Village delivery</span><strong id="locationDelivery">₹0.00</strong></div>
-   <div class="billrow billtotal"><span>Grand total</span><strong id="total">₹0.00</strong></div>
-  </div>
+    <div id="cartItems"></div>
 
-  <div class="note" id="deliveryExplanation">Choose your delivery village to calculate the final total.</div>
+    <div class="bill">
+      <div class="billrow">
+        <span>Product subtotal</span>
+        <strong id="subtotal">₹0.00</strong>
+      </div>
 
-  <h2>Delivery details</h2>
-  <label for="deliveryLocation"><b>Select your delivery village</b></label>
-  <select class="field" id="deliveryLocation" onchange="selectDeliveryLocation()">
-   <option value="">Loading delivery locations...</option>
-  </select>
+      <div class="billrow">
+        <span>Product delivery fee (once)</span>
+        <strong id="productDelivery">₹0.00</strong>
+      </div>
 
-  <input class="field" id="custName" placeholder="Your full name">
-  <input class="field" id="custPhone" placeholder="Mobile number" inputmode="numeric">
-  
-  <textarea class="field" id="custAddress" placeholder="Village, landmark and full delivery address" rows="3"></textarea>
+      <div class="billrow">
+        <span id="locationFeeTitle">Village delivery</span>
+        <strong id="locationDelivery">₹0.00</strong>
+      </div>
 
-  <button class="add" id="placeOrderButton" onclick="placeOrder()" disabled>
-   Place Order · Cash on Delivery
-  </button>
-  <p id="orderMessage"></p>
-  <div class="note">Cash on Delivery · Order details will be sent to the shop.</div>
- </section>
+      <div class="billrow billtotal">
+        <span>Grand total</span>
+        <strong id="total">₹0.00</strong>
+      </div>
+    </div>
+
+    <div class="note" id="deliveryExplanation">
+      Choose your delivery village to calculate the final total.
+    </div>
+
+    <h2>Delivery details</h2>
+
+    <label for="deliveryLocation">
+      <b>Select your delivery village</b>
+    </label>
+
+    <select class="field" id="deliveryLocation"
+      onchange="selectDeliveryLocation()">
+      <option value="">Loading delivery locations...</option>
+    </select>
+
+    <input class="field" id="custName"
+      placeholder="Your full name">
+
+    <input class="field" id="custPhone"
+      placeholder="Mobile number" inputmode="numeric">
+
+    <textarea class="field" id="custAddress"
+      placeholder="Village, landmark and full delivery address"
+      rows="3"></textarea>
+
+    <button class="add" id="placeOrderButton"
+      onclick="placeOrder()" disabled>
+      Place Order · Cash on Delivery
+    </button>
+
+    <p id="orderMessage"></p>
+
+    <div class="note">
+      Cash on Delivery · Order details will be sent to the shop.
+    </div>
+  </section>
 </div>
 
+<!-- SUPABASE CONNECTION -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
-const SUPABASE_URL="https://qsqdddtssrsjokppnmsu.supabase.co";
-const SUPABASE_KEY="sb_publishable_dKRHyBRXx_4yTtDqrOwrNA_P0SJWdm5";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const SUPABASE_URL = "https://qsqdddtssrsjokppnmsu.supabase.co";
+const SUPABASE_KEY = "sb_publishable_dKRHyBRXx_4yTtDqrOwrNA_P0SJWdm5";
 
-let products=[];
-let category="All";
-let cart={};
-let deliveryLocations=[];
-let selectedDeliveryLocationId="";
-let selectedLocationName="";
-let locationFee=null;
-let locationsLoaded=false;
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
-let selectedDetailProduct=null;
+/* APP VARIABLES */
+let products = [];
+let category = "All";
+let cart = {};
 
-function money(value){
- return "₹"+Number(value||0).toFixed(2);
+let deliveryLocations = [];
+let selectedDeliveryLocationId = "";
+let selectedLocationName = "";
+let locationFee = null;
+let locationsLoaded = false;
+
+let selectedDetailProduct = null;
+
+let currentAuthMode = "login";
+let currentUser = null;
+let shoppingDataLoaded = false;
+
+/* COMMON HELPERS */
+function money(value) {
+  return "₹" + Number(value || 0).toFixed(2);
 }
 
-function safe(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"
- })[c]);
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[c]);
 }
 
-function displayOptions(value){
- if(Array.isArray(value))return value.join(", ");
-   if(typeof value==="string")return value;
- return "";
+function displayOptions(value) {
+  if (Array.isArray(value)) return value.join(", ");
+  if (typeof value === "string") return value;
+  return "";
 }
 
-/* DELIVERY LOCATIONS */
-async function loadDeliveryLocations(){
- const label=document.getElementById("locationFeeLabel");
- const select=document.getElementById("deliveryLocation");
+/* LOAD DELIVERY LOCATIONS */
+async function loadDeliveryLocations() {
+  if (!currentUser) return;
 
- label.textContent="Loading delivery locations...";
- select.innerHTML='<option value="">Loading delivery locations...</option>';
+  const label = document.getElementById("locationFeeLabel");
+  const select = document.getElementById("deliveryLocation");
 
- const {data,error}=await db.from("delivery_locations")
-  .select("id,location_name,distance_fee")
-  .eq("is_active",true)
-  .order("location_name",{ascending:true});
+  label.textContent = "Loading delivery locations...";
+  select.innerHTML =
+    '<option value="">Loading delivery locations...</option>';
 
- if(error){
-  console.error(error);
-  locationsLoaded=false;
-  select.innerHTML='<option value="">Could not load locations</option>';
-  label.textContent="Delivery locations temporarily unavailable";
+  const { data, error } = await db
+    .from("delivery_locations")
+    .select("id,location_name,distance_fee")
+    .eq("is_active", true)
+    .order("location_name", { ascending: true });
+
+  if (error) {
+    console.error("Delivery location error:", error);
+
+    locationsLoaded = false;
+    select.innerHTML =
+      '<option value="">Could not load locations</option>';
+
+    label.textContent = "Delivery locations temporarily unavailable";
+    updateCartBill();
+    return;
+  }
+
+  deliveryLocations = data || [];
+  locationsLoaded = true;
+
+  if (!deliveryLocations.length) {
+    select.innerHTML =
+      '<option value="">No delivery locations available</option>';
+
+    label.textContent = "No delivery locations available";
+    updateCartBill();
+    return;
+  }
+
+  select.innerHTML =
+    '<option value="">Choose your village</option>' +
+    deliveryLocations.map(item =>
+      '<option value="' + safe(item.id) + '">' +
+      safe(item.location_name) +
+      '</option>'
+    ).join("");
+
+  label.textContent = "Choose your village during checkout";
   updateCartBill();
-  return;
- }
-
- deliveryLocations=data||[];
- locationsLoaded=true;
-
- if(!deliveryLocations.length){
-  select.innerHTML='<option value="">No delivery locations available</option>';
-  label.textContent="No delivery locations available";
-  updateCartBill();
-  return;
- }
-
- select.innerHTML='<option value="">Choose your village</option>'+
-  deliveryLocations.map(item=>
-   '<option value="'+safe(item.id)+'">'+safe(item.location_name)+'</option>'
-  ).join("");
-
- label.textContent="Choose your village during checkout";
- updateCartBill();
 }
 
-function selectDeliveryLocation(){
- const select=document.getElementById("deliveryLocation");
- const selected=deliveryLocations.find(item=>item.id===select.value);
+/* SELECT DELIVERY LOCATION */
+function selectDeliveryLocation() {
+  const select = document.getElementById("deliveryLocation");
 
- if(!selected){
-  selectedDeliveryLocationId="";
-  selectedLocationName="";
-  locationFee=null;
- }else{
-  selectedDeliveryLocationId=selected.id;
-  selectedLocationName=selected.location_name;
-  locationFee=Number(selected.distance_fee||0);
- }
+  const selected = deliveryLocations.find(
+    item => String(item.id) === String(select.value)
+  );
 
- document.getElementById("locationLabel").textContent=
-  selectedLocationName||"Choose at checkout";
+  if (!selected) {
+    selectedDeliveryLocationId = "";
+    selectedLocationName = "";
+    locationFee = null;
+  } else {
+    selectedDeliveryLocationId = selected.id;
+    selectedLocationName = selected.location_name;
+    locationFee = Number(selected.distance_fee || 0);
+  }
 
- document.getElementById("locationFeeLabel").textContent=
-  selected?("Location delivery charge: "+money(locationFee)):
-  "Choose your village during checkout";
+  document.getElementById("locationLabel").textContent =
+    selectedLocationName || "Choose at checkout";
 
- document.getElementById("locationFeeTitle").textContent=
-  selected?selected.location_name+" delivery":"Village delivery";
+  document.getElementById("locationFeeLabel").textContent =
+    selected
+      ? "Location delivery charge: " + money(locationFee)
+      : "Choose your village during checkout";
 
- updateCartBill();
+  document.getElementById("locationFeeTitle").textContent =
+    selected
+      ? selected.location_name + " delivery"
+      : "Village delivery";
+
+  updateCartBill();
 }
 
 /* LOAD PRODUCTS */
-async function loadProducts(){
- const container=document.getElementById("products");
- container.innerHTML="<p>Loading products...</p>";
+async function loadProducts() {
+  if (!currentUser) return;
 
- const {data,error}=await db.from("products")
-  .select("id,name,description,category,price,stock,sizes,colors,image_url,is_active,delivery_fee,created_at")
-  .eq("is_active",true)
-  .order("created_at",{ascending:false});
+  const container = document.getElementById("products");
+  container.innerHTML = "<p>Loading products...</p>";
 
- if(error){
-  console.error(error);
-  container.innerHTML="<p>Could not load products. Please refresh.</p>";
-  return;
- }
+  const { data, error } = await db
+    .from("products")
+    .select(
+      "id,name,description,category,price,stock,sizes,colors,image_url,is_active,delivery_fee,created_at"
+    )
+    .eq("is_active", true)
+    .order("created_at", { ascending: false });
 
- products=data||[];
- render();
- drawCart();
+  if (error) {
+    console.error("Product loading error:", error);
+    container.innerHTML =
+      "<p>Could not load products. Please refresh.</p>";
+    return;
+  }
+
+  products = data || [];
+  render();
+  drawCart();
+}
+
+/* LOAD SHOPPING DATA ONLY AFTER LOGIN */
+async function loadShoppingData() {
+  if (!currentUser || shoppingDataLoaded) return;
+
+  shoppingDataLoaded = true;
+
+  await Promise.all([
+    loadDeliveryLocations(),
+    loadProducts()
+  ]);
+
+  updateCount();
+  drawCart();
 }
 
 /* CATEGORY FILTER */
-function setCategory(c,el){
- category=c;
-
- document.querySelectorAll(".cat").forEach(x=>
-  x.classList.remove("active")
- );
-
- el.classList.add("active");
- render();
-}
-
-/* PRODUCT CARDS + SORTING */
-function render(){
- const q=document.getElementById("search").value.toLowerCase();
-
- let list=products.filter(p=>
-  (category==="All"||p.category===category)&&
-  (
-   (p.name||"").toLowerCase().includes(q)||
-   (p.category||"").toLowerCase().includes(q)
-  )
- );
-
- const sort=document.getElementById("sortProducts").value;
-
- if(sort==="price-low"){
-  list.sort((a,b)=>Number(a.price)-Number(b.price));
- }else if(sort==="price-high"){
-  list.sort((a,b)=>Number(b.price)-Number(a.price));
- }else{
-  list.sort((a,b)=>
-   new Date(b.created_at||0)-new Date(a.created_at||0)
-  );
- }
-
- document.getElementById("shown").textContent=
-  list.length+" items";
-
- document.getElementById("products").innerHTML=list.map(p=>{
-  const photo=p.image_url
-   ?`<img src="${safe(p.image_url)}" alt="${safe(p.name)}" style="width:100%;height:100%;object-fit:cover;border-radius:11px">`
-   :"🛍️";
-
-  const details=[
-   p.description,
-   displayOptions(p.sizes)?"Sizes: "+displayOptions(p.sizes):"",
-   displayOptions(p.colors)?"Colors: "+displayOptions(p.colors):""
-  ].filter(Boolean).join(" · ");
-
-  const fee=Number(p.delivery_fee||0);
-
-  return `
-   <article class="product" onclick="openProductDetails('${safe(p.id)}')" style="cursor:pointer">
-    <div class="photo">${photo}</div>
-    <div class="pname">${safe(p.name)}</div>
-    <div class="desc">${safe(details)}</div>
-    <div class="price">${money(p.price)}</div>
-    <div class="delivery-tag">Product delivery fee: ${money(fee)}</div>
-    <button class="add" onclick="event.stopPropagation();add('${safe(p.id)}')" ${Number(p.stock)<=0?"disabled":""}>
-     ${Number(p.stock)<=0?"Out of stock":"＋ Add to cart"}
-    </button>
-    <div style="text-align:center;font-size:11px;color:#176b45;margin-top:9px">Tap to view product details</div>
-   </article>`;
- }).join("")||"<p>No products available yet.</p>";
-}
-  
-/* PRODUCT DETAILS POPUP */
-function openProductDetails(id){
- const p=products.find(x=>String(x.id)===String(id));
- if(!p)return;
-
- selectedDetailProduct=p;
-
- const alreadyInCart=Number(cart[p.id]||0);
- const available=Math.max(0,Number(p.stock||0)-alreadyInCart);
-
- const photo=p.image_url
-  ?`<img src="${safe(p.image_url)}" alt="${safe(p.name)}">`
-  :"🛍️";
-
- const sizes=displayOptions(p.sizes);
- const colors=displayOptions(p.colors);
-
- /* FIND OTHER PRODUCTS AUTOMATICALLY */
- const similar=products.filter(x=>
-  String(x.id)!==String(p.id)&&
-  x.category===p.category
- ).slice(0,4);
-
- const suggestions=products.filter(x=>
-  String(x.id)!==String(p.id)&&
-  x.category!==p.category
- ).slice(0,4);
-
- /* BUILD RECOMMENDATION CARDS */
- function recommendationCards(items){
-  if(!items.length){
-   return '<p class="note">More products coming soon.</p>';
+function setCategory(selectedCategory, element) {
+  if (!currentUser) {
+    openAccount();
+    return;
   }
 
-  return `
-   <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px">
-    ${items.map(item=>{
-     const itemPhoto=item.image_url
-      ?`<img src="${safe(item.image_url)}" alt="${safe(item.name)}" style="width:100%;height:125px;object-fit:cover;border-radius:10px">`
-      :'<div style="height:125px;display:grid;place-items:center;background:#f1f3f5;border-radius:10px;font-size:35px">🛍️</div>';
+  category = selectedCategory;
 
-     return `
-      <button type="button"
-       onclick="openProductDetails('${safe(item.id)}')"
-       style="text-align:left;border:1px solid #e5e7eb;background:white;border-radius:12px;padding:9px;cursor:pointer;color:inherit">
-       ${itemPhoto}
-       <div style="font-weight:700;margin-top:8px;overflow-wrap:anywhere">${safe(item.name)}</div>
-       <div style="font-weight:800;color:#176b45;margin-top:5px">${money(item.price)}</div>
-       <div style="font-size:12px;color:#666;margin-top:4px">${Number(item.stock)>0?"In stock":"Out of stock"}</div>
-      </button>`;
-    }).join("")}
-   </div>`;
- }
+  document.querySelectorAll(".category").forEach(button => {
+    button.classList.remove("active");
+  });
 
- document.getElementById("productDetailsContent").innerHTML=`
-  <div class="detail-photo">${photo}</div>
+  element.classList.add("active");
+  render();
+}
 
-  <h2 style="margin-bottom:5px">${safe(p.name)}</h2>
-  <div class="price" style="font-size:21px">${money(p.price)}</div>
+/* PRODUCT DISPLAY AND SEARCH */
+function render() {
+  if (!currentUser) return;
+
+  const searchValue =
+    document.getElementById("search").value.toLowerCase();
+
+  let list = products.filter(product => {
+    const matchesCategory =
+      category === "All" || product.category === category;
+
+    const matchesSearch =
+      (product.name || "").toLowerCase().includes(searchValue) ||
+      (product.category || "").toLowerCase().includes(searchValue);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  const sort = document.getElementById("sortProducts").value;
+
+  if (sort === "low") {
+    list.sort((a, b) => Number(a.price) - Number(b.price));
+  } else if (sort === "high") {
+    list.sort((a, b) => Number(b.price) - Number(a.price));
+  } else if (sort === "name") {
+    list.sort((a, b) =>
+      String(a.name || "").localeCompare(String(b.name || ""))
+    );
+  } else {
+    list.sort((a, b) =>
+      new Date(b.created_at || 0) -
+      new Date(a.created_at || 0)
+    );
+  }
+
+  document.getElementById("shown").textContent =
+    list.length + " items";
+
+  document.getElementById("products").innerHTML =
+    list.map(product => {
+      const photo = product.image_url
+        ? '<img src="' + safe(product.image_url) +
+          '" alt="' + safe(product.name) +
+          '" style="width:100%;height:100%;object-fit:cover;border-radius:11px">'
+        : "🛍️";
+
+      const details = [
+        product.description,
+        displayOptions(product.sizes)
+          ? "Sizes: " + displayOptions(product.sizes)
+          : "",
+        displayOptions(product.colors)
+          ? "Colors: " + displayOptions(product.colors)
+          : ""
+      ].filter(Boolean).join(" · ");
+
+      const fee = Number(product.delivery_fee || 0);
+
+      return `
+        <article class="product"
+          onclick="openProductDetails('${safe(product.id)}')"
+          style="cursor:pointer">
+
+          <div class="photo">${photo}</div>
+
+          <div class="pname">${safe(product.name)}</div>
+
+          <div class="desc">${safe(details)}</div>
+
+          <div class="price">${money(product.price)}</div>
+
+          <div class="delivery-tag">
+            Product delivery fee: ${money(fee)}
+          </div>
+
+          <button class="add"
+            onclick="event.stopPropagation();add('${safe(product.id)}')"
+            ${Number(product.stock) <= 0 ? "disabled" : ""}>
+            ${Number(product.stock) <= 0
+              ? "Out of stock"
+              : "＋ Add to cart"}
+          </button>
+
+          <div style="text-align:center;font-size:11px;color:#176b45;margin-top:9px">
+            Tap to view product details
+          </div>
+        </article>
+      `;
+    }).join("") || "<p>No products available yet.</p>";
+}
+                         </script>
+                         
+<script>
+/* PRODUCT DETAILS POPUP */
+function openProductDetails(id) {
+  if (!currentUser) {
+    openAccount();
+    return;
+  }
+
+  const product = products.find(
+    item => String(item.id) === String(id)
+  );
+
+  if (!product) return;
+
+  selectedDetailProduct = product;
+
+  const alreadyInCart = Number(cart[product.id] || 0);
+  const available = Math.max(
+    0,
+    Number(product.stock || 0) - alreadyInCart
+  );
+
+  const photo = product.image_url
+    ? '<img src="' + safe(product.image_url) +
+      '" alt="' + safe(product.name) + '">'
+    : "🛍️";
+
+  const sizes = displayOptions(product.sizes);
+  const colors = displayOptions(product.colors);
+
+  const similar = products.filter(item =>
+    String(item.id) !== String(product.id) &&
+    item.category === product.category
+  ).slice(0, 4);
+
+  const suggestions = products.filter(item =>
+    String(item.id) !== String(product.id) &&
+    item.category !== product.category
+  ).slice(0, 4);
+
+  function recommendationCards(items) {
+    if (!items.length) {
+      return '<p class="note">More products coming soon.</p>';
+    }
+
+    return `
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px">
+        ${items.map(item => {
+          const itemPhoto = item.image_url
+            ? '<img src="' + safe(item.image_url) +
+              '" alt="' + safe(item.name) +
+              '" style="width:100%;height:125px;object-fit:cover;border-radius:10px">'
+            : '<div style="height:125px;display:grid;place-items:center;background:#f1f3f5;border-radius:10px;font-size:35px">🛍️</div>';
+
+          return `
+            <button type="button"
+              onclick="openProductDetails('${safe(item.id)}')"
+              style="text-align:left;border:1px solid #e5e7eb;background:white;border-radius:12px;padding:9px;cursor:pointer;color:inherit">
+
+              ${itemPhoto}
+
+              <div style="font-weight:700;margin-top:8px;overflow-wrap:anywhere">
+                ${safe(item.name)}
+              </div>
+
+              <div style="font-weight:800;color:#176b45;margin-top:5px">
+                ${money(item.price)}
+              </div>
+
+              <div style="font-size:12px;color:#666;margin-top:4px">
+                ${Number(item.stock) > 0 ? "In stock" : "Out of stock"}
+              </div>
+            </button>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  document.getElementById("productDetailsContent").innerHTML = `
+    <div class="detail-photo">${photo}</div>
+
+    <h2 style="margin-bottom:5px">${safe(product.name)}</h2>
+
+    <div class="price" style="font-size:21px">
+      ${money(product.price)}
+    </div>
+
     <div class="detail-description">
-   ${safe(p.description||"No product description available.")}
-  </div>
+      ${safe(product.description || "No product description available.")}
+    </div>
 
-  <div class="detail-info">
-   <div><b>Category:</b> ${safe(p.category||"General")}</div>
-   <div><b>Availability:</b> ${available>0?available+" available":"Out of stock"}</div>
-   <div><b>Product delivery fee:</b> ${money(p.delivery_fee||0)}</div>
-   ${sizes?`<div><b>Available sizes:</b> ${safe(sizes)}</div>`:""}
-   ${colors?`<div><b>Available colours:</b> ${safe(colors)}</div>`:""}
-  </div>
+    <div class="detail-info">
+      <div><b>Category:</b> ${safe(product.category || "General")}</div>
 
-  <div class="detail-quantity">
-   <label for="detailQuantity"><b>Quantity:</b></label>
-   <input
-    id="detailQuantity"
-    type="number"
-    min="1"
-    max="${available}"
-    value="1"
-    ${available<=0?"disabled":""}
-   >
-  </div>
+      <div>
+        <b>Availability:</b>
+        ${available > 0 ? available + " available" : "Out of stock"}
+      </div>
 
-  <div class="detail-actions">
-   <button class="add" onclick="addDetailToCart()" ${available<=0?"disabled":""}>
-    ${available<=0?"Out of stock":"＋ Add to cart"}
-   </button>
-   <button class="add" onclick="buyNow()" ${available<=0?"disabled":""}>
-    Buy Now
-   </button>
-  </div>
+      <div>
+        <b>Product delivery fee:</b>
+        ${money(product.delivery_fee || 0)}
+      </div>
 
-  <div style="margin-top:28px;border-top:1px solid #eee;padding-top:18px">
-   <h3 style="margin:0;font-size:18px">Similar Products</h3>
-   <p style="font-size:13px;color:#777;margin:5px 0">More products from ${safe(p.category||"this category")}</p>
-   ${recommendationCards(similar)}
-  </div>
+      ${sizes ? `<div><b>Available sizes:</b> ${safe(sizes)}</div>` : ""}
+      ${colors ? `<div><b>Available colours:</b> ${safe(colors)}</div>` : ""}
+    </div>
 
-  <div style="margin-top:25px;border-top:1px solid #eee;padding-top:18px">
-   <h3 style="margin:0;font-size:18px">You May Also Like</h3>
-   <p style="font-size:13px;color:#777;margin:5px 0">Discover products from other categories</p>
-   ${recommendationCards(suggestions)}
-  </div>
- `;
+    <div class="detail-quantity">
+      <label for="detailQuantity"><b>Quantity:</b></label>
 
- document.getElementById("productDetailsPanel").classList.add("open");
+      <input
+        id="detailQuantity"
+        type="number"
+        min="1"
+        max="${available}"
+        value="1"
+        ${available <= 0 ? "disabled" : ""}
+      >
+    </div>
 
- const sheet=document.querySelector("#productDetailsPanel .sheet");
- if(sheet)sheet.scrollTop=0;
+    <div class="detail-actions">
+      <button class="add"
+        onclick="addDetailToCart()"
+        ${available <= 0 ? "disabled" : ""}>
+        ${available <= 0 ? "Out of stock" : "＋ Add to cart"}
+      </button>
+
+      <button class="add"
+        onclick="buyNow()"
+        ${available <= 0 ? "disabled" : ""}>
+        Buy Now
+      </button>
+    </div>
+
+    <div style="margin-top:28px;border-top:1px solid #eee;padding-top:18px">
+      <h3 style="margin:0;font-size:18px">Similar Products</h3>
+
+      <p style="font-size:13px;color:#777;margin:5px 0">
+        More products from ${safe(product.category || "this category")}
+      </p>
+
+      ${recommendationCards(similar)}
+    </div>
+
+    <div style="margin-top:25px;border-top:1px solid #eee;padding-top:18px">
+      <h3 style="margin:0;font-size:18px">You May Also Like</h3>
+
+      <p style="font-size:13px;color:#777;margin:5px 0">
+        Discover products from other categories
+      </p>
+
+      ${recommendationCards(suggestions)}
+    </div>
+  `;
+
+  document.getElementById("productDetailsPanel")
+    .classList.add("open");
+
+  const sheet = document.querySelector(
+    "#productDetailsPanel .sheet"
+  );
+
+  if (sheet) sheet.scrollTop = 0;
 }
 
-function closeProductDetails(){
- document.getElementById("productDetailsPanel").classList.remove("open");
- selectedDetailProduct=null;
+function closeProductDetails() {
+  document.getElementById("productDetailsPanel")
+    .classList.remove("open");
+
+  selectedDetailProduct = null;
 }
 
-function addDetailToCart(){
- if(!selectedDetailProduct)return;
+/* ADD FROM PRODUCT DETAILS */
+function addDetailToCart() {
+  if (!currentUser) {
+    openAccount();
+    return;
+  }
 
- const p=selectedDetailProduct;
- const input=document.getElementById("detailQuantity");
- const quantity=Number(input.value);
- const alreadyInCart=Number(cart[p.id]||0);
+  if (!selectedDetailProduct) return;
 
- if(!Number.isInteger(quantity)||quantity<1){
-  alert("Please enter a valid quantity.");
-  return;
- }
+  const product = selectedDetailProduct;
+  const input = document.getElementById("detailQuantity");
 
- if(alreadyInCart+quantity>Number(p.stock)){
-  alert("Only "+Math.max(0,Number(p.stock)-alreadyInCart)+" more available.");
-  return;
- }
+  const quantity = Number(input.value);
+  const alreadyInCart = Number(cart[product.id] || 0);
 
- cart[p.id]=alreadyInCart+quantity;
+  if (!Number.isInteger(quantity) || quantity < 1) {
+    alert("Please enter a valid quantity.");
+    return;
+  }
 
- updateCount();
- drawCart();
- closeProductDetails();
- openCart();
+  if (alreadyInCart + quantity > Number(product.stock)) {
+    alert(
+      "Only " +
+      Math.max(0, Number(product.stock) - alreadyInCart) +
+      " more available."
+    );
+    return;
+  }
+
+  cart[product.id] = alreadyInCart + quantity;
+
+  updateCount();
+  drawCart();
+  closeProductDetails();
+  openCart();
 }
 
 /* BUY NOW */
-function buyNow(){
- if(!selectedDetailProduct)return;
+function buyNow() {
+  if (!currentUser) {
+    openAccount();
+    return;
+  }
 
- const p=selectedDetailProduct;
- const input=document.getElementById("detailQuantity");
- const quantity=Number(input.value);
+  if (!selectedDetailProduct) return;
 
- if(!Number.isInteger(quantity)||quantity<1){
-  alert("Please enter a valid quantity.");
-  return;
- }
+  const product = selectedDetailProduct;
+  const input = document.getElementById("detailQuantity");
+  const quantity = Number(input.value);
 
- if(quantity>Number(p.stock)){
-  alert("Only "+Number(p.stock)+" available.");
-  return;
- }
+  if (!Number.isInteger(quantity) || quantity < 1) {
+    alert("Please enter a valid quantity.");
+    return;
+  }
 
- const url="checkout.html?product_id="+
-  encodeURIComponent(p.id)+"&quantity="+
-  encodeURIComponent(quantity);
+  if (quantity > Number(product.stock)) {
+    alert("Only " + Number(product.stock) + " available.");
+    return;
+  }
 
- window.location.href=url;
+  const url =
+    "checkout.html?product_id=" +
+    encodeURIComponent(product.id) +
+    "&quantity=" +
+    encodeURIComponent(quantity);
+
+  window.location.href = url;
 }
 
 /* QUICK ADD TO CART */
-function add(id){
- const p=products.find(x=>String(x.id)===String(id));
- if(!p||Number(p.stock)<=0)return;
+function add(id) {
+  if (!currentUser) {
+    openAccount();
+    return;
+  }
 
- const current=Number(cart[id]||0);
+  const product = products.find(
+    item => String(item.id) === String(id)
+  );
 
- if(current>=Number(p.stock)){
-  alert("Sorry, only "+p.stock+" available.");
-  return;
- }
+  if (!product || Number(product.stock) <= 0) return;
 
- cart[id]=current+1;
- updateCount();
- drawCart();
-}
-  
-/* CART */
-function updateCount(){
- document.getElementById("count").textContent=
-  Object.values(cart).reduce((a,b)=>a+b,0);
-}
+  const current = Number(cart[id] || 0);
 
-function openCart(){
- document.getElementById("cartPanel").classList.add("open");
- drawCart();
+  if (current >= Number(product.stock)) {
+    alert("Sorry, only " + product.stock + " available.");
+    return;
+  }
+
+  cart[id] = current + 1;
+
+  updateCount();
+  drawCart();
 }
 
-function closeCart(){
- document.getElementById("cartPanel").classList.remove("open");
+/* CART COUNT */
+function updateCount() {
+  document.getElementById("count").textContent =
+    Object.values(cart).reduce(
+      (total, quantity) => total + Number(quantity),
+      0
+    );
 }
 
-function getCartTotals(){
- const items=products.filter(p=>cart[p.id]);
+/* OPEN AND CLOSE CART */
+function openCart() {
+  if (!currentUser) {
+    openAccount();
+    return;
+  }
 
- const subtotal=items.reduce(
-  (sum,p)=>sum+Number(p.price)*cart[p.id],0
- );
+  document.getElementById("cartPanel")
+    .classList.add("open");
 
- const productDelivery=items.reduce(
-  (highest,p)=>Math.max(highest,Number(p.delivery_fee||0)),0
- );
-
- const locationDelivery=Number(locationFee||0);
- const deliveryTotal=productDelivery+locationDelivery;
- const grandTotal=subtotal+deliveryTotal;
-
- return {items,subtotal,productDelivery,locationDelivery,deliveryTotal,grandTotal};
+  drawCart();
 }
 
-function updateCartBill(){
- const totals=getCartTotals();
-
- document.getElementById("subtotal").textContent=money(totals.subtotal);
- document.getElementById("productDelivery").textContent=money(totals.productDelivery);
-
- document.getElementById("locationDelivery").textContent=
-  locationFee===null?"Select village":money(totals.locationDelivery);
-
- document.getElementById("total").textContent=money(totals.grandTotal);
-
- document.getElementById("deliveryExplanation").textContent=
-  selectedDeliveryLocationId
-   ?"Highest product delivery fee is charged once, plus "+selectedLocationName+" delivery."
-   :"Choose your delivery village to calculate the final delivery charge.";
-
- const button=document.getElementById("placeOrderButton");
- const canOrder=locationsLoaded&&!!selectedDeliveryLocationId&&totals.items.length>0;
-
- button.disabled=!canOrder;
- button.textContent=canOrder
-  ?"Place Order · Cash on Delivery"
-  :(!locationsLoaded?"Delivery locations unavailable":
-    (!selectedDeliveryLocationId?"Select delivery village":"Your cart is empty"));
+function closeCart() {
+  document.getElementById("cartPanel")
+    .classList.remove("open");
 }
 
-function drawCart(){
- const totals=getCartTotals();
+/* CART TOTALS */
+function getCartTotals() {
+  const items = products.filter(
+    product => cart[product.id]
+  );
 
- document.getElementById("cartItems").innerHTML=totals.items.length
-  ?totals.items.map(p=>`
-   <div class="cartrow">
-    <div>
-     <b>${safe(p.name)}</b><br>
-     <small>${money(p.price)} each</small><br>
-     <small>Product delivery fee: ${money(p.delivery_fee||0)}</small>
-    </div>
-    <div class="qty">
-     <button onclick="change('${safe(p.id)}',-1)">−</button>
-     ${cart[p.id]}
-     <button onclick="change('${safe(p.id)}',1)">＋</button>
-    </div>
-   </div>`).join("")
-  :"<p>Your cart is empty.</p>";
+  const subtotal = items.reduce(
+    (sum, product) =>
+      sum + Number(product.price) * Number(cart[product.id]),
+    0
+  );
 
- updateCartBill();
+  const productDelivery = items.reduce(
+    (highest, product) =>
+      Math.max(highest, Number(product.delivery_fee || 0)),
+    0
+  );
+
+  const locationDelivery = Number(locationFee || 0);
+  const deliveryTotal = productDelivery + locationDelivery;
+  const grandTotal = subtotal + deliveryTotal;
+
+  return {
+    items,
+    subtotal,
+    productDelivery,
+    locationDelivery,
+    deliveryTotal,
+    grandTotal
+  };
 }
 
-function change(id,n){
- const p=products.find(x=>String(x.id)===String(id));
- if(!p)return;
+/* UPDATE CART BILL */
+function updateCartBill() {
+  const totals = getCartTotals();
 
- const next=(cart[id]||0)+n;
+  document.getElementById("subtotal").textContent =
+    money(totals.subtotal);
 
- if(next>Number(p.stock)){
-  alert("Sorry, only "+p.stock+" available.");
-  return;
- }
+  document.getElementById("productDelivery").textContent =
+    money(totals.productDelivery);
 
- if(next<=0)delete cart[id];
- else cart[id]=next;
+  document.getElementById("locationDelivery").textContent =
+    locationFee === null
+      ? "Select village"
+      : money(totals.locationDelivery);
 
- updateCount();
- drawCart();
+  document.getElementById("total").textContent =
+    money(totals.grandTotal);
+
+  document.getElementById("deliveryExplanation").textContent =
+    selectedDeliveryLocationId
+      ? "Highest product delivery fee is charged once, plus " +
+        selectedLocationName + " delivery."
+      : "Choose your delivery village to calculate the final delivery charge.";
+
+  const button = document.getElementById("placeOrderButton");
+
+  const canOrder =
+    !!currentUser &&
+    locationsLoaded &&
+    !!selectedDeliveryLocationId &&
+    totals.items.length > 0;
+
+  button.disabled = !canOrder;
+
+  button.textContent = canOrder
+    ? "Place Order · Cash on Delivery"
+    : (!locationsLoaded
+      ? "Delivery locations unavailable"
+      : (!selectedDeliveryLocationId
+        ? "Select delivery village"
+        : "Your cart is empty"));
+}
+
+/* DRAW CART ITEMS */
+function drawCart() {
+  const totals = getCartTotals();
+
+  document.getElementById("cartItems").innerHTML =
+    totals.items.length
+      ? totals.items.map(product => `
+          <div class="cartrow">
+            <div>
+              <b>${safe(product.name)}</b><br>
+              <small>${money(product.price)} each</small><br>
+              <small>
+                Product delivery fee:
+                ${money(product.delivery_fee || 0)}
+              </small>
+            </div>
+
+            <div class="qty">
+              <button onclick="change('${safe(product.id)}',-1)">−</button>
+              ${cart[product.id]}
+              <button onclick="change('${safe(product.id)}',1)">＋</button>
+            </div>
+          </div>
+        `).join("")
+      : "<p>Your cart is empty.</p>";
+
+  updateCartBill();
+}
+
+/* CHANGE CART QUANTITY */
+function change(id, amount) {
+  if (!currentUser) {
+    openAccount();
+    return;
+  }
+
+  const product = products.find(
+    item => String(item.id) === String(id)
+  );
+
+  if (!product) return;
+
+  const next = Number(cart[id] || 0) + amount;
+
+  if (next > Number(product.stock)) {
+    alert("Sorry, only " + product.stock + " available.");
+    return;
+  }
+
+  if (next <= 0) {
+    delete cart[id];
+  } else {
+    cart[id] = next;
+  }
+
+  updateCount();
+  drawCart();
 }
 
 /* PLACE ORDER */
-async function placeOrder(){
- const name=document.getElementById("custName").value.trim();
- const phone=document.getElementById("custPhone").value.trim();
- const address=document.getElementById("custAddress").value.trim();
- const message=document.getElementById("orderMessage");
- const button=document.getElementById("placeOrderButton");
- const totals=getCartTotals();
-
- if(!name||!phone||!address){
-  message.textContent="Please complete all delivery details.";
-  return;
- }
-
- if(!/^[0-9+\-\s()]{10,16}$/.test(phone)){
-  message.textContent="Please enter a valid mobile number.";
-  return;
- }
-
- if(!selectedDeliveryLocationId){
-  message.textContent="Please select your delivery village.";
-  return;
- }
-
- if(!totals.items.length){
-  message.textContent="Your cart is empty.";
-  return;
- }
-
- const items=totals.items.map(p=>({
-  product_id:p.id,
-  quantity:cart[p.id]
- }));
-
- button.disabled=true;
- message.textContent="Placing your order...";
-
- const {data,error}=await db.rpc("place_order",{
-  p_customer_name:name,
-  p_customer_phone:phone,
-  p_customer_address:address,
-  p_items:items,
-  p_delivery_location_id:selectedDeliveryLocationId
- });
-
- if(error||!data||data.success===false){
-  console.error("Order error:",error||data);
-  message.textContent=data?.message||error?.message||"Could not place order. Please try again.";
-  button.disabled=false;
-  updateCartBill();
-  return;
- }
-
- const orderNumber=data.order_number;
-
- message.textContent="Order placed! Order #"+orderNumber+
-  " | Delivery: "+money(totals.deliveryTotal)+
-  " | Total: "+money(totals.grandTotal);
-
- cart={};
- updateCount();
- drawCart();
- await loadProducts();
-
- document.getElementById("trackOrderNumber").value=orderNumber;
- document.getElementById("trackPhone").value=phone;
- button.disabled=false;
-}
-
-function openProfile(){
- document.getElementById("profileMenu").classList.add("open");
-}
-
-function closeProfile(){
- document.getElementById("profileMenu").classList.remove("open");
-}
-
-function openAccount(){
- closeProfile();
- const section=document.getElementById("accountSection");
- section.style.display="block";
- section.scrollIntoView({behavior:"smooth",block:"start"});
-}
-
-function closeAccount(){
- document.getElementById("accountSection").style.display="none";
-}
-
-function openOrders(){
- closeProfile();
- const section=document.getElementById("ordersSection");
- section.style.display="block";
- updateOrderHistoryAccess();
- section.scrollIntoView({behavior:"smooth",block:"start"});
-
- if(currentUser)loadOrderHistory();
-}
-
-function closeOrders(){
- document.getElementById("ordersSection").style.display="none";
-}
-
-function openMyCart(){
- closeProfile();
- openCart();
-}
-
-/* ORDER TRACKING */
-
-function renderTimeline(status){
- const stages=["Pending","Accepted","Preparing","Out for Delivery","Delivered"];
- const current=stages.indexOf(status);
-
- if(status==="Cancelled"){
-  return '<div class="cancelled-note">This order has been cancelled.</div>';
- }
-
- return '<div class="order-timeline">'+stages.map((stage,i)=>{
-  const done=i<current;
-  const active=i===current;
-
-  return (i>0?'<div class="timeline-line '+(i<=current?"done":"")+'"></div>':"")+
-   '<div class="timeline-step '+(done?"done":active?"current":"")+'">'+
-   '<span class="timeline-icon">'+(done?"✓":active?"●":(i+1))+'</span>'+
-   '<span>'+stage+(active?" · Current":"")+'</span></div>';
- }).join("")+'</div>';
-                                  }
-  
-/* ORDER TRACKING */
-
-async function trackOrder(){
- const number=document.getElementById("trackOrderNumber").value.trim().replace(/^#/,"");
- const phone=document.getElementById("trackPhone").value.trim();
- const result=document.getElementById("trackingResult");
- const button=document.getElementById("trackButton");
-
- if(!number||!phone){
-  result.innerHTML="<p>Please enter your order number and mobile number.</p>";
-  return;
- }
-
- button.disabled=true;
- result.textContent="Loading order details...";
-
- const {data,error}=await db.rpc("track_customer_order",{
-  p_order_number:number,
-  p_customer_phone:phone
- });
-
- button.disabled=false;
-
- if(error||!data||data.success===false){
-  result.innerHTML="<p>Could not find this order. Check your order number and mobile number.</p>";
-  console.error(error||data);
-  return;
- }
-
- const order=data.order||data;
- const status=order.status||"Pending";
- const locationFee=Number(order.location_delivery_fee||0);
- const totalDelivery=Number(order.delivery_fee||0);
- const productDelivery=Math.max(0,totalDelivery-locationFee);
- const items=Array.isArray(order.items)?order.items:[];
-
- result.innerHTML=`
-  <div class="trackresult">
-   <h3>Order #${safe(number)}</h3>
-   <div class="trackstatus">${safe(status)}</div>
-   <b>Delivery progress</b>
-   ${renderTimeline(status)}
-   <div class="trackitem">Delivery location: ${safe(order.delivery_location_name||"Not recorded")}</div>
-   <div class="trackitem">Order date: ${order.created_at?new Date(order.created_at).toLocaleString("en-IN"):"Not available"}</div>
-   <h3>Items</h3>
-   ${items.map(item=>`
-    <div class="trackitem">
-     ${safe(item.name||item.product_name||"Product")} · Qty: ${safe(item.quantity||1)} · ${money(item.price||0)}
-    </div>`).join("")}
-   <div class="bill">
-    <div class="billrow"><span>Product delivery</span><strong>${money(productDelivery)}</strong></div>
-    <div class="billrow"><span>Village delivery</span><strong>${money(locationFee)}</strong></div>
-    <div class="billrow"><span>Total delivery</span><strong>${money(totalDelivery)}</strong></div>
-    <div class="billrow billtotal"><span>Order total</span><strong>${money(order.total)}</strong></div>
-   </div>
-  </div>`;
-}
-
-/* CUSTOMER ORDER HISTORY */
-function updateOrderHistoryAccess(){
- const loggedIn=!!currentUser;
- const message=document.getElementById("historyAccountMessage");
- const prompt=document.getElementById("historyLoginPrompt");
- const result=document.getElementById("orderHistoryResult");
-
- message.textContent=loggedIn
-  ?"Your account-linked order history:"
-  :"Please log in to view your private order history.";
-
- prompt.style.display=loggedIn?"none":"block";
-
- if(!loggedIn)result.innerHTML="";
-}
-
-async function loadOrderHistory(){
- const result=document.getElementById("orderHistoryResult");
-
- if(!currentUser){
-  updateOrderHistoryAccess();
-  return;
- }
-
- result.textContent="Loading your orders...";
-
- const {data,error}=await db.rpc("get_customer_order_history",{
-  p_customer_phone:""
- });
-
- if(error||!data||data.success===false){
-  result.innerHTML="<p>Could not load your order history. Please try again.</p>";
-  console.error(error||data);
-  return;
- }
-
- /* NEWEST ORDERS FIRST */
- const orders=(data.orders||[]).slice().sort((a,b)=>{
-  return new Date(b.created_at||0)-new Date(a.created_at||0);
- });
-
- if(!orders.length){
-  result.innerHTML="<p>No orders are linked to this account yet.</p>";
-  return;
- }
-
- result.innerHTML="<p><b>"+orders.length+" order(s) found</b></p>"+
-  orders.map(order=>{
-   const delivery=Number(order.delivery_fee||0);
-   const villageFee=Number(order.location_delivery_fee||0);
-
-   return `
-    <div class="history-card">
-     <h3>Order #${safe(order.order_number)}</h3>
-     <div class="history-meta">
-      Date: ${order.created_at?new Date(order.created_at).toLocaleString("en-IN"):"Not available"}<br>
-      Delivery location: ${safe(order.delivery_location_name||"Not recorded")}
-     </div>
-     <div class="history-status">${safe(order.status)}</div>
-     <b>Order total: ${money(order.total)}</b>
-     <div class="history-meta">
-      Total delivery: ${money(delivery)} · Village delivery: ${money(villageFee)}
-     </div>
-     <button class="add history-track" onclick="trackFromHistory('${safe(order.order_number)}')">
-      Track this order
-     </button>
-    </div>`;
-  }).join("");
-}
-
-function trackFromHistory(orderNumber){
- document.getElementById("trackOrderNumber").value=orderNumber;
-
- document.getElementById("trackingResult").innerHTML=
-  "<p>Enter the mobile number used when placing this order, then tap Track My Order.</p>";
-
- document.getElementById("trackPhone").focus();
-
- document.getElementById("trackingResult").scrollIntoView({
-  behavior:"smooth",block:"center"
- });
-}
-
-/* EMAIL LOGIN AND SIGNUP */
-let currentAuthMode="login";
-let currentUser=null;
-
-function showAuthMode(mode){
- currentAuthMode=mode;
-
- document.getElementById("loginTab").classList.toggle("active",mode==="login");
- document.getElementById("signupTab").classList.toggle("active",mode==="signup");
-
- document.getElementById("authSubmitButton").textContent=
-  mode==="login"?"Login":"Create Account";
-
- document.getElementById("confirmPasswordArea").style.display=
-  mode==="signup"?"block":"none";
-
- document.getElementById("forgotPasswordButton").style.display=
-  mode==="login"?"block":"none";
-
- document.getElementById("authMessage").textContent="";
-}
-
-function showAuthMessage(message,isError=false){
- const box=document.getElementById("authMessage");
- box.textContent=message;
- box.style.color=isError?"#b42318":"#176b45";
-}
-
-function updateAuthUI(){
- const signedIn=!!currentUser;
-
- document.getElementById("signedOutArea").style.display=
-  signedIn?"none":"block";
-
- document.getElementById("signedInArea").style.display=
-  signedIn?"block":"none";
-
- document.getElementById("accountEmail").textContent=
-  currentUser?.email||"";
-
- updateOrderHistoryAccess();
+async function placeOrder() {
+  if (!currentUser) {
+    openAccount();
+    return;
   }
-  
-async function submitAuth(){
- const email=document.getElementById("authEmail").value.trim();
- const password=document.getElementById("authPassword").value;
- const button=document.getElementById("authSubmitButton");
 
- if(!email||!password){
-  showAuthMessage("Please enter your email and password.",true);
-  return;
- }
+  const name = document.getElementById("custName").value.trim();
+  const phone = document.getElementById("custPhone").value.trim();
+  const address = document.getElementById("custAddress").value.trim();
 
- if(password.length<6){
-  showAuthMessage("Password must be at least 6 characters.",true);
-  return;
- }
+  const message = document.getElementById("orderMessage");
+  const button = document.getElementById("placeOrderButton");
+  const totals = getCartTotals();
 
- if(currentAuthMode==="signup"){
-  const confirm=document.getElementById("authConfirmPassword").value;
-
-  if(password!==confirm){
-   showAuthMessage("Passwords do not match.",true);
-   return;
+  if (!name || !phone || !address) {
+    message.textContent = "Please complete all delivery details.";
+    return;
   }
- }
 
- button.disabled=true;
- button.textContent="Please wait...";
+  if (!/^[0-9+\-\s()]{10,16}$/.test(phone)) {
+    message.textContent = "Please enter a valid mobile number.";
+    return;
+  }
 
- try{
-  if(currentAuthMode==="signup"){
-   const {data,error}=await db.auth.signUp({
-    email:email,
-    password:password,
-    options:{
-     emailRedirectTo:window.location.origin+window.location.pathname
+  if (!selectedDeliveryLocationId) {
+    message.textContent = "Please select your delivery village.";
+    return;
+  }
+
+  if (!totals.items.length) {
+    message.textContent = "Your cart is empty.";
+    return;
+  }
+
+  const items = totals.items.map(product => ({
+    product_id: product.id,
+    quantity: cart[product.id]
+  }));
+
+  button.disabled = true;
+  message.textContent = "Placing your order...";
+
+  try {
+    const { data, error } = await db.rpc("place_order", {
+      p_customer_name: name,
+      p_customer_phone: phone,
+      p_customer_address: address,
+      p_items: items,
+      p_delivery_location_id: selectedDeliveryLocationId
+    });
+
+    if (error || !data || data.success === false) {
+      console.error("Order error:", error || data);
+
+      message.textContent =
+        data?.message ||
+        error?.message ||
+        "Could not place order. Please try again.";
+
+      button.disabled = false;
+      updateCartBill();
+      return;
     }
-   });
 
-   if(error)throw error;
+    const orderNumber = data.order_number;
 
-   if(data.session){
-    showAuthMessage("Account created successfully. You are logged in.");
-   }else{
-    showAuthMessage("Account created! Please check your email and click the verification link before logging in.");
-   }
+    message.textContent =
+      "Order placed! Order #" + orderNumber +
+      " | Delivery: " + money(totals.deliveryTotal) +
+      " | Total: " + money(totals.grandTotal);
 
-   document.getElementById("authPassword").value="";
-   document.getElementById("authConfirmPassword").value="";
-  }else{
-   const {data,error}=await db.auth.signInWithPassword({
-    email:email,
-    password:password
-   });
+    cart = {};
 
-   if(error)throw error;
+    updateCount();
+    drawCart();
 
-   currentUser=data.user;
-   updateAuthUI();
+    await loadProducts();
 
-   showAuthMessage("Login successful. Welcome to Apna Bazar!");
-   document.getElementById("authPassword").value="";
+    document.getElementById("trackOrderNumber").value =
+      orderNumber;
 
-   if(document.getElementById("ordersSection").style.display!=="none"){
-    await loadOrderHistory();
-   }
+    document.getElementById("trackPhone").value =
+      phone;
+
+    button.disabled = false;
+
+  } catch (error) {
+    console.error("Order error:", error);
+
+    message.textContent =
+      error.message || "Could not place order. Please try again.";
+
+    button.disabled = false;
+    updateCartBill();
   }
- }catch(error){
-  console.error("Authentication error:",error);
-  showAuthMessage(error.message||"Authentication failed. Please try again.",true);
- }finally{
-  button.disabled=false;
-  button.textContent=currentAuthMode==="login"?"Login":"Create Account";
- }
+}
+</script>
+
+<script>
+/* PROFILE MENU */
+function openProfile() {
+  if (!currentUser) {
+    openAccount();
+    return;
+  }
+
+  document.getElementById("profileMenu")
+    .classList.add("open");
 }
 
-async function logoutCustomer(){
- const {error}=await db.auth.signOut();
-
- if(error){
-  showAuthMessage(error.message,true);
-  return;
- }
-
- currentUser=null;
- updateAuthUI();
- showAuthMessage("You have logged out successfully.");
+function closeProfile() {
+  document.getElementById("profileMenu")
+    .classList.remove("open");
 }
 
-/* PASSWORD RESET */
-async function sendPasswordReset(){
- const email=document.getElementById("authEmail").value.trim();
+/* ACCOUNT PANEL */
+function openAccount() {
+  closeProfile();
 
- if(!email){
-  showAuthMessage("Enter your email address first.",true);
-  return;
- }
+  const section = document.getElementById("accountSection");
 
- const button=document.getElementById("forgotPasswordButton");
- button.disabled=true;
+  section.classList.add("auth-overlay");
+  section.style.display = "block";
 
- try{
-  const {error}=await db.auth.resetPasswordForEmail(email,{
-   redirectTo:window.location.origin+window.location.pathname
+  document.getElementById("loginGate").style.display = "none";
+}
+
+function closeAccount() {
+  const section = document.getElementById("accountSection");
+
+  section.style.display = "none";
+  section.classList.remove("auth-overlay");
+
+  if (!currentUser) {
+    document.getElementById("loginGate").style.display = "flex";
+  }
+}
+
+/* ORDER HISTORY PANEL */
+function openOrders() {
+  if (!currentUser) {
+    openAccount();
+    return;
+  }
+
+  closeProfile();
+
+  const section = document.getElementById("ordersSection");
+  section.style.display = "block";
+
+  updateOrderHistoryAccess();
+  section.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
   });
 
-  if(error)throw error;
-
-  showAuthMessage("If an account exists for this email, a password reset link has been sent. Check your inbox and spam folder.");
- }catch(error){
-  console.error(error);
-  showAuthMessage(error.message||"Could not send reset email.",true);
- }finally{
-  button.disabled=false;
- }
-}
-
-async function saveNewPassword(){
- const password=document.getElementById("newPassword").value;
- const confirm=document.getElementById("confirmNewPassword").value;
-
- if(password.length<6){
-  showAuthMessage("New password must be at least 6 characters.",true);
-  return;
- }
-
- if(password!==confirm){
-  showAuthMessage("Passwords do not match.",true);
-  return;
- }
-
- const {data,error}=await db.auth.updateUser({
-  password:password
- });
-
- if(error){
-  console.error(error);
-  showAuthMessage(error.message||"Could not update password.",true);
-  return;
- }
-
- document.getElementById("newPassword").value="";
- document.getElementById("confirmNewPassword").value="";
- document.getElementById("newPasswordArea").style.display="none";
-
- currentUser=data.user;
- updateAuthUI();
- showAuthMessage("Your password has been updated successfully.");
-}
-
-/* AUTH STATE */
-function handleAuthState(event,session){
- currentUser=session?.user||null;
- updateAuthUI();
-
- if(event==="PASSWORD_RECOVERY"){
-  openAccount();
-  document.getElementById("newPasswordArea").style.display="block";
-  showAuthMessage("Enter and confirm your new password below.");
- }
-
- if(event==="SIGNED_IN"&&document.getElementById("ordersSection").style.display!=="none"){
   loadOrderHistory();
- }
-
- if(event==="SIGNED_OUT"){
-  document.getElementById("newPasswordArea").style.display="none";
- }
 }
 
-/* START APP */
-async function startApp(){
- showAuthMode("login");
-
- const {data:{session},error}=await db.auth.getSession();
-
- if(error)console.error("Session error:",error);
-
- currentUser=session?.user||null;
- updateAuthUI();
-
- db.auth.onAuthStateChange((event,newSession)=>{
-  handleAuthState(event,newSession);
- });
-
- await Promise.all([
-  loadDeliveryLocations(),
-  loadProducts()
- ]);
-
- updateCount();
- drawCart();
+function closeOrders() {
+  document.getElementById("ordersSection").style.display = "none";
 }
 
-document.addEventListener("DOMContentLoaded",startApp);
+/* OPEN CART FROM PROFILE */
+function openMyCart() {
+  closeProfile();
+  openCart();
+}
 
-if("serviceWorker" in navigator){
- window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("./sw.js")
-   .catch(error=>console.error("Service worker error:",error));
- });
+/* ORDER STATUS TIMELINE */
+function renderTimeline(status) {
+  const stages = [
+    "Pending",
+    "Accepted",
+    "Preparing",
+    "Out for Delivery",
+    "Delivered"
+  ];
+
+  const current = stages.indexOf(status);
+
+  if (status === "Cancelled") {
+    return '<div class="cancelled-note">This order has been cancelled.</div>';
+  }
+
+  return '<div class="order-timeline">' +
+    stages.map((stage, index) => {
+      const done = index < current;
+      const active = index === current;
+
+      return (
+        (index > 0
+          ? '<div class="timeline-line ' +
+            (index <= current ? "done" : "") +
+            '"></div>'
+          : ""
+        ) +
+        '<div class="timeline-step ' +
+          (done ? "done" : active ? "current" : "") +
+        '">' +
+          '<span class="timeline-icon">' +
+            (done ? "✓" : active ? "●" : index + 1) +
+          '</span>' +
+          '<span>' + stage +
+            (active ? " · Current" : "") +
+          '</span>' +
+        '</div>'
+      );
+    }).join("") +
+    '</div>';
+}
+
+/* TRACK AN ORDER */
+async function trackOrder() {
+  if (!currentUser) {
+    openAccount();
+    return;
+  }
+
+  const number = document.getElementById("trackOrderNumber")
+    .value.trim().replace(/^#/, "");
+
+  const phone = document.getElementById("trackPhone")
+    .value.trim();
+
+  const result = document.getElementById("trackingResult");
+  const button = document.getElementById("trackButton");
+
+  if (!number || !phone) {
+    result.innerHTML =
+      "<p>Please enter your order number and mobile number.</p>";
+    return;
+  }
+
+  button.disabled = true;
+  result.textContent = "Loading order details...";
+
+  try {
+    const { data, error } = await db.rpc("track_customer_order", {
+      p_order_number: number,
+      p_customer_phone: phone
+    });
+
+    if (error || !data || data.success === false) {
+      console.error(error || data);
+
+      result.innerHTML =
+        "<p>Could not find this order. Check your order number and mobile number.</p>";
+
+      return;
+    }
+
+    const order = data.order || data;
+    const status = order.status || "Pending";
+
+    const villageFee = Number(
+      order.location_delivery_fee || 0
+    );
+
+    const totalDelivery = Number(
+      order.delivery_fee || 0
+    );
+
+    const productDelivery = Math.max(
+      0,
+      totalDelivery - villageFee
+    );
+
+    const items = Array.isArray(order.items)
+      ? order.items
+      : [];
+
+    result.innerHTML = `
+      <div class="trackresult">
+        <h3>Order #${safe(number)}</h3>
+
+        <div class="trackstatus">${safe(status)}</div>
+
+        <b>Delivery progress</b>
+
+        ${renderTimeline(status)}
+
+        <div class="trackitem">
+          Delivery location:
+          ${safe(order.delivery_location_name || "Not recorded")}
+        </div>
+
+        <div class="trackitem">
+          Order date:
+          ${order.created_at
+            ? new Date(order.created_at).toLocaleString("en-IN")
+            : "Not available"}
+        </div>
+
+        <h3>Items</h3>
+
+        ${items.map(item => `
+          <div class="trackitem">
+            ${safe(item.name || item.product_name || "Product")}
+            · Qty: ${safe(item.quantity || 1)}
+            · ${money(item.price || 0)}
+          </div>
+        `).join("")}
+
+        <div class="bill">
+          <div class="billrow">
+            <span>Product delivery</span>
+            <strong>${money(productDelivery)}</strong>
+          </div>
+
+          <div class="billrow">
+            <span>Village delivery</span>
+            <strong>${money(villageFee)}</strong>
+          </div>
+
+          <div class="billrow">
+            <span>Total delivery</span>
+            <strong>${money(totalDelivery)}</strong>
+          </div>
+
+          <div class="billrow billtotal">
+            <span>Order total</span>
+            <strong>${money(order.total)}</strong>
+          </div>
+        </div>
+      </div>
+    `;
+
+  } catch (error) {
+    console.error(error);
+    result.innerHTML =
+      "<p>Something went wrong. Please try again.</p>";
+  } finally {
+    button.disabled = false;
+  }
+}
+
+/* CUSTOMER ORDER HISTORY ACCESS */
+function updateOrderHistoryAccess() {
+  const loggedIn = !!currentUser;
+
+  const message = document.getElementById("historyAccountMessage");
+  const prompt = document.getElementById("historyLoginPrompt");
+  const result = document.getElementById("orderHistoryResult");
+
+  message.textContent = loggedIn
+    ? "Your account-linked order history:"
+    : "Please log in to view your private order history.";
+
+  prompt.style.display = loggedIn ? "none" : "block";
+
+  if (!loggedIn) {
+    result.innerHTML = "";
+  }
+}
+
+/* LOAD CUSTOMER ORDERS */
+async function loadOrderHistory() {
+  const result = document.getElementById("orderHistoryResult");
+
+  if (!currentUser) {
+    updateOrderHistoryAccess();
+    return;
+  }
+
+  result.textContent = "Loading your orders...";
+
+  try {
+    const { data, error } = await db.rpc(
+      "get_customer_order_history",
+      {
+        p_customer_phone: ""
+      }
+    );
+
+    if (error || !data || data.success === false) {
+      console.error(error || data);
+
+      result.innerHTML =
+        "<p>Could not load your order history. Please try again.</p>";
+
+      return;
+    }
+
+    const orders = (data.orders || []).slice().sort(
+      (a, b) =>
+        new Date(b.created_at || 0) -
+        new Date(a.created_at || 0)
+    );
+
+    if (!orders.length) {
+      result.innerHTML =
+        "<p>No orders are linked to this account yet.</p>";
+      return;
+    }
+
+    result.innerHTML =
+      "<p><b>" + orders.length + " order(s) found</b></p>" +
+
+      orders.map(order => {
+        const delivery = Number(order.delivery_fee || 0);
+        const villageFee = Number(
+          order.location_delivery_fee || 0
+        );
+
+        return `
+          <div class="history-card">
+            <h3>Order #${safe(order.order_number)}</h3>
+
+            <div class="history-meta">
+              Date:
+              ${order.created_at
+                ? new Date(order.created_at).toLocaleString("en-IN")
+                : "Not available"}
+              <br>
+              Delivery location:
+              ${safe(order.delivery_location_name || "Not recorded")}
+            </div>
+
+            <div class="history-status">
+              ${safe(order.status)}
+            </div>
+
+            <b>Order total: ${money(order.total)}</b>
+
+            <div class="history-meta">
+              Total delivery: ${money(delivery)}
+              · Village delivery: ${money(villageFee)}
+            </div>
+
+            <button class="add history-track"
+              onclick="trackFromHistory('${safe(order.order_number)}')">
+              Track this order
+            </button>
+          </div>
+        `;
+      }).join("");
+
+  } catch (error) {
+    console.error(error);
+
+    result.innerHTML =
+      "<p>Something went wrong while loading your orders.</p>";
+  }
+}
+
+/* TRACK ORDER FROM HISTORY */
+function trackFromHistory(orderNumber) {
+  if (!currentUser) {
+    openAccount();
+    return;
+  }
+
+  document.getElementById("trackOrderNumber").value =
+    orderNumber;
+
+  document.getElementById("trackingResult").innerHTML =
+    "<p>Enter the mobile number used when placing this order, then tap Track My Order.</p>";
+
+  document.getElementById("trackPhone").focus();
+
+  document.getElementById("trackingResult").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+                </script>
+                
+<script>
+/* AUTHENTICATION MODE */
+function showAuthMode(mode) {
+  currentAuthMode = mode;
+
+  document.getElementById("loginTab")
+    .classList.toggle("active", mode === "login");
+
+  document.getElementById("signupTab")
+    .classList.toggle("active", mode === "signup");
+
+  document.getElementById("authSubmitButton").textContent =
+    mode === "login" ? "Login" : "Create Account";
+
+  document.getElementById("confirmPasswordArea").style.display =
+    mode === "signup" ? "block" : "none";
+
+  document.getElementById("forgotPasswordButton").style.display =
+    mode === "login" ? "block" : "none";
+
+  document.getElementById("authMessage").textContent = "";
+}
+
+/* AUTHENTICATION MESSAGE */
+function showAuthMessage(message, isError = false) {
+  const box = document.getElementById("authMessage");
+
+  box.textContent = message;
+  box.style.color = isError ? "#b42318" : "#176b45";
+}
+
+/* SHOW OR HIDE APP BASED ON LOGIN */
+function updateAccessUI() {
+  const loggedIn = !!currentUser;
+
+  document.getElementById("loginGate").style.display =
+    loggedIn ? "none" : "flex";
+
+  document.getElementById("appHeader").style.display =
+    loggedIn ? "block" : "none";
+
+  document.getElementById("appMain").style.display =
+    loggedIn ? "block" : "none";
+
+  document.getElementById("appFooter").style.display =
+    loggedIn ? "block" : "none";
+
+  if (!loggedIn) {
+    document.getElementById("profileMenu")
+      .classList.remove("open");
+
+    document.getElementById("cartPanel")
+      .classList.remove("open");
+
+    document.getElementById("productDetailsPanel")
+      .classList.remove("open");
+
+    document.getElementById("ordersSection").style.display =
+      "none";
+
+    document.getElementById("accountSection").style.display =
+      "none";
+
+    document.getElementById("accountSection")
+      .classList.remove("auth-overlay");
+  }
+}
+
+/* UPDATE ACCOUNT UI */
+function updateAuthUI() {
+  const signedIn = !!currentUser;
+
+  document.getElementById("signedOutArea").style.display =
+    signedIn ? "none" : "block";
+
+  document.getElementById("signedInArea").style.display =
+    signedIn ? "block" : "none";
+
+  document.getElementById("accountEmail").textContent =
+    currentUser?.email || "";
+
+  updateAccessUI();
+  updateOrderHistoryAccess();
+}
+
+/* SUBMIT LOGIN OR SIGNUP */
+async function submitAuth() {
+  const email = document.getElementById("authEmail")
+    .value.trim();
+
+  const password = document.getElementById("authPassword").value;
+
+  const button = document.getElementById("authSubmitButton");
+
+  if (!email || !password) {
+    showAuthMessage(
+      "Please enter your email and password.",
+      true
+    );
+    return;
+  }
+
+  if (password.length < 6) {
+    showAuthMessage(
+      "Password must be at least 6 characters.",
+      true
+    );
+    return;
+  }
+
+  if (currentAuthMode === "signup") {
+    const confirm =
+      document.getElementById("authConfirmPassword").value;
+
+    if (password !== confirm) {
+      showAuthMessage("Passwords do not match.", true);
+      return;
+    }
+  }
+
+  button.disabled = true;
+  button.textContent = "Please wait...";
+
+  try {
+    if (currentAuthMode === "signup") {
+      const { data, error } = await db.auth.signUp({
+        email: email,
+        password: password,
+        options: {
+          emailRedirectTo:
+            window.location.origin + window.location.pathname
+        }
+      });
+
+      if (error) throw error;
+
+      document.getElementById("authPassword").value = "";
+      document.getElementById("authConfirmPassword").value = "";
+
+      if (data.session) {
+        currentUser = data.user;
+
+        updateAuthUI();
+        await loadShoppingData();
+
+        showAuthMessage(
+          "Account created successfully. Welcome to Apna Bazar!"
+        );
+      } else {
+        showAuthMessage(
+          "Account created! Please check your email and click the verification link before logging in."
+        );
+      }
+
+    } else {
+      const { data, error } = await db.auth.signInWithPassword({
+        email: email,
+        password: password
+      });
+
+      if (error) throw error;
+
+      currentUser = data.user;
+
+      updateAuthUI();
+      await loadShoppingData();
+
+      showAuthMessage(
+        "Login successful. Welcome to Apna Bazar!"
+      );
+
+      document.getElementById("authPassword").value = "";
+
+      if (
+        document.getElementById("ordersSection").style.display !== "none"
+      ) {
+        await loadOrderHistory();
+      }
+    }
+
+  } catch (error) {
+    console.error("Authentication error:", error);
+
+    showAuthMessage(
+      error.message || "Authentication failed. Please try again.",
+      true
+    );
+
+  } finally {
+    button.disabled = false;
+
+    button.textContent =
+      currentAuthMode === "login" ? "Login" : "Create Account";
+  }
+}
+
+/* LOGOUT CUSTOMER */
+async function logoutCustomer() {
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    showAuthMessage(error.message, true);
+    return;
+  }
+
+  currentUser = null;
+  shoppingDataLoaded = false;
+
+  products = [];
+  cart = {};
+
+  updateCount();
+  updateAuthUI();
+
+  showAuthMessage("You have logged out successfully.");
+}
+
+/* FORGOT PASSWORD */
+async function sendPasswordReset() {
+  const email = document.getElementById("authEmail")
+    .value.trim();
+
+  if (!email) {
+    showAuthMessage(
+      "Enter your email address first.",
+      true
+    );
+    return;
+  }
+
+  const button = document.getElementById("forgotPasswordButton");
+  button.disabled = true;
+
+  try {
+    const { error } = await db.auth.resetPasswordForEmail(
+      email,
+      {
+        redirectTo:
+          window.location.origin + window.location.pathname
+      }
+    );
+
+    if (error) throw error;
+
+    showAuthMessage(
+      "If an account exists for this email, a password reset link has been sent. Check your inbox and spam folder."
+    );
+
+  } catch (error) {
+    console.error(error);
+
+    showAuthMessage(
+      error.message || "Could not send reset email.",
+      true
+    );
+
+  } finally {
+    button.disabled = false;
+  }
+}
+
+/* SAVE NEW PASSWORD */
+async function saveNewPassword() {
+  const password =
+    document.getElementById("newPassword").value;
+
+  const confirm =
+    document.getElementById("confirmNewPassword").value;
+
+  if (password.length < 6) {
+    showAuthMessage(
+      "New password must be at least 6 characters.",
+      true
+    );
+    return;
+  }
+
+  if (password !== confirm) {
+    showAuthMessage("Passwords do not match.", true);
+    return;
+  }
+
+  const { data, error } = await db.auth.updateUser({
+    password: password
+  });
+
+  if (error) {
+    console.error(error);
+
+    showAuthMessage(
+      error.message || "Could not update password.",
+      true
+    );
+    return;
+  }
+
+  document.getElementById("newPassword").value = "";
+  document.getElementById("confirmNewPassword").value = "";
+
+  document.getElementById("newPasswordArea").style.display =
+    "none";
+
+  currentUser = data.user;
+
+  updateAuthUI();
+  await loadShoppingData();
+
+  showAuthMessage(
+    "Your password has been updated successfully."
+  );
+}
+
+/* AUTHENTICATION STATE CHANGES */
+function handleAuthState(event, session) {
+  currentUser = session?.user || null;
+
+  if (!currentUser) {
+    shoppingDataLoaded = false;
+    products = [];
+    cart = {};
+    updateCount();
+  }
+
+  updateAuthUI();
+
+  if (event === "PASSWORD_RECOVERY") {
+    openAccount();
+
+    document.getElementById("newPasswordArea").style.display =
+      "block";
+
+    showAuthMessage(
+      "Enter and confirm your new password below."
+    );
+  }
+
+  if (event === "SIGNED_IN" && currentUser) {
+    loadShoppingData();
+
+    if (
+      document.getElementById("ordersSection").style.display !== "none"
+    ) {
+      loadOrderHistory();
+    }
+  }
+
+  if (event === "SIGNED_OUT") {
+    document.getElementById("newPasswordArea").style.display =
+      "none";
+  }
+}
+</script>
+
+<script>
+/* START APNA BAZAR */
+async function startApp() {
+  showAuthMode("login");
+
+  const {
+    data: { session },
+    error
+  } = await db.auth.getSession();
+
+  if (error) {
+    console.error("Session error:", error);
+  }
+
+  currentUser = session?.user || null;
+
+  updateAuthUI();
+
+  db.auth.onAuthStateChange((event, newSession) => {
+    handleAuthState(event, newSession);
+  });
+
+  if (currentUser) {
+    await loadShoppingData();
+  }
+
+  updateCount();
+  drawCart();
+}
+
+/* START WHEN PAGE LOADS */
+document.addEventListener("DOMContentLoaded", startApp);
+
+/* SERVICE WORKER */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => {
+        console.error("Service worker error:", error);
+      });
+  });
 }
 </script>
 
