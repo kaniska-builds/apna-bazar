@@ -1,5 +1,5 @@
 
-const CACHE = 'apna-bazar-v11';
+const CACHE = 'apna-bazar-v12';
 
 self.addEventListener('install', event => {
   event.waitUntil(
