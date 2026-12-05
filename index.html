@@ -1809,7 +1809,6 @@ function openMyCart() {
 }
 
 /* ORDER STATUS TIMELINE */
-/* ORDER STATUS TIMELINE */
 function renderTimeline(status) {
   const stages = [
     "Order Placed",
@@ -1819,7 +1818,6 @@ function renderTimeline(status) {
     "Delivered"
   ];
 
-  // Keep older Pending orders understandable.
   const currentStatus =
     status === "Pending" ? "Order Placed" : status;
 
@@ -1828,33 +1826,6 @@ function renderTimeline(status) {
   if (status === "Cancelled") {
     return '<div class="cancelled-note">This order has been cancelled.</div>';
   }
-
-  return '<div class="order-timeline">' +
-    stages.map((stage, index) => {
-      const done = index < current;
-      const active = index === current;
-
-      return (
-        (index > 0
-          ? '<div class="timeline-line ' +
-            (index <= current ? "done" : "") +
-            '"></div>'
-          : ""
-        ) +
-        '<div class="timeline-step ' +
-          (done ? "done" : active ? "current" : "") +
-        '">' +
-          '<span class="timeline-icon">' +
-            (done ? "✓" : active ? "●" : index + 1) +
-          '</span>' +
-          '<span>' + stage +
-            (active ? " · Current" : "") +
-          '</span>' +
-        '</div>'
-      );
-    }).join("") +
-    '</div>';
-}
 
   return '<div class="order-timeline">' +
     stages.map((stage, index) => {
