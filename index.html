@@ -773,11 +773,20 @@ input,textarea,select{font:inherit}
     </button>
   </div>
 
-  <div id="signedInArea" style="display:none">
-    <p class="account-email">You are logged in as:</p>
-    <p><b id="accountEmail"></b></p>
-    <button class="add" onclick="logoutCustomer()">Logout</button>
-  </div>
+<div id="signedInArea" style="display:none">
+  <p class="account-email">You are logged in as:</p>
+  <p><b id="accountEmail"></b></p>
+
+  <button class="add" id="enableNotificationsButton"
+    onclick="subscribeCustomerToPush()">
+    🔔 Enable Order Notifications
+  </button>
+
+  <button class="add" onclick="logoutCustomer()"
+    style="margin-top:10px">
+    Logout
+  </button>
+</div>
 
   <div id="authMessage" class="auth-message"
     aria-live="polite"></div>
